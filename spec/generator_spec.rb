@@ -30,7 +30,9 @@ RSpec.describe ImGuiRuby::Generator::Emitter do
       ).generate!
 
       expect(File.read(File.join(output, "enums.rb"))).to include("DockingEnable = Native::ImGuiConfigFlags_DockingEnable")
-      expect(File.read(File.join(output, "structs.rb"))).to include('"values[2]", [:float, 2]')
+      structs = File.read(File.join(output, "structs.rb"))
+      expect(structs).to include('"values[2]", [:float, 2]')
+      expect(structs).to include("class Stbrp_context_opaque < FFI::Struct; end")
       expect(File.read(File.join(output, "typedefs.rb"))).to include("typedef :uint, :ImGuiID")
       expect(File.read(File.join(output, "typedefs.rb"))).to include(
         "callback :ImGuiInputTextCallback, [:pointer], :int"

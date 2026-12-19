@@ -54,8 +54,9 @@ module ImGuiRuby
           typedefs: dependency_typedefs.merge(@typedefs),
           structs: dependency_structs.merge(@structs),
           enum_types: (dependency_enums.keys + @enums.keys).map { |name| name.delete_suffix("_") },
-          struct_references: dependency_structs.reject { |name, _members| @structs.key?(name) }.to_h do |name, _members|
-            [name, "ImGui::Native::#{name}"]
+          struct_references: dependency_structs.merge(@structs).keys.to_h do |name|
+            class_name = struct_class_name(name)
+            [name, @structs.key?(name) ? class_name : "ImGui::Native::#{class_name}"]
           end
         )
       end
@@ -84,7 +85,7 @@ module ImGuiRuby
         end
 
         predeclarations = if @predeclare_structs
-                            @structs.keys.sort.map { |name| "    class #{name} < FFI::Struct; end" }
+                            @structs.keys.sort.map { |name| "    class #{struct_class_name(name)} < FFI::Struct; end" }
                           else
                             []
                           end
@@ -154,7 +155,7 @@ module ImGuiRuby
       end
 
       def emit_structs
-        declarations = @structs.keys.sort.map { |name| "    class #{name} < FFI::Struct; end" }
+        declarations = @structs.keys.sort.map { |name| "    class #{struct_class_name(name)} < FFI::Struct; end" }
         layouts = ordered_structs.filter_map do |name, members|
           next if @early_struct_names.include?(name)
 
@@ -230,12 +231,16 @@ module ImGuiRuby
         end
       end
 
+      def struct_class_name(name)
+        name.sub(/\A[a-z]/, &:upcase)
+      end
+
       def format_struct_layout(name, members)
         fields = struct_fields(members)
         return if fields.empty?
 
         formatted = fields.each_slice(2).map { |field, type| "        #{field}, #{type}" }.join(",\n")
-        "    #{name}.layout(\n#{formatted}\n    )"
+        "    #{struct_class_name(name)}.layout(\n#{formatted}\n    )"
       end
 
       def callback_value_struct_names
