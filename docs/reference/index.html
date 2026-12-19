@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | imgui</title>
+  <meta name="description" content="Generated Ruby bindings for Dear ImGui with an idiomatic API, exception-safe DSL, GLFW/SDL3/OpenGL/WebGPU backends, and ImPlot.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">imgui</a>
+    <a href="https://github.com/ydah/imgui">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#basic-openglglfw-loop">Basic OpenGL/GLFW loop</a>
+<a href="#values-and-output-arguments">Values and output arguments</a>
+<a href="#block-dsl">Block DSL</a>
+<a href="#fonts-and-retained-strings">Fonts and retained strings</a>
+<a href="#thread-safety">Thread safety</a>
+<a href="#backends">Backends</a>
+<a href="#implot">ImPlot</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/imgui#readme">imgui README on main</a>. Check the <a href="https://rubygems.org/gems/imgui">published version</a> for release availability.</p>
+<h2 id="basic-openglglfw-loop">Basic OpenGL/GLFW loop</h2>
+<pre><code class="language-ruby">require &quot;imgui&quot;
+require &quot;glfw&quot;
+
+context = ImGui.create_context
+io = ImGui.io
+io.config_flags |= ImGui::ConfigFlags::DockingEnable
+io.fonts.add_font_jp(&quot;assets/NotoSansJP-Regular.ttf&quot;, size: 18)
+
+ImGui::Backends::Glfw.init_for_opengl(window.handle, install_callbacks: true)
+ImGui::Backends::OpenGL3.init(&quot;#version 330&quot;)
+
+until window.should_close?
+  GLFW.poll_events
+  ImGui::Backends::OpenGL3.new_frame
+  ImGui::Backends::Glfw.new_frame
+  ImGui.new_frame
+
+  ImGui.window(&quot;Stats&quot;) do
+    ImGui.text(&quot;fps: %.1f&quot;, io.framerate)
+    ImGui.separator
+    ImGui.button(&quot;Reset&quot;)
+  end
+
+  ImGui.render
+  ImGui::Backends::OpenGL3.render_draw_data(ImGui.draw_data)
+  window.swap_buffers
+end
+
+ImGui::Backends::OpenGL3.shutdown
+ImGui::Backends::Glfw.shutdown
+ImGui.destroy_context(context)
+</code></pre>
+<p><code>ImGui.frame</code> performs the three <code>new_frame</code> calls, yields the UI block, then
+renders DrawData. <code>ImGui.easy_loop</code> additionally owns the window loop and swaps
+buffers when the window object supports it.</p>
+<h2 id="values-and-output-arguments">Values and output arguments</h2>
+<p>Passing a Ruby value returns <code>[changed, value]</code>:</p>
+<pre><code class="language-ruby">changed, speed = ImGui.slider_float(&quot;Speed&quot;, speed, 0.0, 10.0)
+changed, tint = ImGui.color_edit3(&quot;Tint&quot;, tint)
+</code></pre>
+<p><code>ImGui::Value</code> owns stable native memory and is updated in place:</p>
+<pre><code class="language-ruby">speed = ImGui::Value.float(1.0)
+open = ImGui::Value.bool(true)
+name = ImGui::Value.text(&quot;Player&quot;, capacity: 256)
+
+ImGui.slider_float(&quot;Speed&quot;, speed, 0.0, 10.0)
+ImGui.checkbox(&quot;Open&quot;, open)
+ImGui.input_text(&quot;Name&quot;, name)
+</code></pre>
+<p>The available types are <code>bool</code>, <code>int</code>, <code>float</code>, <code>vec2</code>, <code>vec3</code>, <code>vec4</code>, and
+<code>text</code>.</p>
+<h2 id="block-dsl">Block DSL</h2>
+<p>Begin/End pairs have different native contracts. The DSL calls the matching
+End or Pop under the correct condition and uses <code>ensure</code>, so Ruby exceptions do
+not corrupt the ImGui stack.</p>
+<pre><code class="language-ruby">ImGui.window(&quot;Inspector&quot;) do
+  ImGui.menu_bar do
+    ImGui.menu(&quot;File&quot;) { ImGui.menu_item(&quot;Close&quot;) }
+  end
+
+  ImGui.tree_node(&quot;Renderer&quot;) do
+    ImGui.style_color(ImGui::Col::Text, [1, 0.4, 0.2, 1]) do
+      ImGui.text(&quot;draw calls: %d&quot;, draw_calls)
+    end
+  end
+end
+</code></pre>
+<p>Blockless calls return the native Begin result for manual control. Close them
+with the matching method, such as <code>end_window</code>, <code>end_table</code>, <code>tree_pop</code>, or the
+generic <code>close_scope</code>. A mismatched close raises <code>ImGui::StackError</code>.</p>
+<h2 id="fonts-and-retained-strings">Fonts and retained strings</h2>
+<p><code>io.fonts.add_font_jp</code> uses Dear ImGui's Japanese glyph range. Pass
+<code>merge: true</code> to merge an icon font. Dear ImGui retains <code>IniFilename</code> and
+<code>LogFilename</code> pointers, so assign them through <code>ImGui.ini_filename=</code> or the IO
+wrapper; imgui-ruby retains the backing memory for the context lifetime.</p>
+<pre><code class="language-ruby">ImGui.ini_filename = &quot;settings/imgui.ini&quot;
+ImGui.io.log_filename = nil
+</code></pre>
+<h2 id="thread-safety">Thread safety</h2>
+<p>Contexts are owned by the thread that first uses or creates them. Layer 2 and
+the DSL raise <code>ImGui::ThreadError</code> when a context is used from another thread.
+<code>ImGui.unsafe_allow_threads!</code> disables this guard for applications that provide
+their own synchronization; <code>ImGui.enforce_thread_safety!</code> restores it.</p>
+<h2 id="backends">Backends</h2>
+<p>The native build can include GLFW, OpenGL3, and SDL3 wrappers. Select source
+build backends with a comma-separated environment variable:</p>
+<pre><code class="language-bash">IMGUI_RUBY_BACKENDS=glfw,opengl3 bundle exec rake native:build
+</code></pre>
+<p>Backend symbols are resolved on first use, so a core-only library remains
+usable for headless operation. Calling a backend omitted from the native
+library raises <code>ImGui::BackendUnavailableError</code>. GLFW and SDL3 calls use a
+validated runtime loader on every supported OS, so the native gem does not
+link either optional library. WebGPU uses an explicit function table and does
+not link against a particular wgpu-native release.</p>
+<h3>SDL3</h3>
+<p>The SDL3 adapter supports OpenGL, Vulkan, D3D, Metal, SDL_Renderer, SDL_GPU,
+and renderer-independent initialization. Forward each polled event before the
+frame begins:</p>
+<pre><code class="language-ruby">require &quot;sdl3&quot;
+require &quot;imgui&quot;
+
+SDL3.init(SDL3::INIT_VIDEO | SDL3::INIT_GAMEPAD)
+window = SDL3::Window.new(&quot;ImGui&quot;, 1280, 720)
+context = ImGui.create_context
+
+ImGui::Backends::SDL3.init_for_other(window.ptr)
+ImGui::Backends::SDL3.set_gamepad_mode(:auto_first)
+
+# SDL3 event loop:
+# ImGui::Backends::SDL3.process_event(event.raw)
+ImGui::Backends::SDL3.new_frame
+ImGui.new_frame
+ImGui.window(&quot;SDL3&quot;) { ImGui.text(&quot;ready&quot;) }
+ImGui.render
+
+ImGui::Backends::SDL3.shutdown
+ImGui.destroy_context(context)
+window.destroy
+SDL3.quit
+</code></pre>
+<h3>WGPU and stagecraft-style renderers</h3>
+<p><code>WGPU.init</code> accepts objects exposing <code>#handle</code>/<code>#to_ptr</code> and discovers the
+wgpu-native function table from the device, or accepts <code>function_table:</code> or
+<code>library_path:</code> explicitly. Passing an encoder and target view creates an
+overlay render pass; passing an existing render pass records directly into it.</p>
+<pre><code class="language-ruby">ImGui::Backends::WGPU.init(
+  device: renderer.device,
+  queue: renderer.queue,
+  render_target_format: renderer.surface_format,
+  depth_format: nil,
+  frames_in_flight: 3
+)
+
+renderer.on_after_render do |encoder, target_view|
+  ImGui::Backends::WGPU.render_draw_data(ImGui.draw_data, encoder, target_view)
+end
+</code></pre>
+<h2 id="implot">ImPlot</h2>
+<p>ImPlot is opt-in at the Ruby level and shares the bundled native library:</p>
+<pre><code class="language-ruby">require &quot;imgui/plot&quot;
+
+plot_context = ImPlot.create_context
+ImPlot.plot(&quot;Frame time&quot;) do
+  ImPlot.setup_axes(&quot;frame&quot;, &quot;ms&quot;)
+  ImPlot.plot_line(&quot;CPU&quot;, [4.1, 3.8, 5.0, 4.4])
+  ImPlot.plot_scatter(&quot;samples&quot;, [4.1, 3.8], xs: [1.0, 2.0])
+end
+ImPlot.destroy_context(plot_context)
+</code></pre>
+<p>Line, scatter, stairs, bars, and histogram helpers accept Ruby numeric arrays.</p>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/imgui">RubyGems</a>
+  <a href="https://github.com/ydah/imgui#readme">README</a>
+  <a href="https://github.com/ydah/imgui/issues">Issues</a>
+</footer>
+</body>
+</html>
