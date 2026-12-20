@@ -11,6 +11,7 @@ module ImGui
     attach_function :ImPlotAlignmentData_Reset, [:pointer], :void
     attach_function :ImPlotAlignmentData_Update, [:pointer, :pointer, :pointer, :pointer, :pointer], :void
     attach_function :ImPlotAlignmentData_destroy, [:pointer], :void
+    attach_function :ImPlotAnnotationCollection_Append0, [:pointer, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, :uint, :uint, :bool, :string], :void
     attach_function :ImPlotAnnotationCollection_AppendV, [:pointer, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, :uint, :uint, :bool, :string, :pointer], :void
     attach_function :ImPlotAnnotationCollection_GetText, [:pointer, :int], :string
     attach_function :ImPlotAnnotationCollection_ImPlotAnnotationCollection, [], :pointer
@@ -28,6 +29,7 @@ module ImGui
     attach_function :ImPlotAxis_HasLabel, [:pointer], :bool
     attach_function :ImPlotAxis_HasMenus, [:pointer], :bool
     attach_function :ImPlotAxis_HasTickLabels, [:pointer], :bool
+    attach_function :ImPlotAxis_HasTickLabelsInside, [:pointer], :bool
     attach_function :ImPlotAxis_HasTickMarks, [:pointer], :bool
     attach_function :ImPlotAxis_ImPlotAxis, [], :pointer
     attach_function :ImPlotAxis_IsAutoFitting, [:pointer], :bool
@@ -116,7 +118,8 @@ module ImGui
     attach_function :ImPlotPlot_YAxis_Nil, [:pointer, :int], :pointer
     attach_function :ImPlotPlot_YAxis__const, [:pointer, :int], :pointer
     attach_function :ImPlotPlot_destroy, [:pointer], :void
-    attach_function :ImPlotPointError_ImPlotPointError, [:double, :double, :double, :double], :pointer
+    attach_function :ImPlotPointError_ImPlotPointError_Nil, [], :pointer
+    attach_function :ImPlotPointError_ImPlotPointError_double, [:double, :double, :double, :double], :pointer
     attach_function :ImPlotPointError_destroy, [:pointer], :void
     attach_function :ImPlotPoint_ImPlotPoint_Nil, [], :pointer
     attach_function :ImPlotPoint_ImPlotPoint_Vec2, [ImGui::Native::ImVec2.by_value], :pointer
@@ -128,26 +131,45 @@ module ImGui
     attach_function :ImPlotRange_ImPlotRange_double, [:double, :double], :pointer
     attach_function :ImPlotRange_Size, [:pointer], :double
     attach_function :ImPlotRange_destroy, [:pointer], :void
-    attach_function :ImPlotRect_Clamp_PlotPoInt, [:pointer, :pointer, ImPlotPoint.by_value], :void
-    attach_function :ImPlotRect_Clamp_double, [:pointer, :pointer, :double, :double], :void
-    attach_function :ImPlotRect_Contains_PlotPoInt, [:pointer, ImPlotPoint.by_value], :bool
+    attach_function :ImPlotRect_Clamp_PlotPoint, [:pointer, ImPlotPoint.by_value], ImPlotPoint.by_value
+    attach_function :ImPlotRect_Clamp_double, [:pointer, :double, :double], ImPlotPoint.by_value
+    attach_function :ImPlotRect_Contains_PlotPoint, [:pointer, ImPlotPoint.by_value], :bool
     attach_function :ImPlotRect_Contains_double, [:pointer, :double, :double], :bool
     attach_function :ImPlotRect_ImPlotRect_Nil, [], :pointer
     attach_function :ImPlotRect_ImPlotRect_double, [:double, :double, :double, :double], :pointer
-    attach_function :ImPlotRect_Max, [:pointer, :pointer], :void
-    attach_function :ImPlotRect_Min, [:pointer, :pointer], :void
-    attach_function :ImPlotRect_Size, [:pointer, :pointer], :void
+    attach_function :ImPlotRect_Max, [:pointer], ImPlotPoint.by_value
+    attach_function :ImPlotRect_Min, [:pointer], ImPlotPoint.by_value
+    attach_function :ImPlotRect_Size, [:pointer], ImPlotPoint.by_value
     attach_function :ImPlotRect_destroy, [:pointer], :void
+    attach_function :ImPlotSpec_ImPlotSpec, [], :pointer
+    attach_function :ImPlotSpec_SetProp_Float, [:pointer, :int, :float], :void
+    attach_function :ImPlotSpec_SetProp_FloatPtr, [:pointer, :int, :pointer], :void
+    attach_function :ImPlotSpec_SetProp_S16, [:pointer, :int, :pointer], :void
+    attach_function :ImPlotSpec_SetProp_S32, [:pointer, :int, :pointer], :void
+    attach_function :ImPlotSpec_SetProp_S64, [:pointer, :int, :pointer], :void
+    attach_function :ImPlotSpec_SetProp_S8, [:pointer, :int, :char], :void
+    attach_function :ImPlotSpec_SetProp_U16, [:pointer, :int, :ushort], :void
+    attach_function :ImPlotSpec_SetProp_U32, [:pointer, :int, :uint], :void
+    attach_function :ImPlotSpec_SetProp_U32Ptr, [:pointer, :int, :pointer], :void
+    attach_function :ImPlotSpec_SetProp_U64, [:pointer, :int, :ulong_long], :void
+    attach_function :ImPlotSpec_SetProp_U8, [:pointer, :int, :uchar], :void
+    attach_function :ImPlotSpec_SetProp_Vec4, [:pointer, :int, ImGui::Native::ImVec4.by_value], :void
+    attach_function :ImPlotSpec_SetProp_double, [:pointer, :int, :double], :void
+    attach_function :ImPlotSpec_destroy, [:pointer], :void
     attach_function :ImPlotStyle_ImPlotStyle, [], :pointer
     attach_function :ImPlotStyle_destroy, [:pointer], :void
     attach_function :ImPlotSubplot_ImPlotSubplot, [], :pointer
     attach_function :ImPlotSubplot_destroy, [:pointer], :void
+    attach_function :ImPlotTagCollection_Append0, [:pointer, :int, :double, :uint, :uint, :string], :void
     attach_function :ImPlotTagCollection_AppendV, [:pointer, :int, :double, :uint, :uint, :string, :pointer], :void
     attach_function :ImPlotTagCollection_GetText, [:pointer, :int], :string
     attach_function :ImPlotTagCollection_ImPlotTagCollection, [], :pointer
     attach_function :ImPlotTagCollection_Reset, [:pointer], :void
     attach_function :ImPlotTagCollection_destroy, [:pointer], :void
-    attach_function :ImPlotTick_ImPlotTick, [:double, :bool, :int, :bool], :pointer
+    attach_function :ImPlotTag_ImPlotTag, [], :pointer
+    attach_function :ImPlotTag_destroy, [:pointer], :void
+    attach_function :ImPlotTick_ImPlotTick_Nil, [], :pointer
+    attach_function :ImPlotTick_ImPlotTick_double, [:double, :bool, :int, :bool], :pointer
     attach_function :ImPlotTick_destroy, [:pointer], :void
     attach_function :ImPlotTicker_AddTick_PlotTick, [:pointer, ImPlotTick.by_value], :pointer
     attach_function :ImPlotTicker_AddTick_doublePlotFormatter, [:pointer, :double, :bool, :int, :bool, :ImPlotFormatter, :pointer], :pointer
@@ -159,7 +181,7 @@ module ImGui
     attach_function :ImPlotTicker_Reset, [:pointer], :void
     attach_function :ImPlotTicker_TickCount, [:pointer], :int
     attach_function :ImPlotTicker_destroy, [:pointer], :void
-    attach_function :ImPlotTime_FromDouble, [:pointer, :double], :void
+    attach_function :ImPlotTime_FromDouble, [:double], ImPlotTime.by_value
     attach_function :ImPlotTime_ImPlotTime_Nil, [], :pointer
     attach_function :ImPlotTime_ImPlotTime_time_t, [:pointer, :int], :pointer
     attach_function :ImPlotTime_RollOver, [:pointer], :void
@@ -167,12 +189,15 @@ module ImGui
     attach_function :ImPlotTime_destroy, [:pointer], :void
     attach_function :ImPlot_AddColormap_U32Ptr, [:string, :pointer, :int, :bool], :int
     attach_function :ImPlot_AddColormap_Vec4Ptr, [:string, :pointer, :int, :bool], :int
+    attach_function :ImPlot_AddLineH, [:pointer, :float, :float, :float, :uint, :float], :void
+    attach_function :ImPlot_AddLineV, [:pointer, :float, :float, :float, :uint, :float], :void
     attach_function :ImPlot_AddTextCentered, [:pointer, ImGui::Native::ImVec2.by_value, :uint, :string, :string], :void
     attach_function :ImPlot_AddTextVertical, [:pointer, ImGui::Native::ImVec2.by_value, :uint, :string, :string], :void
-    attach_function :ImPlot_AddTime, [:pointer, ImPlotTime.by_value, :int, :int], :void
+    attach_function :ImPlot_AddTime, [ImPlotTime.by_value, :int, :int], ImPlotTime.by_value
     attach_function :ImPlot_AllAxesInputLocked, [:pointer, :int], :bool
     attach_function :ImPlot_AnnotationV, [:double, :double, ImGui::Native::ImVec4.by_value, ImGui::Native::ImVec2.by_value, :bool, :string, :pointer], :void
     attach_function :ImPlot_Annotation_Bool, [:double, :double, ImGui::Native::ImVec4.by_value, ImGui::Native::ImVec2.by_value, :bool, :bool], :void
+    attach_function :ImPlot_Annotation_Str0, [:double, :double, ImGui::Native::ImVec4.by_value, ImGui::Native::ImVec2.by_value, :bool, :string], :void
     attach_function :ImPlot_AnyAxesHeld, [:pointer, :int], :bool
     attach_function :ImPlot_AnyAxesHovered, [:pointer, :int], :bool
     attach_function :ImPlot_AnyAxesInputLocked, [:pointer, :int], :bool
@@ -183,7 +208,7 @@ module ImGui
     attach_function :ImPlot_BeginDragDropTargetAxis, [:int], :bool
     attach_function :ImPlot_BeginDragDropTargetLegend, [], :bool
     attach_function :ImPlot_BeginDragDropTargetPlot, [], :bool
-    attach_function :ImPlot_BeginItem, [:string, :int, :int], :bool
+    attach_function :ImPlot_BeginItem, [:string, ImPlotSpec.by_value, ImGui::Native::ImVec4.by_value, :int], :bool
     attach_function :ImPlot_BeginLegendPopup, [:string, :int], :bool
     attach_function :ImPlot_BeginPlot, [:string, ImGui::Native::ImVec2.by_value, :int], :bool
     attach_function :ImPlot_BeginSubplots, [:string, :int, :int, ImGui::Native::ImVec2.by_value, :int, :pointer, :pointer], :bool
@@ -191,29 +216,19 @@ module ImGui
     attach_function :ImPlot_BustItemCache, [], :void
     attach_function :ImPlot_BustPlotCache, [], :void
     attach_function :ImPlot_CalcHoverColor, [:uint], :uint
-    attach_function :ImPlot_CalcLegendSize, [:pointer, :pointer, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, :bool], :void
+    attach_function :ImPlot_CalcLegendSize, [:pointer, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, :bool], ImGui::Native::ImVec2.by_value
     attach_function :ImPlot_CalcTextColor_U32, [:uint], :uint
     attach_function :ImPlot_CalcTextColor_Vec4, [ImGui::Native::ImVec4.by_value], :uint
-    attach_function :ImPlot_CalcTextSizeVertical, [:pointer, :string], :void
-    attach_function :ImPlot_CalculateBins_FloatPtr, [:pointer, :int, :int, ImPlotRange.by_value, :pointer, :pointer], :void
-    attach_function :ImPlot_CalculateBins_S16Ptr, [:pointer, :int, :int, ImPlotRange.by_value, :pointer, :pointer], :void
-    attach_function :ImPlot_CalculateBins_S32Ptr, [:pointer, :int, :int, ImPlotRange.by_value, :pointer, :pointer], :void
-    attach_function :ImPlot_CalculateBins_S64Ptr, [:pointer, :int, :int, ImPlotRange.by_value, :pointer, :pointer], :void
-    attach_function :ImPlot_CalculateBins_S8Ptr, [:pointer, :int, :int, ImPlotRange.by_value, :pointer, :pointer], :void
-    attach_function :ImPlot_CalculateBins_U16Ptr, [:pointer, :int, :int, ImPlotRange.by_value, :pointer, :pointer], :void
-    attach_function :ImPlot_CalculateBins_U32Ptr, [:pointer, :int, :int, ImPlotRange.by_value, :pointer, :pointer], :void
-    attach_function :ImPlot_CalculateBins_U64Ptr, [:pointer, :int, :int, ImPlotRange.by_value, :pointer, :pointer], :void
-    attach_function :ImPlot_CalculateBins_U8Ptr, [:pointer, :int, :int, ImPlotRange.by_value, :pointer, :pointer], :void
-    attach_function :ImPlot_CalculateBins_doublePtr, [:pointer, :int, :int, ImPlotRange.by_value, :pointer, :pointer], :void
+    attach_function :ImPlot_CalcTextSizeVertical, [:string], ImGui::Native::ImVec2.by_value
     attach_function :ImPlot_CancelPlotSelection, [], :void
-    attach_function :ImPlot_CeilTime, [:pointer, ImPlotTime.by_value, :int], :void
-    attach_function :ImPlot_ClampLabelPos, [:pointer, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value], :void
+    attach_function :ImPlot_CeilTime, [ImPlotTime.by_value, :int], ImPlotTime.by_value
+    attach_function :ImPlot_ClampLabelPos, [ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value], ImGui::Native::ImVec2.by_value
     attach_function :ImPlot_ClampLegendRect, [:pointer, ImGui::Native::ImRect.by_value, ImGui::Native::ImVec2.by_value], :bool
     attach_function :ImPlot_ColormapButton, [:string, ImGui::Native::ImVec2.by_value, :int], :bool
     attach_function :ImPlot_ColormapIcon, [:int], :void
     attach_function :ImPlot_ColormapScale, [:string, :double, :double, ImGui::Native::ImVec2.by_value, :string, :int, :int], :void
     attach_function :ImPlot_ColormapSlider, [:string, :pointer, :pointer, :string, :int], :bool
-    attach_function :ImPlot_CombineDateTime, [:pointer, ImPlotTime.by_value, ImPlotTime.by_value], :void
+    attach_function :ImPlot_CombineDateTime, [ImPlotTime.by_value, ImPlotTime.by_value], ImPlotTime.by_value
     attach_function :ImPlot_CreateContext, [], :pointer
     attach_function :ImPlot_DestroyContext, [:pointer], :void
     attach_function :ImPlot_DragLineX, [:int, :pointer, ImGui::Native::ImVec4.by_value, :float, :int, :pointer, :pointer, :pointer], :bool
@@ -241,15 +256,15 @@ module ImGui
     attach_function :ImPlot_FitPointX, [:double], :void
     attach_function :ImPlot_FitPointY, [:double], :void
     attach_function :ImPlot_FitThisFrame, [], :bool
-    attach_function :ImPlot_FloorTime, [:pointer, ImPlotTime.by_value, :int], :void
+    attach_function :ImPlot_FloorTime, [ImPlotTime.by_value, :int], ImPlotTime.by_value
     attach_function :ImPlot_FormatDate, [ImPlotTime.by_value, :pointer, :int, :int, :bool], :int
     attach_function :ImPlot_FormatDateTime, [ImPlotTime.by_value, :pointer, :int, ImPlotDateTimeSpec.by_value], :int
     attach_function :ImPlot_FormatTime, [ImPlotTime.by_value, :pointer, :int, :int, :bool], :int
     attach_function :ImPlot_Formatter_Default, [:double, :pointer, :int, :pointer], :int
     attach_function :ImPlot_Formatter_Logit, [:double, :pointer, :int, :pointer], :int
     attach_function :ImPlot_Formatter_Time, [:double, :pointer, :int, :pointer], :int
-    attach_function :ImPlot_GetAutoColor, [:pointer, :int], :void
-    attach_function :ImPlot_GetColormapColor, [:pointer, :int, :int], :void
+    attach_function :ImPlot_GetAutoColor, [:int], ImGui::Native::ImVec4.by_value
+    attach_function :ImPlot_GetColormapColor, [:int, :int], ImGui::Native::ImVec4.by_value
     attach_function :ImPlot_GetColormapColorU32, [:int, :int], :uint
     attach_function :ImPlot_GetColormapCount, [], :int
     attach_function :ImPlot_GetColormapIndex, [:string], :int
@@ -263,22 +278,22 @@ module ImGui
     attach_function :ImPlot_GetInputMap, [], :pointer
     attach_function :ImPlot_GetItem, [:string], :pointer
     attach_function :ImPlot_GetItemData, [], :pointer
-    attach_function :ImPlot_GetLastItemColor, [:pointer], :void
+    attach_function :ImPlot_GetLastItemColor, [], ImGui::Native::ImVec4.by_value
     attach_function :ImPlot_GetLocTime, [ImPlotTime.by_value, :pointer], :pointer
-    attach_function :ImPlot_GetLocationPos, [:pointer, ImGui::Native::ImRect.by_value, ImGui::Native::ImVec2.by_value, :int, ImGui::Native::ImVec2.by_value], :void
+    attach_function :ImPlot_GetLocationPos, [ImGui::Native::ImRect.by_value, ImGui::Native::ImVec2.by_value, :int, ImGui::Native::ImVec2.by_value], ImGui::Native::ImVec2.by_value
     attach_function :ImPlot_GetMarkerName, [:int], :string
     attach_function :ImPlot_GetMonth, [ImPlotTime.by_value], :int
     attach_function :ImPlot_GetPlot, [:string], :pointer
     attach_function :ImPlot_GetPlotDrawList, [], :pointer
-    attach_function :ImPlot_GetPlotLimits, [:pointer, :int, :int], :void
-    attach_function :ImPlot_GetPlotMousePos, [:pointer, :int, :int], :void
-    attach_function :ImPlot_GetPlotPos, [:pointer], :void
-    attach_function :ImPlot_GetPlotSelection, [:pointer, :int, :int], :void
-    attach_function :ImPlot_GetPlotSize, [:pointer], :void
+    attach_function :ImPlot_GetPlotLimits, [:int, :int], ImPlotRect.by_value
+    attach_function :ImPlot_GetPlotMousePos, [:int, :int], ImPlotPoint.by_value
+    attach_function :ImPlot_GetPlotPos, [], ImGui::Native::ImVec2.by_value
+    attach_function :ImPlot_GetPlotSelection, [:int, :int], ImPlotRect.by_value
+    attach_function :ImPlot_GetPlotSize, [], ImGui::Native::ImVec2.by_value
     attach_function :ImPlot_GetStyle, [], :pointer
     attach_function :ImPlot_GetStyleColorName, [:int], :string
     attach_function :ImPlot_GetStyleColorU32, [:int], :uint
-    attach_function :ImPlot_GetStyleColorVec4, [:pointer, :int], :void
+    attach_function :ImPlot_GetStyleColorVec4, [:int], ImGui::Native::ImVec4.by_value
     attach_function :ImPlot_GetTime, [ImPlotTime.by_value, :pointer], :pointer
     attach_function :ImPlot_GetYear, [ImPlotTime.by_value], :int
     attach_function :ImPlot_HideNextItem, [:bool, :int], :void
@@ -290,6 +305,7 @@ module ImGui
     attach_function :ImPlot_ImConstrainLog, [:double], :double
     attach_function :ImPlot_ImConstrainNan, [:double], :double
     attach_function :ImPlot_ImConstrainTime, [:double], :double
+    attach_function :ImPlot_ImDoubleBits, [:double], :ulong_long
     attach_function :ImPlot_ImLerpU32, [:pointer, :int, :float], :uint
     attach_function :ImPlot_ImLog10_Float, [:float], :float
     attach_function :ImPlot_ImLog10_double, [:double], :double
@@ -390,10 +406,12 @@ module ImGui
     attach_function :ImPlot_ImSum_U8Ptr, [:pointer, :int], :uchar
     attach_function :ImPlot_ImSum_doublePtr, [:pointer, :int], :double
     attach_function :ImPlot_Initialize, [:pointer], :void
-    attach_function :ImPlot_Intersection, [:pointer, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value], :void
+    attach_function :ImPlot_Intersection, [ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value], ImGui::Native::ImVec2.by_value
     attach_function :ImPlot_IsAxisHovered, [:int], :bool
     attach_function :ImPlot_IsColorAuto_PlotCol, [:int], :bool
     attach_function :ImPlot_IsColorAuto_Vec4, [ImGui::Native::ImVec4.by_value], :bool
+    attach_function :ImPlot_IsItemHidden, [:string], :bool
+    attach_function :ImPlot_IsLastItemHidden, [], :bool
     attach_function :ImPlot_IsLeapYear, [:int], :bool
     attach_function :ImPlot_IsLegendEntryHovered, [:string], :bool
     attach_function :ImPlot_IsPlotHovered, [], :bool
@@ -406,261 +424,298 @@ module ImGui
     attach_function :ImPlot_Locator_Log10, [:pointer, ImPlotRange.by_value, :float, :bool, :ImPlotFormatter, :pointer], :void
     attach_function :ImPlot_Locator_SymLog, [:pointer, ImPlotRange.by_value, :float, :bool, :ImPlotFormatter, :pointer], :void
     attach_function :ImPlot_Locator_Time, [:pointer, ImPlotRange.by_value, :float, :bool, :ImPlotFormatter, :pointer], :void
-    attach_function :ImPlot_MakeTime, [:pointer, :int, :int, :int, :int, :int, :int, :int], :void
+    attach_function :ImPlot_MakeTime, [:int, :int, :int, :int, :int, :int, :int], ImPlotTime.by_value
     attach_function :ImPlot_MapInputDefault, [:pointer], :void
     attach_function :ImPlot_MapInputReverse, [:pointer], :void
-    attach_function :ImPlot_MkGmtTime, [:pointer, :pointer], :void
-    attach_function :ImPlot_MkLocTime, [:pointer, :pointer], :void
-    attach_function :ImPlot_MkTime, [:pointer, :pointer], :void
-    attach_function :ImPlot_NextColormapColor, [:pointer], :void
+    attach_function :ImPlot_MkGmtTime, [:pointer], ImPlotTime.by_value
+    attach_function :ImPlot_MkLocTime, [:pointer], ImPlotTime.by_value
+    attach_function :ImPlot_MkTime, [:pointer], ImPlotTime.by_value
+    attach_function :ImPlot_NextColormapColor, [], ImGui::Native::ImVec4.by_value
     attach_function :ImPlot_NextColormapColorU32, [], :uint
+    attach_function :ImPlot_NextMarker, [], :int
     attach_function :ImPlot_NiceNum, [:double, :bool], :double
-    attach_function :ImPlot_Now, [:pointer], :void
+    attach_function :ImPlot_Now, [], ImPlotTime.by_value
     attach_function :ImPlot_OrderOfMagnitude, [:double], :int
     attach_function :ImPlot_OrderToPrecision, [:int], :int
-    attach_function :ImPlot_PixelsToPlot_Float, [:pointer, :float, :float, :int, :int], :void
-    attach_function :ImPlot_PixelsToPlot_Vec2, [:pointer, ImGui::Native::ImVec2.by_value, :int, :int], :void
-    attach_function :ImPlot_PlotBarGroups_FloatPtr, [:pointer, :pointer, :int, :int, :double, :double, :int], :void
-    attach_function :ImPlot_PlotBarGroups_S16Ptr, [:pointer, :pointer, :int, :int, :double, :double, :int], :void
-    attach_function :ImPlot_PlotBarGroups_S32Ptr, [:pointer, :pointer, :int, :int, :double, :double, :int], :void
-    attach_function :ImPlot_PlotBarGroups_S64Ptr, [:pointer, :pointer, :int, :int, :double, :double, :int], :void
-    attach_function :ImPlot_PlotBarGroups_S8Ptr, [:pointer, :pointer, :int, :int, :double, :double, :int], :void
-    attach_function :ImPlot_PlotBarGroups_U16Ptr, [:pointer, :pointer, :int, :int, :double, :double, :int], :void
-    attach_function :ImPlot_PlotBarGroups_U32Ptr, [:pointer, :pointer, :int, :int, :double, :double, :int], :void
-    attach_function :ImPlot_PlotBarGroups_U64Ptr, [:pointer, :pointer, :int, :int, :double, :double, :int], :void
-    attach_function :ImPlot_PlotBarGroups_U8Ptr, [:pointer, :pointer, :int, :int, :double, :double, :int], :void
-    attach_function :ImPlot_PlotBarGroups_doublePtr, [:pointer, :pointer, :int, :int, :double, :double, :int], :void
-    attach_function :ImPlot_PlotBarsG, [:string, :ImPlotGetter, :pointer, :int, :double, :int], :void
-    attach_function :ImPlot_PlotBars_FloatPtrFloatPtr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_FloatPtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_S16PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_S16PtrS16Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_S32PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_S32PtrS32Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_S64PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_S64PtrS64Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_S8PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_S8PtrS8Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_U16PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_U16PtrU16Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_U32PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_U32PtrU32Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_U64PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_U64PtrU64Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_U8PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_U8PtrU8Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_doublePtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotBars_doublePtrdoublePtr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotDigitalG, [:string, :ImPlotGetter, :pointer, :int, :int], :void
-    attach_function :ImPlot_PlotDigital_FloatPtr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotDigital_S16Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotDigital_S32Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotDigital_S64Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotDigital_S8Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotDigital_U16Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotDigital_U32Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotDigital_U64Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotDigital_U8Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotDigital_doublePtr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotDummy, [:string, :int], :void
-    attach_function :ImPlot_PlotErrorBars_FloatPtrFloatPtrFloatPtrFloatPtr, [:string, :pointer, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_FloatPtrFloatPtrFloatPtrInt, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_S16PtrS16PtrS16PtrInt, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_S16PtrS16PtrS16PtrS16Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_S32PtrS32PtrS32PtrInt, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_S32PtrS32PtrS32PtrS32Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_S64PtrS64PtrS64PtrInt, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_S64PtrS64PtrS64PtrS64Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_S8PtrS8PtrS8PtrInt, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_S8PtrS8PtrS8PtrS8Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_U16PtrU16PtrU16PtrInt, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_U16PtrU16PtrU16PtrU16Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_U32PtrU32PtrU32PtrInt, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_U32PtrU32PtrU32PtrU32Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_U64PtrU64PtrU64PtrInt, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_U64PtrU64PtrU64PtrU64Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_U8PtrU8PtrU8PtrInt, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_U8PtrU8PtrU8PtrU8Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_doublePtrdoublePtrdoublePtrInt, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotErrorBars_doublePtrdoublePtrdoublePtrdoublePtr, [:string, :pointer, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotHeatmap_FloatPtr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, :int], :void
-    attach_function :ImPlot_PlotHeatmap_S16Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, :int], :void
-    attach_function :ImPlot_PlotHeatmap_S32Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, :int], :void
-    attach_function :ImPlot_PlotHeatmap_S64Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, :int], :void
-    attach_function :ImPlot_PlotHeatmap_S8Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, :int], :void
-    attach_function :ImPlot_PlotHeatmap_U16Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, :int], :void
-    attach_function :ImPlot_PlotHeatmap_U32Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, :int], :void
-    attach_function :ImPlot_PlotHeatmap_U64Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, :int], :void
-    attach_function :ImPlot_PlotHeatmap_U8Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, :int], :void
-    attach_function :ImPlot_PlotHeatmap_doublePtr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, :int], :void
-    attach_function :ImPlot_PlotHistogram2D_FloatPtr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram2D_S16Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram2D_S32Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram2D_S64Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram2D_S8Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram2D_U16Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram2D_U32Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram2D_U64Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram2D_U8Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram2D_doublePtr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram_FloatPtr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram_S16Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram_S32Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram_S64Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram_S8Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram_U16Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram_U32Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram_U64Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram_U8Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, :int], :double
-    attach_function :ImPlot_PlotHistogram_doublePtr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, :int], :double
-    attach_function :ImPlot_PlotImage, [:string, :ulong_long, ImPlotPoint.by_value, ImPlotPoint.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec4.by_value, :int], :void
-    attach_function :ImPlot_PlotInfLines_FloatPtr, [:string, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotInfLines_S16Ptr, [:string, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotInfLines_S32Ptr, [:string, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotInfLines_S64Ptr, [:string, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotInfLines_S8Ptr, [:string, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotInfLines_U16Ptr, [:string, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotInfLines_U32Ptr, [:string, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotInfLines_U64Ptr, [:string, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotInfLines_U8Ptr, [:string, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotInfLines_doublePtr, [:string, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLineG, [:string, :ImPlotGetter, :pointer, :int, :int], :void
-    attach_function :ImPlot_PlotLine_FloatPtrFloatPtr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_FloatPtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_S16PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_S16PtrS16Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_S32PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_S32PtrS32Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_S64PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_S64PtrS64Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_S8PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_S8PtrS8Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_U16PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_U16PtrU16Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_U32PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_U32PtrU32Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_U64PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_U64PtrU64Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_U8PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_U8PtrU8Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_doublePtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotLine_doublePtrdoublePtr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotPieChart_FloatPtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_FloatPtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_S16PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_S16PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_S32PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_S32PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_S64PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_S64PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_S8PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_S8PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_U16PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_U16PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_U32PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_U32PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_U64PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_U64PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_U8PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_U8PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_doublePtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, :int], :void
-    attach_function :ImPlot_PlotPieChart_doublePtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, :int], :void
-    attach_function :ImPlot_PlotScatterG, [:string, :ImPlotGetter, :pointer, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_FloatPtrFloatPtr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_FloatPtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_S16PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_S16PtrS16Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_S32PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_S32PtrS32Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_S64PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_S64PtrS64Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_S8PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_S8PtrS8Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_U16PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_U16PtrU16Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_U32PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_U32PtrU32Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_U64PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_U64PtrU64Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_U8PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_U8PtrU8Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_doublePtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotScatter_doublePtrdoublePtr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShadedG, [:string, :ImPlotGetter, :pointer, :ImPlotGetter, :pointer, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_FloatPtrFloatPtrFloatPtr, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_FloatPtrFloatPtrInt, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_FloatPtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S16PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S16PtrS16PtrInt, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S16PtrS16PtrS16Ptr, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S32PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S32PtrS32PtrInt, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S32PtrS32PtrS32Ptr, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S64PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S64PtrS64PtrInt, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S64PtrS64PtrS64Ptr, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S8PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S8PtrS8PtrInt, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_S8PtrS8PtrS8Ptr, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U16PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U16PtrU16PtrInt, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U16PtrU16PtrU16Ptr, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U32PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U32PtrU32PtrInt, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U32PtrU32PtrU32Ptr, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U64PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U64PtrU64PtrInt, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U64PtrU64PtrU64Ptr, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U8PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U8PtrU8PtrInt, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_U8PtrU8PtrU8Ptr, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_doublePtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_doublePtrdoublePtrInt, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotShaded_doublePtrdoublePtrdoublePtr, [:string, :pointer, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairsG, [:string, :ImPlotGetter, :pointer, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_FloatPtrFloatPtr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_FloatPtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_S16PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_S16PtrS16Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_S32PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_S32PtrS32Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_S64PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_S64PtrS64Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_S8PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_S8PtrS8Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_U16PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_U16PtrU16Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_U32PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_U32PtrU32Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_U64PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_U64PtrU64Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_U8PtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_U8PtrU8Ptr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_doublePtrInt, [:string, :pointer, :int, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStairs_doublePtrdoublePtr, [:string, :pointer, :pointer, :int, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_FloatPtrFloatPtr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_FloatPtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_S16PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_S16PtrS16Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_S32PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_S32PtrS32Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_S64PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_S64PtrS64Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_S8PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_S8PtrS8Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_U16PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_U16PtrU16Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_U32PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_U32PtrU32Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_U64PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_U64PtrU64Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_U8PtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_U8PtrU8Ptr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_doublePtrInt, [:string, :pointer, :int, :double, :double, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotStems_doublePtrdoublePtr, [:string, :pointer, :pointer, :int, :double, :int, :int, :int], :void
-    attach_function :ImPlot_PlotText, [:string, :double, :double, ImGui::Native::ImVec2.by_value, :int], :void
-    attach_function :ImPlot_PlotToPixels_PlotPoInt, [:pointer, ImPlotPoint.by_value, :int, :int], :void
-    attach_function :ImPlot_PlotToPixels_double, [:pointer, :double, :double, :int, :int], :void
+    attach_function :ImPlot_PixelsToPlot_Float, [:float, :float, :int, :int], ImPlotPoint.by_value
+    attach_function :ImPlot_PixelsToPlot_Vec2, [ImGui::Native::ImVec2.by_value, :int, :int], ImPlotPoint.by_value
+    attach_function :ImPlot_PlotBarGroups_FloatPtr, [:pointer, :pointer, :int, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBarGroups_S16Ptr, [:pointer, :pointer, :int, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBarGroups_S32Ptr, [:pointer, :pointer, :int, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBarGroups_S64Ptr, [:pointer, :pointer, :int, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBarGroups_S8Ptr, [:pointer, :pointer, :int, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBarGroups_U16Ptr, [:pointer, :pointer, :int, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBarGroups_U32Ptr, [:pointer, :pointer, :int, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBarGroups_U64Ptr, [:pointer, :pointer, :int, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBarGroups_U8Ptr, [:pointer, :pointer, :int, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBarGroups_doublePtr, [:pointer, :pointer, :int, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBarsG, [:string, :ImPlotGetter, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBarsG_LJ, [:string, ImPlotPoint.by_value, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_FloatPtrFloatPtr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_FloatPtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_S16PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_S16PtrS16Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_S32PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_S32PtrS32Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_S64PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_S64PtrS64Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_S8PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_S8PtrS8Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_U16PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_U16PtrU16Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_U32PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_U32PtrU32Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_U64PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_U64PtrU64Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_U8PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_U8PtrU8Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_doublePtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBars_doublePtrdoublePtr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_FloatPtrFloatPtrFloatPtr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_FloatPtrFloatPtrInt, [:string, :pointer, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_S16PtrS16PtrInt, [:string, :pointer, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_S16PtrS16PtrS16Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_S32PtrS32PtrInt, [:string, :pointer, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_S32PtrS32PtrS32Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_S64PtrS64PtrInt, [:string, :pointer, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_S64PtrS64PtrS64Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_S8PtrS8PtrInt, [:string, :pointer, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_S8PtrS8PtrS8Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_U16PtrU16PtrInt, [:string, :pointer, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_U16PtrU16PtrU16Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_U32PtrU32PtrInt, [:string, :pointer, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_U32PtrU32PtrU32Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_U64PtrU64PtrInt, [:string, :pointer, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_U64PtrU64PtrU64Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_U8PtrU8PtrInt, [:string, :pointer, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_U8PtrU8PtrU8Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_doublePtrdoublePtrInt, [:string, :pointer, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotBubbles_doublePtrdoublePtrdoublePtr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigitalG, [:string, :ImPlotGetter, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigitalG_LJ, [:string, ImPlotPoint.by_value, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigital_FloatPtr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigital_S16Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigital_S32Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigital_S64Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigital_S8Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigital_U16Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigital_U32Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigital_U64Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigital_U8Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDigital_doublePtr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotDummy, [:string, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_FloatPtrFloatPtrFloatPtrFloatPtr, [:string, :pointer, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_FloatPtrFloatPtrFloatPtrInt, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_S16PtrS16PtrS16PtrInt, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_S16PtrS16PtrS16PtrS16Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_S32PtrS32PtrS32PtrInt, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_S32PtrS32PtrS32PtrS32Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_S64PtrS64PtrS64PtrInt, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_S64PtrS64PtrS64PtrS64Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_S8PtrS8PtrS8PtrInt, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_S8PtrS8PtrS8PtrS8Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_U16PtrU16PtrU16PtrInt, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_U16PtrU16PtrU16PtrU16Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_U32PtrU32PtrU32PtrInt, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_U32PtrU32PtrU32PtrU32Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_U64PtrU64PtrU64PtrInt, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_U64PtrU64PtrU64PtrU64Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_U8PtrU8PtrU8PtrInt, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_U8PtrU8PtrU8PtrU8Ptr, [:string, :pointer, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_doublePtrdoublePtrdoublePtrInt, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotErrorBars_doublePtrdoublePtrdoublePtrdoublePtr, [:string, :pointer, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotHeatmap_FloatPtr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotHeatmap_S16Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotHeatmap_S32Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotHeatmap_S64Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotHeatmap_S8Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotHeatmap_U16Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotHeatmap_U32Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotHeatmap_U64Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotHeatmap_U8Ptr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotHeatmap_doublePtr, [:string, :pointer, :int, :int, :double, :double, :string, ImPlotPoint.by_value, ImPlotPoint.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotHistogram2D_FloatPtr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram2D_S16Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram2D_S32Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram2D_S64Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram2D_S8Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram2D_U16Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram2D_U32Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram2D_U64Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram2D_U8Ptr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram2D_doublePtr, [:string, :pointer, :pointer, :int, :int, :int, ImPlotRect.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram_FloatPtr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram_S16Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram_S32Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram_S64Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram_S8Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram_U16Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram_U32Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram_U64Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram_U8Ptr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotHistogram_doublePtr, [:string, :pointer, :int, :int, :double, ImPlotRange.by_value, ImPlotSpec.by_value], :double
+    attach_function :ImPlot_PlotImage, [:string, ImGui::Native::ImTextureRef.by_value, ImPlotPoint.by_value, ImPlotPoint.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec2.by_value, ImGui::Native::ImVec4.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotInfLines_FloatPtr, [:string, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotInfLines_S16Ptr, [:string, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotInfLines_S32Ptr, [:string, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotInfLines_S64Ptr, [:string, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotInfLines_S8Ptr, [:string, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotInfLines_U16Ptr, [:string, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotInfLines_U32Ptr, [:string, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotInfLines_U64Ptr, [:string, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotInfLines_U8Ptr, [:string, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotInfLines_doublePtr, [:string, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLineG, [:string, :ImPlotGetter, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLineG_LJ, [:string, ImPlotPoint.by_value, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_FloatPtrFloatPtr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_FloatPtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_S16PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_S16PtrS16Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_S32PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_S32PtrS32Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_S64PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_S64PtrS64Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_S8PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_S8PtrS8Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_U16PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_U16PtrU16Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_U32PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_U32PtrU32Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_U64PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_U64PtrU64Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_U8PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_U8PtrU8Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_doublePtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotLine_doublePtrdoublePtr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_FloatPtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_FloatPtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_S16PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_S16PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_S32PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_S32PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_S64PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_S64PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_S8PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_S8PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_U16PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_U16PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_U32PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_U32PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_U64PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_U64PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_U8PtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_U8PtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_doublePtrPlotFormatter, [:pointer, :pointer, :int, :double, :double, :double, :ImPlotFormatter, :pointer, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPieChart_doublePtrStr, [:pointer, :pointer, :int, :double, :double, :double, :string, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPolygon_FloatPtr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPolygon_S16Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPolygon_S32Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPolygon_S64Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPolygon_S8Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPolygon_U16Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPolygon_U32Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPolygon_U64Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPolygon_U8Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotPolygon_doublePtr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatterG, [:string, :ImPlotGetter, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatterG_LJ, [:string, ImPlotPoint.by_value, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_FloatPtrFloatPtr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_FloatPtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_S16PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_S16PtrS16Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_S32PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_S32PtrS32Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_S64PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_S64PtrS64Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_S8PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_S8PtrS8Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_U16PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_U16PtrU16Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_U32PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_U32PtrU32Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_U64PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_U64PtrU64Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_U8PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_U8PtrU8Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_doublePtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotScatter_doublePtrdoublePtr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShadedG, [:string, :ImPlotGetter, :pointer, :ImPlotGetter, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShadedG_LJ, [:string, ImPlotPoint.by_value, :pointer, ImPlotPoint.by_value, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_FloatPtrFloatPtrFloatPtr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_FloatPtrFloatPtrInt, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_FloatPtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S16PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S16PtrS16PtrInt, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S16PtrS16PtrS16Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S32PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S32PtrS32PtrInt, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S32PtrS32PtrS32Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S64PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S64PtrS64PtrInt, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S64PtrS64PtrS64Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S8PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S8PtrS8PtrInt, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_S8PtrS8PtrS8Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U16PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U16PtrU16PtrInt, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U16PtrU16PtrU16Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U32PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U32PtrU32PtrInt, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U32PtrU32PtrU32Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U64PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U64PtrU64PtrInt, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U64PtrU64PtrU64Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U8PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U8PtrU8PtrInt, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_U8PtrU8PtrU8Ptr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_doublePtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_doublePtrdoublePtrInt, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotShaded_doublePtrdoublePtrdoublePtr, [:string, :pointer, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairsG, [:string, :ImPlotGetter, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairsG_LJ, [:string, ImPlotPoint.by_value, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_FloatPtrFloatPtr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_FloatPtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_S16PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_S16PtrS16Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_S32PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_S32PtrS32Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_S64PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_S64PtrS64Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_S8PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_S8PtrS8Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_U16PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_U16PtrU16Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_U32PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_U32PtrU32Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_U64PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_U64PtrU64Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_U8PtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_U8PtrU8Ptr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_doublePtrInt, [:string, :pointer, :int, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStairs_doublePtrdoublePtr, [:string, :pointer, :pointer, :int, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_FloatPtrFloatPtr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_FloatPtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_S16PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_S16PtrS16Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_S32PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_S32PtrS32Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_S64PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_S64PtrS64Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_S8PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_S8PtrS8Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_U16PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_U16PtrU16Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_U32PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_U32PtrU32Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_U64PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_U64PtrU64Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_U8PtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_U8PtrU8Ptr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_doublePtrInt, [:string, :pointer, :int, :double, :double, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotStems_doublePtrdoublePtr, [:string, :pointer, :pointer, :int, :double, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotText, [:string, :double, :double, ImGui::Native::ImVec2.by_value, ImPlotSpec.by_value], :void
+    attach_function :ImPlot_PlotToPixels_PlotPoint, [ImPlotPoint.by_value, :int, :int], ImGui::Native::ImVec2.by_value
+    attach_function :ImPlot_PlotToPixels_double, [:double, :double, :int, :int], ImGui::Native::ImVec2.by_value
     attach_function :ImPlot_PopColormap, [:int], :void
     attach_function :ImPlot_PopPlotClipRect, [], :void
     attach_function :ImPlot_PopStyleColor, [:int], :void
@@ -680,9 +735,9 @@ module ImGui
     attach_function :ImPlot_ResetCtxForNextAlignedPlots, [:pointer], :void
     attach_function :ImPlot_ResetCtxForNextPlot, [:pointer], :void
     attach_function :ImPlot_ResetCtxForNextSubplot, [:pointer], :void
-    attach_function :ImPlot_RoundTime, [:pointer, ImPlotTime.by_value, :int], :void
+    attach_function :ImPlot_RoundTime, [ImPlotTime.by_value, :int], ImPlotTime.by_value
     attach_function :ImPlot_RoundTo, [:double, :int], :double
-    attach_function :ImPlot_SampleColormap, [:pointer, :float, :int], :void
+    attach_function :ImPlot_SampleColormap, [:float, :int], ImGui::Native::ImVec4.by_value
     attach_function :ImPlot_SampleColormapU32, [:float, :int], :uint
     attach_function :ImPlot_SetAxes, [:int, :int], :void
     attach_function :ImPlot_SetAxis, [:int], :void
@@ -693,10 +748,6 @@ module ImGui
     attach_function :ImPlot_SetNextAxisLimits, [:int, :double, :double, :int], :void
     attach_function :ImPlot_SetNextAxisLinks, [:int, :pointer, :pointer], :void
     attach_function :ImPlot_SetNextAxisToFit, [:int], :void
-    attach_function :ImPlot_SetNextErrorBarStyle, [ImGui::Native::ImVec4.by_value, :float, :float], :void
-    attach_function :ImPlot_SetNextFillStyle, [ImGui::Native::ImVec4.by_value, :float], :void
-    attach_function :ImPlot_SetNextLineStyle, [ImGui::Native::ImVec4.by_value, :float], :void
-    attach_function :ImPlot_SetNextMarkerStyle, [:int, :float, ImGui::Native::ImVec4.by_value, :float, ImGui::Native::ImVec4.by_value], :void
     attach_function :ImPlot_SetupAxes, [:string, :string, :int, :int], :void
     attach_function :ImPlot_SetupAxesLimits, [:double, :double, :double, :double, :int], :void
     attach_function :ImPlot_SetupAxis, [:int, :string, :int], :void
@@ -736,9 +787,11 @@ module ImGui
     attach_function :ImPlot_SubplotNextCell, [], :void
     attach_function :ImPlot_TagXV, [:double, ImGui::Native::ImVec4.by_value, :string, :pointer], :void
     attach_function :ImPlot_TagX_Bool, [:double, ImGui::Native::ImVec4.by_value, :bool], :void
+    attach_function :ImPlot_TagX_Str0, [:double, ImGui::Native::ImVec4.by_value, :string], :void
     attach_function :ImPlot_TagYV, [:double, ImGui::Native::ImVec4.by_value, :string, :pointer], :void
     attach_function :ImPlot_TagY_Bool, [:double, ImGui::Native::ImVec4.by_value, :bool], :void
-    attach_function :ImPlot_Today, [:pointer], :void
+    attach_function :ImPlot_TagY_Str0, [:double, ImGui::Native::ImVec4.by_value, :string], :void
+    attach_function :ImPlot_Today, [], ImPlotTime.by_value
     attach_function :ImPlot_TransformForward_Log10, [:double, :pointer], :double
     attach_function :ImPlot_TransformForward_Logit, [:double, :pointer], :double
     attach_function :ImPlot_TransformForward_SymLog, [:double, :pointer], :double

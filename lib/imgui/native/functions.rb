@@ -10,7 +10,7 @@ module ImGui
     attach_function :ImBitVector_Create, [:pointer, :int], :void
     attach_function :ImBitVector_SetBit, [:pointer, :int], :void
     attach_function :ImBitVector_TestBit, [:pointer, :int], :bool
-    attach_function :ImColor_HSV, [:pointer, :float, :float, :float, :float], :void
+    attach_function :ImColor_HSV, [:float, :float, :float, :float], ImColor.by_value
     attach_function :ImColor_ImColor_Float, [:float, :float, :float, :float], :pointer
     attach_function :ImColor_ImColor_Int, [:int, :int, :int, :int], :pointer
     attach_function :ImColor_ImColor_Nil, [], :pointer
@@ -39,38 +39,40 @@ module ImGui
     attach_function :ImDrawListSplitter_SetCurrentChannel, [:pointer, :pointer, :int], :void
     attach_function :ImDrawListSplitter_Split, [:pointer, :pointer, :int], :void
     attach_function :ImDrawListSplitter_destroy, [:pointer], :void
-    attach_function :ImDrawList_AddBezierCubic, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int], :void
-    attach_function :ImDrawList_AddBezierQuadratic, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int], :void
+    attach_function :ImDrawList_AddBezierCubic, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int, :int], :void
+    attach_function :ImDrawList_AddBezierQuadratic, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int, :int], :void
     attach_function :ImDrawList_AddCallback, [:pointer, :ImDrawCallback, :pointer, :size_t], :void
-    attach_function :ImDrawList_AddCircle, [:pointer, ImVec2.by_value, :float, :uint, :int, :float], :void
+    attach_function :ImDrawList_AddCircle, [:pointer, ImVec2.by_value, :float, :uint, :int, :float, :int], :void
     attach_function :ImDrawList_AddCircleFilled, [:pointer, ImVec2.by_value, :float, :uint, :int], :void
     attach_function :ImDrawList_AddConcavePolyFilled, [:pointer, :pointer, :int, :uint], :void
-    attach_function :ImDrawList_AddConvexPolyFilled, [:pointer, :pointer, :int, :uint], :void
+    attach_function :ImDrawList_AddConvexPolyFilled, [:pointer, :pointer, :int, :uint, :int], :void
     attach_function :ImDrawList_AddDrawCmd, [:pointer], :void
-    attach_function :ImDrawList_AddEllipse, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int, :float], :void
+    attach_function :ImDrawList_AddEllipse, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int, :float, :int], :void
     attach_function :ImDrawList_AddEllipseFilled, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int], :void
-    attach_function :ImDrawList_AddImage, [:pointer, :ulong_long, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint], :void
-    attach_function :ImDrawList_AddImageQuad, [:pointer, :ulong_long, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint], :void
-    attach_function :ImDrawList_AddImageRounded, [:pointer, :ulong_long, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int], :void
-    attach_function :ImDrawList_AddLine, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float], :void
-    attach_function :ImDrawList_AddNgon, [:pointer, ImVec2.by_value, :float, :uint, :int, :float], :void
+    attach_function :ImDrawList_AddImage, [:pointer, ImTextureRef.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint], :void
+    attach_function :ImDrawList_AddImageQuad, [:pointer, ImTextureRef.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint], :void
+    attach_function :ImDrawList_AddImageRounded, [:pointer, ImTextureRef.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int], :void
+    attach_function :ImDrawList_AddLine, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int], :void
+    attach_function :ImDrawList_AddLineH, [:pointer, :float, :float, :float, :uint, :float, :int], :void
+    attach_function :ImDrawList_AddLineV, [:pointer, :float, :float, :float, :uint, :float, :int], :void
+    attach_function :ImDrawList_AddNgon, [:pointer, ImVec2.by_value, :float, :uint, :int, :float, :int], :void
     attach_function :ImDrawList_AddNgonFilled, [:pointer, ImVec2.by_value, :float, :uint, :int], :void
-    attach_function :ImDrawList_AddPolyline, [:pointer, :pointer, :int, :uint, :int, :float], :void
-    attach_function :ImDrawList_AddQuad, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint, :float], :void
+    attach_function :ImDrawList_AddPolyline, [:pointer, :pointer, :int, :uint, :float, :int], :void
+    attach_function :ImDrawList_AddQuad, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int], :void
     attach_function :ImDrawList_AddQuadFilled, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint], :void
-    attach_function :ImDrawList_AddRect, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int, :float], :void
+    attach_function :ImDrawList_AddRect, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, :float, :int], :void
     attach_function :ImDrawList_AddRectFilled, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int], :void
     attach_function :ImDrawList_AddRectFilledMultiColor, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :uint, :uint, :uint], :void
     attach_function :ImDrawList_AddText_FontPtr, [:pointer, :pointer, :float, ImVec2.by_value, :uint, :string, :string, :float, :pointer], :void
     attach_function :ImDrawList_AddText_Vec2, [:pointer, ImVec2.by_value, :uint, :string, :string], :void
-    attach_function :ImDrawList_AddTriangle, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint, :float], :void
+    attach_function :ImDrawList_AddTriangle, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int], :void
     attach_function :ImDrawList_AddTriangleFilled, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint], :void
     attach_function :ImDrawList_ChannelsMerge, [:pointer], :void
     attach_function :ImDrawList_ChannelsSetCurrent, [:pointer, :int], :void
     attach_function :ImDrawList_ChannelsSplit, [:pointer, :int], :void
     attach_function :ImDrawList_CloneOutput, [:pointer], :pointer
-    attach_function :ImDrawList_GetClipRectMax, [:pointer, :pointer], :void
-    attach_function :ImDrawList_GetClipRectMin, [:pointer, :pointer], :void
+    attach_function :ImDrawList_GetClipRectMax, [:pointer], ImVec2.by_value
+    attach_function :ImDrawList_GetClipRectMin, [:pointer], ImVec2.by_value
     attach_function :ImDrawList_ImDrawList, [:pointer], :pointer
     attach_function :ImDrawList_PathArcTo, [:pointer, ImVec2.by_value, :float, :float, :float, :int], :void
     attach_function :ImDrawList_PathArcToFast, [:pointer, ImVec2.by_value, :float, :int, :int], :void
@@ -79,13 +81,14 @@ module ImGui
     attach_function :ImDrawList_PathClear, [:pointer], :void
     attach_function :ImDrawList_PathEllipticalArcTo, [:pointer, ImVec2.by_value, ImVec2.by_value, :float, :float, :float, :int], :void
     attach_function :ImDrawList_PathFillConcave, [:pointer, :uint], :void
-    attach_function :ImDrawList_PathFillConvex, [:pointer, :uint], :void
+    attach_function :ImDrawList_PathFillConvex, [:pointer, :uint, :int], :void
     attach_function :ImDrawList_PathLineTo, [:pointer, ImVec2.by_value], :void
     attach_function :ImDrawList_PathLineToMergeDuplicate, [:pointer, ImVec2.by_value], :void
     attach_function :ImDrawList_PathRect, [:pointer, ImVec2.by_value, ImVec2.by_value, :float, :int], :void
-    attach_function :ImDrawList_PathStroke, [:pointer, :uint, :int, :float], :void
+    attach_function :ImDrawList_PathStroke, [:pointer, :uint, :float, :int], :void
     attach_function :ImDrawList_PopClipRect, [:pointer], :void
-    attach_function :ImDrawList_PopTextureID, [:pointer], :void
+    attach_function :ImDrawList_PopDrawFlag, [:pointer], :void
+    attach_function :ImDrawList_PopTexture, [:pointer], :void
     attach_function :ImDrawList_PrimQuadUV, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint], :void
     attach_function :ImDrawList_PrimRect, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint], :void
     attach_function :ImDrawList_PrimRectUV, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :uint], :void
@@ -96,52 +99,61 @@ module ImGui
     attach_function :ImDrawList_PrimWriteVtx, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint], :void
     attach_function :ImDrawList_PushClipRect, [:pointer, ImVec2.by_value, ImVec2.by_value, :bool], :void
     attach_function :ImDrawList_PushClipRectFullScreen, [:pointer], :void
-    attach_function :ImDrawList_PushTextureID, [:pointer, :ulong_long], :void
+    attach_function :ImDrawList_PushDrawFlag, [:pointer, :int, :bool], :void
+    attach_function :ImDrawList_PushTexture, [:pointer, ImTextureRef.by_value], :void
+    attach_function :ImDrawList__AddLine, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, :int], :void
+    attach_function :ImDrawList__AddPolyline, [:pointer, :pointer, :int, :uint, :float, :int, :float], :void
+    attach_function :ImDrawList__AddRectBaked, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, :float, ImVec4.by_value, :int], :void
+    attach_function :ImDrawList__AddRectFilledBaked, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, ImVec4.by_value, :int], :void
+    attach_function :ImDrawList__AddRectTinyRounding, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, :float, :int], :void
     attach_function :ImDrawList__CalcCircleAutoSegmentCount, [:pointer, :float], :int
+    attach_function :ImDrawList__CalculateCenterBiasedOffset, [:pointer, :float], :float
     attach_function :ImDrawList__ClearFreeMemory, [:pointer], :void
     attach_function :ImDrawList__OnChangedClipRect, [:pointer], :void
-    attach_function :ImDrawList__OnChangedTextureID, [:pointer], :void
+    attach_function :ImDrawList__OnChangedTexture, [:pointer], :void
     attach_function :ImDrawList__OnChangedVtxOffset, [:pointer], :void
     attach_function :ImDrawList__PathArcToFastEx, [:pointer, ImVec2.by_value, :float, :int, :int, :int], :void
     attach_function :ImDrawList__PathArcToN, [:pointer, ImVec2.by_value, :float, :float, :float, :int], :void
     attach_function :ImDrawList__PopUnusedDrawCmd, [:pointer], :void
     attach_function :ImDrawList__ResetForNewFrame, [:pointer], :void
-    attach_function :ImDrawList__SetTextureID, [:pointer, :ulong_long], :void
+    attach_function :ImDrawList__SelectLineTexture, [:pointer, :float, :pointer, :pointer, :pointer, :int], :void
+    attach_function :ImDrawList__SetDrawListSharedData, [:pointer, :pointer], :void
+    attach_function :ImDrawList__SetPixelDensity, [:pointer, :float], :void
+    attach_function :ImDrawList__SetTexture, [:pointer, ImTextureRef.by_value], :void
     attach_function :ImDrawList__TryMergeDrawCmds, [:pointer], :void
     attach_function :ImDrawList_destroy, [:pointer], :void
-    attach_function :ImFontAtlasCustomRect_ImFontAtlasCustomRect, [], :pointer
-    attach_function :ImFontAtlasCustomRect_IsPacked, [:pointer], :bool
-    attach_function :ImFontAtlasCustomRect_destroy, [:pointer], :void
-    attach_function :ImFontAtlas_AddCustomRectFontGlyph, [:pointer, :pointer, :ushort, :int, :int, :float, ImVec2.by_value], :int
-    attach_function :ImFontAtlas_AddCustomRectRegular, [:pointer, :int, :int], :int
+    attach_function :ImFontAtlasBuilder_ImFontAtlasBuilder, [], :pointer
+    attach_function :ImFontAtlasBuilder_destroy, [:pointer], :void
+    attach_function :ImFontAtlasRect_ImFontAtlasRect, [], :pointer
+    attach_function :ImFontAtlasRect_destroy, [:pointer], :void
+    attach_function :ImFontAtlas_AddCustomRect, [:pointer, :int, :int, :pointer], :int
     attach_function :ImFontAtlas_AddFont, [:pointer, :pointer], :pointer
     attach_function :ImFontAtlas_AddFontDefault, [:pointer, :pointer], :pointer
+    attach_function :ImFontAtlas_AddFontDefaultBitmap, [:pointer, :pointer], :pointer
+    attach_function :ImFontAtlas_AddFontDefaultVector, [:pointer, :pointer], :pointer
     attach_function :ImFontAtlas_AddFontFromFileTTF, [:pointer, :string, :float, :pointer, :pointer], :pointer
     attach_function :ImFontAtlas_AddFontFromMemoryCompressedBase85TTF, [:pointer, :string, :float, :pointer, :pointer], :pointer
     attach_function :ImFontAtlas_AddFontFromMemoryCompressedTTF, [:pointer, :pointer, :int, :float, :pointer, :pointer], :pointer
     attach_function :ImFontAtlas_AddFontFromMemoryTTF, [:pointer, :pointer, :int, :float, :pointer, :pointer], :pointer
-    attach_function :ImFontAtlas_Build, [:pointer], :bool
-    attach_function :ImFontAtlas_CalcCustomRectUV, [:pointer, :pointer, :pointer, :pointer], :void
     attach_function :ImFontAtlas_Clear, [:pointer], :void
     attach_function :ImFontAtlas_ClearFonts, [:pointer], :void
     attach_function :ImFontAtlas_ClearInputData, [:pointer], :void
     attach_function :ImFontAtlas_ClearTexData, [:pointer], :void
-    attach_function :ImFontAtlas_GetCustomRectByIndex, [:pointer, :int], :pointer
-    attach_function :ImFontAtlas_GetGlyphRangesChineseFull, [:pointer], :pointer
-    attach_function :ImFontAtlas_GetGlyphRangesChineseSimplifiedCommon, [:pointer], :pointer
-    attach_function :ImFontAtlas_GetGlyphRangesCyrillic, [:pointer], :pointer
+    attach_function :ImFontAtlas_CompactCache, [:pointer], :void
+    attach_function :ImFontAtlas_GetCustomRect, [:pointer, :int, :pointer], :bool
     attach_function :ImFontAtlas_GetGlyphRangesDefault, [:pointer], :pointer
-    attach_function :ImFontAtlas_GetGlyphRangesGreek, [:pointer], :pointer
-    attach_function :ImFontAtlas_GetGlyphRangesJapanese, [:pointer], :pointer
-    attach_function :ImFontAtlas_GetGlyphRangesKorean, [:pointer], :pointer
-    attach_function :ImFontAtlas_GetGlyphRangesThai, [:pointer], :pointer
-    attach_function :ImFontAtlas_GetGlyphRangesVietnamese, [:pointer], :pointer
-    attach_function :ImFontAtlas_GetTexDataAsAlpha8, [:pointer, :pointer, :pointer, :pointer, :pointer], :void
-    attach_function :ImFontAtlas_GetTexDataAsRGBA32, [:pointer, :pointer, :pointer, :pointer, :pointer], :void
     attach_function :ImFontAtlas_ImFontAtlas, [], :pointer
-    attach_function :ImFontAtlas_IsBuilt, [:pointer], :bool
-    attach_function :ImFontAtlas_SetTexID, [:pointer, :ulong_long], :void
+    attach_function :ImFontAtlas_RemoveCustomRect, [:pointer, :int], :void
+    attach_function :ImFontAtlas_RemoveFont, [:pointer, :pointer], :void
+    attach_function :ImFontAtlas_SetFontLoader, [:pointer, :pointer], :void
     attach_function :ImFontAtlas_destroy, [:pointer], :void
+    attach_function :ImFontBaked_ClearOutputData, [:pointer], :void
+    attach_function :ImFontBaked_FindGlyph, [:pointer, :ushort], :pointer
+    attach_function :ImFontBaked_FindGlyphNoFallback, [:pointer, :ushort], :pointer
+    attach_function :ImFontBaked_GetCharAdvance, [:pointer, :ushort], :float
+    attach_function :ImFontBaked_ImFontBaked, [], :pointer
+    attach_function :ImFontBaked_IsGlyphLoaded, [:pointer, :ushort], :bool
+    attach_function :ImFontBaked_destroy, [:pointer], :void
     attach_function :ImFontConfig_ImFontConfig, [], :pointer
     attach_function :ImFontConfig_destroy, [:pointer], :void
     attach_function :ImFontGlyphRangesBuilder_AddChar, [:pointer, :ushort], :void
@@ -153,22 +165,23 @@ module ImGui
     attach_function :ImFontGlyphRangesBuilder_ImFontGlyphRangesBuilder, [], :pointer
     attach_function :ImFontGlyphRangesBuilder_SetBit, [:pointer, :size_t], :void
     attach_function :ImFontGlyphRangesBuilder_destroy, [:pointer], :void
-    attach_function :ImFont_AddGlyph, [:pointer, :pointer, :ushort, :float, :float, :float, :float, :float, :float, :float, :float, :float], :void
-    attach_function :ImFont_AddRemapChar, [:pointer, :ushort, :ushort, :bool], :void
-    attach_function :ImFont_BuildLookupTable, [:pointer], :void
-    attach_function :ImFont_CalcTextSizeA, [:pointer, :pointer, :float, :float, :float, :string, :string, :pointer], :void
-    attach_function :ImFont_CalcWordWrapPositionA, [:pointer, :float, :string, :string, :float], :string
+    attach_function :ImFontGlyph_ImFontGlyph, [], :pointer
+    attach_function :ImFontGlyph_destroy, [:pointer], :void
+    attach_function :ImFontLoader_ImFontLoader, [], :pointer
+    attach_function :ImFontLoader_destroy, [:pointer], :void
+    attach_function :ImFont_AddRemapCodepoint, [:pointer, :ushort, :ushort], :void
+    attach_function :ImFont_AddRemapCodepointToGlyphIndex, [:pointer, :ushort, :int, :int], :void
+    attach_function :ImFont_CalcTextSizeA, [:pointer, :float, :float, :float, :string, :string, :pointer], ImVec2.by_value
+    attach_function :ImFont_CalcWordWrapPosition, [:pointer, :float, :string, :string, :float], :string
     attach_function :ImFont_ClearOutputData, [:pointer], :void
-    attach_function :ImFont_FindGlyph, [:pointer, :ushort], :pointer
-    attach_function :ImFont_FindGlyphNoFallback, [:pointer, :ushort], :pointer
-    attach_function :ImFont_GetCharAdvance, [:pointer, :ushort], :float
     attach_function :ImFont_GetDebugName, [:pointer], :string
-    attach_function :ImFont_GrowIndex, [:pointer, :int], :void
+    attach_function :ImFont_GetFontBaked, [:pointer, :float, :float], :pointer
     attach_function :ImFont_ImFont, [], :pointer
+    attach_function :ImFont_IsGlyphInFont, [:pointer, :ushort], :bool
     attach_function :ImFont_IsGlyphRangeUnused, [:pointer, :uint, :uint], :bool
     attach_function :ImFont_IsLoaded, [:pointer], :bool
-    attach_function :ImFont_RenderChar, [:pointer, :pointer, :float, ImVec2.by_value, :uint, :ushort], :void
-    attach_function :ImFont_RenderText, [:pointer, :pointer, :float, ImVec2.by_value, :uint, ImVec4.by_value, :string, :string, :float, :bool], :void
+    attach_function :ImFont_RenderChar, [:pointer, :pointer, :float, ImVec2.by_value, :uint, :ushort, :pointer], :void
+    attach_function :ImFont_RenderText, [:pointer, :pointer, :float, ImVec2.by_value, :uint, ImVec4.by_value, :string, :string, :float, :int], :void
     attach_function :ImFont_destroy, [:pointer], :void
     attach_function :ImGuiBoxSelectState_ImGuiBoxSelectState, [], :pointer
     attach_function :ImGuiBoxSelectState_destroy, [:pointer], :void
@@ -180,6 +193,8 @@ module ImGui
     attach_function :ImGuiContext_destroy, [:pointer], :void
     attach_function :ImGuiDebugAllocInfo_ImGuiDebugAllocInfo, [], :pointer
     attach_function :ImGuiDebugAllocInfo_destroy, [:pointer], :void
+    attach_function :ImGuiDebugItemPathQuery_ImGuiDebugItemPathQuery, [], :pointer
+    attach_function :ImGuiDebugItemPathQuery_destroy, [:pointer], :void
     attach_function :ImGuiDockContext_ImGuiDockContext, [], :pointer
     attach_function :ImGuiDockContext_destroy, [:pointer], :void
     attach_function :ImGuiDockNode_ImGuiDockNode, [:uint], :pointer
@@ -192,12 +207,14 @@ module ImGui
     attach_function :ImGuiDockNode_IsNoTabBar, [:pointer], :bool
     attach_function :ImGuiDockNode_IsRootNode, [:pointer], :bool
     attach_function :ImGuiDockNode_IsSplitNode, [:pointer], :bool
-    attach_function :ImGuiDockNode_Rect, [:pointer, :pointer], :void
+    attach_function :ImGuiDockNode_Rect, [:pointer], ImRect.by_value
     attach_function :ImGuiDockNode_SetLocalFlags, [:pointer, :int], :void
     attach_function :ImGuiDockNode_UpdateMergedFlags, [:pointer], :void
     attach_function :ImGuiDockNode_destroy, [:pointer], :void
     attach_function :ImGuiErrorRecoveryState_ImGuiErrorRecoveryState, [], :pointer
     attach_function :ImGuiErrorRecoveryState_destroy, [:pointer], :void
+    attach_function :ImGuiFreeType_DebugEditFontLoaderFlags, [:pointer], :bool
+    attach_function :ImGuiFreeType_GetFontLoader, [], :pointer
     attach_function :ImGuiIDStackTool_ImGuiIDStackTool, [], :pointer
     attach_function :ImGuiIDStackTool_destroy, [:pointer], :void
     attach_function :ImGuiIO_AddFocusEvent, [:pointer, :bool], :void
@@ -226,6 +243,7 @@ module ImGui
     attach_function :ImGuiInputTextCallbackData_ImGuiInputTextCallbackData, [], :pointer
     attach_function :ImGuiInputTextCallbackData_InsertChars, [:pointer, :int, :string, :string], :void
     attach_function :ImGuiInputTextCallbackData_SelectAll, [:pointer], :void
+    attach_function :ImGuiInputTextCallbackData_SetSelection, [:pointer, :int, :int], :void
     attach_function :ImGuiInputTextCallbackData_destroy, [:pointer], :void
     attach_function :ImGuiInputTextDeactivatedState_ClearFreeMemory, [:pointer], :void
     attach_function :ImGuiInputTextDeactivatedState_ImGuiInputTextDeactivatedState, [], :pointer
@@ -236,8 +254,10 @@ module ImGui
     attach_function :ImGuiInputTextState_CursorAnimReset, [:pointer], :void
     attach_function :ImGuiInputTextState_CursorClamp, [:pointer], :void
     attach_function :ImGuiInputTextState_GetCursorPos, [:pointer], :int
+    attach_function :ImGuiInputTextState_GetPreferredOffsetX, [:pointer], :float
     attach_function :ImGuiInputTextState_GetSelectionEnd, [:pointer], :int
     attach_function :ImGuiInputTextState_GetSelectionStart, [:pointer], :int
+    attach_function :ImGuiInputTextState_GetText, [:pointer], :string
     attach_function :ImGuiInputTextState_HasSelection, [:pointer], :bool
     attach_function :ImGuiInputTextState_ImGuiInputTextState, [], :pointer
     attach_function :ImGuiInputTextState_OnCharPressed, [:pointer, :uint], :void
@@ -246,6 +266,7 @@ module ImGui
     attach_function :ImGuiInputTextState_ReloadUserBufAndMoveToEnd, [:pointer], :void
     attach_function :ImGuiInputTextState_ReloadUserBufAndSelectAll, [:pointer], :void
     attach_function :ImGuiInputTextState_SelectAll, [:pointer], :void
+    attach_function :ImGuiInputTextState_SetSelection, [:pointer, :int, :int], :void
     attach_function :ImGuiInputTextState_destroy, [:pointer], :void
     attach_function :ImGuiKeyOwnerData_ImGuiKeyOwnerData, [], :pointer
     attach_function :ImGuiKeyOwnerData_destroy, [:pointer], :void
@@ -295,12 +316,20 @@ module ImGui
     attach_function :ImGuiOldColumns_destroy, [:pointer], :void
     attach_function :ImGuiOnceUponAFrame_ImGuiOnceUponAFrame, [], :pointer
     attach_function :ImGuiOnceUponAFrame_destroy, [:pointer], :void
+    attach_function :ImGuiPackedDate_ImGuiPackedDate_Int, [:int], :pointer
+    attach_function :ImGuiPackedDate_ImGuiPackedDate_Nil, [], :pointer
+    attach_function :ImGuiPackedDate_IsValid, [:pointer], :bool
+    attach_function :ImGuiPackedDate_SubtractMonths, [:pointer, :int], :void
+    attach_function :ImGuiPackedDate_Unpack, [:pointer], :int
+    attach_function :ImGuiPackedDate_destroy, [:pointer], :void
     attach_function :ImGuiPayload_Clear, [:pointer], :void
     attach_function :ImGuiPayload_ImGuiPayload, [], :pointer
     attach_function :ImGuiPayload_IsDataType, [:pointer, :string], :bool
     attach_function :ImGuiPayload_IsDelivery, [:pointer], :bool
     attach_function :ImGuiPayload_IsPreview, [:pointer], :bool
     attach_function :ImGuiPayload_destroy, [:pointer], :void
+    attach_function :ImGuiPlatformIO_ClearPlatformHandlers, [:pointer], :void
+    attach_function :ImGuiPlatformIO_ClearRendererHandlers, [:pointer], :void
     attach_function :ImGuiPlatformIO_ImGuiPlatformIO, [], :pointer
     attach_function :ImGuiPlatformIO_destroy, [:pointer], :void
     attach_function :ImGuiPlatformImeData_ImGuiPlatformImeData, [], :pointer
@@ -378,6 +407,7 @@ module ImGui
     attach_function :ImGuiTable_destroy, [:pointer], :void
     attach_function :ImGuiTextBuffer_ImGuiTextBuffer, [], :pointer
     attach_function :ImGuiTextBuffer_append, [:pointer, :string, :string], :void
+    attach_function :ImGuiTextBuffer_appendf0, [:pointer, :string], :void
     attach_function :ImGuiTextBuffer_appendfv, [:pointer, :string, :pointer], :void
     attach_function :ImGuiTextBuffer_begin, [:pointer], :string
     attach_function :ImGuiTextBuffer_c_str, [:pointer], :string
@@ -388,9 +418,12 @@ module ImGui
     attach_function :ImGuiTextBuffer_reserve, [:pointer, :int], :void
     attach_function :ImGuiTextBuffer_resize, [:pointer, :int], :void
     attach_function :ImGuiTextBuffer_size, [:pointer], :int
+    attach_function :ImGuiTextFilterItem_ImGuiTextFilterItem, [:string, :string], :pointer
+    attach_function :ImGuiTextFilterItem_destroy, [:pointer], :void
     attach_function :ImGuiTextFilter_Build, [:pointer], :void
     attach_function :ImGuiTextFilter_Clear, [:pointer], :void
-    attach_function :ImGuiTextFilter_Draw, [:pointer, :string, :float], :bool
+    attach_function :ImGuiTextFilter_Draw, [:pointer, :string], :bool
+    attach_function :ImGuiTextFilter_DrawWithHint, [:pointer, :string, :string], :bool
     attach_function :ImGuiTextFilter_ImGuiTextFilter, [:string], :pointer
     attach_function :ImGuiTextFilter_IsActive, [:pointer], :bool
     attach_function :ImGuiTextFilter_PassFilter, [:pointer, :string, :string], :bool
@@ -400,25 +433,21 @@ module ImGui
     attach_function :ImGuiTextIndex_get_line_begin, [:pointer, :string, :int], :string
     attach_function :ImGuiTextIndex_get_line_end, [:pointer, :string, :int], :string
     attach_function :ImGuiTextIndex_size, [:pointer], :int
-    attach_function :ImGuiTextRange_ImGuiTextRange_Nil, [], :pointer
-    attach_function :ImGuiTextRange_ImGuiTextRange_Str, [:string, :string], :pointer
-    attach_function :ImGuiTextRange_destroy, [:pointer], :void
-    attach_function :ImGuiTextRange_empty, [:pointer], :bool
-    attach_function :ImGuiTextRange_split, [:pointer, :char, :pointer], :void
     attach_function :ImGuiTypingSelectState_Clear, [:pointer], :void
     attach_function :ImGuiTypingSelectState_ImGuiTypingSelectState, [], :pointer
     attach_function :ImGuiTypingSelectState_destroy, [:pointer], :void
-    attach_function :ImGuiViewportP_CalcWorkRectPos, [:pointer, :pointer, ImVec2.by_value], :void
-    attach_function :ImGuiViewportP_CalcWorkRectSize, [:pointer, :pointer, ImVec2.by_value, ImVec2.by_value], :void
+    attach_function :ImGuiViewportP_CalcWorkRectPos, [:pointer, ImVec2.by_value], ImVec2.by_value
+    attach_function :ImGuiViewportP_CalcWorkRectSize, [:pointer, ImVec2.by_value, ImVec2.by_value], ImVec2.by_value
     attach_function :ImGuiViewportP_ClearRequestFlags, [:pointer], :void
-    attach_function :ImGuiViewportP_GetBuildWorkRect, [:pointer, :pointer], :void
-    attach_function :ImGuiViewportP_GetMainRect, [:pointer, :pointer], :void
-    attach_function :ImGuiViewportP_GetWorkRect, [:pointer, :pointer], :void
+    attach_function :ImGuiViewportP_GetBuildWorkRect, [:pointer], ImRect.by_value
+    attach_function :ImGuiViewportP_GetMainRect, [:pointer], ImRect.by_value
+    attach_function :ImGuiViewportP_GetWorkRect, [:pointer], ImRect.by_value
     attach_function :ImGuiViewportP_ImGuiViewportP, [], :pointer
     attach_function :ImGuiViewportP_UpdateWorkRect, [:pointer], :void
     attach_function :ImGuiViewportP_destroy, [:pointer], :void
-    attach_function :ImGuiViewport_GetCenter, [:pointer, :pointer], :void
-    attach_function :ImGuiViewport_GetWorkCenter, [:pointer, :pointer], :void
+    attach_function :ImGuiViewport_GetCenter, [:pointer], ImVec2.by_value
+    attach_function :ImGuiViewport_GetDebugName, [:pointer], :string
+    attach_function :ImGuiViewport_GetWorkCenter, [:pointer], ImVec2.by_value
     attach_function :ImGuiViewport_ImGuiViewport, [], :pointer
     attach_function :ImGuiViewport_destroy, [:pointer], :void
     attach_function :ImGuiWindowClass_ImGuiWindowClass, [], :pointer
@@ -426,20 +455,21 @@ module ImGui
     attach_function :ImGuiWindowSettings_GetName, [:pointer], :pointer
     attach_function :ImGuiWindowSettings_ImGuiWindowSettings, [], :pointer
     attach_function :ImGuiWindowSettings_destroy, [:pointer], :void
-    attach_function :ImGuiWindow_CalcFontSize, [:pointer], :float
     attach_function :ImGuiWindow_GetIDFromPos, [:pointer, ImVec2.by_value], :uint
     attach_function :ImGuiWindow_GetIDFromRectangle, [:pointer, ImRect.by_value], :uint
     attach_function :ImGuiWindow_GetID_Int, [:pointer, :int], :uint
     attach_function :ImGuiWindow_GetID_Ptr, [:pointer, :pointer], :uint
     attach_function :ImGuiWindow_GetID_Str, [:pointer, :string, :string], :uint
     attach_function :ImGuiWindow_ImGuiWindow, [:pointer, :string], :pointer
-    attach_function :ImGuiWindow_MenuBarRect, [:pointer, :pointer], :void
-    attach_function :ImGuiWindow_Rect, [:pointer, :pointer], :void
-    attach_function :ImGuiWindow_TitleBarRect, [:pointer, :pointer], :void
+    attach_function :ImGuiWindow_MenuBarRect, [:pointer], ImRect.by_value
+    attach_function :ImGuiWindow_Rect, [:pointer], ImRect.by_value
+    attach_function :ImGuiWindow_TitleBarRect, [:pointer], ImRect.by_value
     attach_function :ImGuiWindow_destroy, [:pointer], :void
     attach_function :ImGui_ImplGlfw_CharCallback, [:pointer, :uint], :void
     attach_function :ImGui_ImplGlfw_CursorEnterCallback, [:pointer, :int], :void
     attach_function :ImGui_ImplGlfw_CursorPosCallback, [:pointer, :double, :double], :void
+    attach_function :ImGui_ImplGlfw_GetContentScaleForMonitor, [:pointer], :float
+    attach_function :ImGui_ImplGlfw_GetContentScaleForWindow, [:pointer], :float
     attach_function :ImGui_ImplGlfw_InitForOpenGL, [:pointer, :bool], :bool
     attach_function :ImGui_ImplGlfw_InitForOther, [:pointer, :bool], :bool
     attach_function :ImGui_ImplGlfw_InitForVulkan, [:pointer, :bool], :bool
@@ -455,13 +485,14 @@ module ImGui
     attach_function :ImGui_ImplGlfw_Sleep, [:int], :void
     attach_function :ImGui_ImplGlfw_WindowFocusCallback, [:pointer, :int], :void
     attach_function :ImGui_ImplOpenGL3_CreateDeviceObjects, [], :bool
-    attach_function :ImGui_ImplOpenGL3_CreateFontsTexture, [], :bool
     attach_function :ImGui_ImplOpenGL3_DestroyDeviceObjects, [], :void
-    attach_function :ImGui_ImplOpenGL3_DestroyFontsTexture, [], :void
+    attach_function :ImGui_ImplOpenGL3_GetRenderState, [], :pointer
     attach_function :ImGui_ImplOpenGL3_Init, [:string], :bool
     attach_function :ImGui_ImplOpenGL3_NewFrame, [], :void
     attach_function :ImGui_ImplOpenGL3_RenderDrawData, [:pointer], :void
+    attach_function :ImGui_ImplOpenGL3_SetClipOrigin, [:uint], :void
     attach_function :ImGui_ImplOpenGL3_Shutdown, [], :void
+    attach_function :ImGui_ImplOpenGL3_UpdateTexture, [:pointer], :void
     attach_function :ImGui_ImplSDL3_InitForD3D, [:pointer], :bool
     attach_function :ImGui_ImplSDL3_InitForMetal, [:pointer], :bool
     attach_function :ImGui_ImplSDL3_InitForOpenGL, [:pointer, :pointer], :bool
@@ -472,9 +503,13 @@ module ImGui
     attach_function :ImGui_ImplSDL3_NewFrame, [], :void
     attach_function :ImGui_ImplSDL3_ProcessEvent, [:pointer], :bool
     attach_function :ImGui_ImplSDL3_SetGamepadMode, [:int, :pointer, :int], :void
+    attach_function :ImGui_ImplSDL3_SetMouseCaptureMode, [:pointer], :void
     attach_function :ImGui_ImplSDL3_Shutdown, [], :void
+    attach_function :ImRect_AddX, [:pointer, :float], :void
+    attach_function :ImRect_AddY, [:pointer, :float], :void
     attach_function :ImRect_Add_Rect, [:pointer, ImRect.by_value], :void
     attach_function :ImRect_Add_Vec2, [:pointer, ImVec2.by_value], :void
+    attach_function :ImRect_AsVec4, [:pointer], :pointer
     attach_function :ImRect_ClipWith, [:pointer, ImRect.by_value], :void
     attach_function :ImRect_ClipWithFull, [:pointer, ImRect.by_value], :void
     attach_function :ImRect_ContainsWithPad, [:pointer, ImVec2.by_value, ImVec2.by_value], :bool
@@ -482,15 +517,14 @@ module ImGui
     attach_function :ImRect_Contains_Vec2, [:pointer, ImVec2.by_value], :bool
     attach_function :ImRect_Expand_Float, [:pointer, :float], :void
     attach_function :ImRect_Expand_Vec2, [:pointer, ImVec2.by_value], :void
-    attach_function :ImRect_Floor, [:pointer], :void
     attach_function :ImRect_GetArea, [:pointer], :float
-    attach_function :ImRect_GetBL, [:pointer, :pointer], :void
-    attach_function :ImRect_GetBR, [:pointer, :pointer], :void
-    attach_function :ImRect_GetCenter, [:pointer, :pointer], :void
+    attach_function :ImRect_GetBL, [:pointer], ImVec2.by_value
+    attach_function :ImRect_GetBR, [:pointer], ImVec2.by_value
+    attach_function :ImRect_GetCenter, [:pointer], ImVec2.by_value
     attach_function :ImRect_GetHeight, [:pointer], :float
-    attach_function :ImRect_GetSize, [:pointer, :pointer], :void
-    attach_function :ImRect_GetTL, [:pointer, :pointer], :void
-    attach_function :ImRect_GetTR, [:pointer, :pointer], :void
+    attach_function :ImRect_GetSize, [:pointer], ImVec2.by_value
+    attach_function :ImRect_GetTL, [:pointer], ImVec2.by_value
+    attach_function :ImRect_GetTR, [:pointer], ImVec2.by_value
     attach_function :ImRect_GetWidth, [:pointer], :float
     attach_function :ImRect_ImRect_Float, [:float, :float, :float, :float], :pointer
     attach_function :ImRect_ImRect_Nil, [], :pointer
@@ -498,17 +532,37 @@ module ImGui
     attach_function :ImRect_ImRect_Vec4, [ImVec4.by_value], :pointer
     attach_function :ImRect_IsInverted, [:pointer], :bool
     attach_function :ImRect_Overlaps, [:pointer, ImRect.by_value], :bool
-    attach_function :ImRect_ToVec4, [:pointer, :pointer], :void
+    attach_function :ImRect_ShrinkClamp, [:pointer, ImVec2.by_value, ImVec2.by_value], :void
+    attach_function :ImRect_ToVec4, [:pointer], ImVec4.by_value
     attach_function :ImRect_Translate, [:pointer, ImVec2.by_value], :void
     attach_function :ImRect_TranslateX, [:pointer, :float], :void
     attach_function :ImRect_TranslateY, [:pointer, :float], :void
     attach_function :ImRect_destroy, [:pointer], :void
+    attach_function :ImTextureData_Create, [:pointer, :int, :int, :int], :void
+    attach_function :ImTextureData_DestroyPixels, [:pointer], :void
+    attach_function :ImTextureData_GetPitch, [:pointer], :int
+    attach_function :ImTextureData_GetPixels, [:pointer], :pointer
+    attach_function :ImTextureData_GetPixelsAt, [:pointer, :int, :int], :pointer
+    attach_function :ImTextureData_GetSizeInBytes, [:pointer], :int
+    attach_function :ImTextureData_GetTexID, [:pointer], :ulong_long
+    attach_function :ImTextureData_GetTexRef, [:pointer], ImTextureRef.by_value
+    attach_function :ImTextureData_ImTextureData, [], :pointer
+    attach_function :ImTextureData_SetStatus, [:pointer, :int], :void
+    attach_function :ImTextureData_SetTexID, [:pointer, :ulong_long], :void
+    attach_function :ImTextureData_destroy, [:pointer], :void
+    attach_function :ImTextureRef_GetTexID, [:pointer], :ulong_long
+    attach_function :ImTextureRef_ImTextureRef_Nil, [], :pointer
+    attach_function :ImTextureRef_ImTextureRef_TextureID, [:ulong_long], :pointer
+    attach_function :ImTextureRef_destroy, [:pointer], :void
     attach_function :ImVec1_ImVec1_Float, [:float], :pointer
     attach_function :ImVec1_ImVec1_Nil, [], :pointer
     attach_function :ImVec1_destroy, [:pointer], :void
     attach_function :ImVec2_ImVec2_Float, [:float, :float], :pointer
     attach_function :ImVec2_ImVec2_Nil, [], :pointer
     attach_function :ImVec2_destroy, [:pointer], :void
+    attach_function :ImVec2i_ImVec2i_Int, [:int, :int], :pointer
+    attach_function :ImVec2i_ImVec2i_Nil, [], :pointer
+    attach_function :ImVec2i_destroy, [:pointer], :void
     attach_function :ImVec2ih_ImVec2ih_Nil, [], :pointer
     attach_function :ImVec2ih_ImVec2ih_Vec2, [ImVec2.by_value], :pointer
     attach_function :ImVec2ih_ImVec2ih_short, [:short, :short], :pointer
@@ -541,6 +595,7 @@ module ImGui
     attach_function :igBeginDragDropSource, [:int], :bool
     attach_function :igBeginDragDropTarget, [], :bool
     attach_function :igBeginDragDropTargetCustom, [ImRect.by_value, :uint], :bool
+    attach_function :igBeginDragDropTargetViewport, [:pointer, :pointer], :bool
     attach_function :igBeginErrorTooltip, [], :bool
     attach_function :igBeginGroup, [], :void
     attach_function :igBeginItemTooltip, [], :bool
@@ -571,16 +626,18 @@ module ImGui
     attach_function :igBringWindowToDisplayFront, [:pointer], :void
     attach_function :igBringWindowToFocusFront, [:pointer], :void
     attach_function :igBullet, [], :void
+    attach_function :igBulletText0, [:string], :void
     attach_function :igBulletTextV, [:string, :pointer], :void
     attach_function :igButton, [:string, ImVec2.by_value], :bool
     attach_function :igButtonBehavior, [ImRect.by_value, :uint, :pointer, :pointer, :int], :bool
     attach_function :igButtonEx, [:string, ImVec2.by_value, :int], :bool
-    attach_function :igCalcItemSize, [:pointer, ImVec2.by_value, :float, :float], :void
+    attach_function :igCalcClipRectVisibleItemsY, [ImRect.by_value, ImVec2.by_value, :float, :pointer, :pointer], :void
+    attach_function :igCalcItemSize, [ImVec2.by_value, :float, :float], ImVec2.by_value
     attach_function :igCalcItemWidth, [], :float
     attach_function :igCalcRoundingFlagsForRectInRect, [ImRect.by_value, ImRect.by_value, :float], :int
-    attach_function :igCalcTextSize, [:pointer, :string, :string, :bool, :float], :void
+    attach_function :igCalcTextSize, [:string, :string, :bool, :float], ImVec2.by_value
     attach_function :igCalcTypematicRepeatAmount, [:float, :float, :float, :float], :int
-    attach_function :igCalcWindowNextAutoFitSize, [:pointer, :pointer], :void
+    attach_function :igCalcWindowNextAutoFitSize, [:pointer], ImVec2.by_value
     attach_function :igCalcWrapWidthForPos, [ImVec2.by_value, :float], :float
     attach_function :igCallContextHooks, [:pointer, :int], :void
     attach_function :igCheckbox, [:string, :pointer], :bool
@@ -588,6 +645,7 @@ module ImGui
     attach_function :igCheckboxFlags_S64Ptr, [:string, :pointer, :pointer], :bool
     attach_function :igCheckboxFlags_U64Ptr, [:string, :pointer, :ulong_long], :bool
     attach_function :igCheckboxFlags_UintPtr, [:string, :pointer, :uint], :bool
+    attach_function :igCleanupIniSettings, [:pointer], :void
     attach_function :igClearActiveID, [], :void
     attach_function :igClearDragDrop, [], :void
     attach_function :igClearIniSettings, [], :void
@@ -604,7 +662,7 @@ module ImGui
     attach_function :igColorConvertFloat4ToU32, [ImVec4.by_value], :uint
     attach_function :igColorConvertHSVtoRGB, [:float, :float, :float, :pointer, :pointer, :pointer], :void
     attach_function :igColorConvertRGBtoHSV, [:float, :float, :float, :pointer, :pointer, :pointer], :void
-    attach_function :igColorConvertU32ToFloat4, [:pointer, :uint], :void
+    attach_function :igColorConvertU32ToFloat4, [:uint], ImVec4.by_value
     attach_function :igColorEdit3, [:string, :pointer, :int], :bool
     attach_function :igColorEdit4, [:string, :pointer, :int], :bool
     attach_function :igColorEditOptionsPopup, [:pointer, :int], :void
@@ -639,6 +697,7 @@ module ImGui
     attach_function :igDebugLocateItem, [:uint], :void
     attach_function :igDebugLocateItemOnHover, [:uint], :void
     attach_function :igDebugLocateItemResolveWithLastItem, [], :void
+    attach_function :igDebugLog0, [:string], :void
     attach_function :igDebugLogV, [:string, :pointer], :void
     attach_function :igDebugNodeColumns, [:pointer], :void
     attach_function :igDebugNodeDockNode, [:pointer, :string], :void
@@ -646,13 +705,15 @@ module ImGui
     attach_function :igDebugNodeDrawList, [:pointer, :pointer, :pointer, :string], :void
     attach_function :igDebugNodeFont, [:pointer], :void
     attach_function :igDebugNodeFontGlyph, [:pointer, :pointer], :void
+    attach_function :igDebugNodeFontGlyphsForSrcMask, [:pointer, :pointer, :int], :void
     attach_function :igDebugNodeInputTextState, [:pointer], :void
     attach_function :igDebugNodeMultiSelectState, [:pointer], :void
     attach_function :igDebugNodePlatformMonitor, [:pointer, :string, :int], :void
     attach_function :igDebugNodeStorage, [:pointer, :string], :void
     attach_function :igDebugNodeTabBar, [:pointer, :string], :void
     attach_function :igDebugNodeTable, [:pointer], :void
-    attach_function :igDebugNodeTableSettings, [:pointer], :void
+    attach_function :igDebugNodeTableSettings, [:pointer, :pointer], :void
+    attach_function :igDebugNodeTexture, [:pointer, :int, :pointer], :void
     attach_function :igDebugNodeTypingSelectState, [:pointer], :void
     attach_function :igDebugNodeViewport, [:pointer], :void
     attach_function :igDebugNodeWindow, [:pointer, :string], :void
@@ -664,6 +725,8 @@ module ImGui
     attach_function :igDebugStartItemPicker, [], :void
     attach_function :igDebugTextEncoding, [:string], :void
     attach_function :igDebugTextUnformattedWithLocateItem, [:string, :string], :void
+    attach_function :igDebugTextureIDToU64, [:ulong_long], :ulong_long
+    attach_function :igDemoMarker, [:string, :int, :string], :void
     attach_function :igDestroyContext, [:pointer], :void
     attach_function :igDestroyPlatformWindow, [:pointer], :void
     attach_function :igDestroyPlatformWindows, [], :void
@@ -748,12 +811,15 @@ module ImGui
     attach_function :igErrorRecoveryStoreState, [:pointer], :void
     attach_function :igErrorRecoveryTryToRecoverState, [:pointer], :void
     attach_function :igErrorRecoveryTryToRecoverWindowState, [:pointer], :void
-    attach_function :igFindBestWindowPosForPopup, [:pointer, :pointer], :void
-    attach_function :igFindBestWindowPosForPopupEx, [:pointer, ImVec2.by_value, ImVec2.by_value, :pointer, ImRect.by_value, ImRect.by_value, :int], :void
+    attach_function :igExtendHitBoxWhenNearViewportEdge, [:pointer, :pointer, :float, :int], :void
+    attach_function :igFindBestWindowPosForPopup, [:pointer], ImVec2.by_value
+    attach_function :igFindBestWindowPosForPopupEx, [ImVec2.by_value, ImVec2.by_value, :pointer, ImRect.by_value, ImRect.by_value, :int], ImVec2.by_value
     attach_function :igFindBlockingModal, [:pointer], :pointer
     attach_function :igFindBottomMostVisibleWindowWithinBeginStack, [:pointer], :pointer
+    attach_function :igFindFrontMostVisibleChildWindow, [:pointer], :pointer
     attach_function :igFindHoveredViewportFromPlatformWindowStack, [ImVec2.by_value], :pointer
     attach_function :igFindHoveredWindowEx, [ImVec2.by_value, :bool, :pointer, :pointer], :void
+    attach_function :igFindLatestInputEvent, [:pointer, :int, :int], :pointer
     attach_function :igFindOrCreateColumns, [:pointer, :uint], :pointer
     attach_function :igFindRenderedTextEnd, [:string, :string], :string
     attach_function :igFindSettingsHandler, [:string], :pointer
@@ -786,26 +852,27 @@ module ImGui
     attach_function :igGetColumnWidth, [:int], :float
     attach_function :igGetColumnsCount, [], :int
     attach_function :igGetColumnsID, [:string, :int], :uint
-    attach_function :igGetContentRegionAvail, [:pointer], :void
+    attach_function :igGetContentRegionAvail, [], ImVec2.by_value
     attach_function :igGetCurrentContext, [], :pointer
     attach_function :igGetCurrentFocusScope, [], :uint
     attach_function :igGetCurrentTabBar, [], :pointer
     attach_function :igGetCurrentTable, [], :pointer
     attach_function :igGetCurrentWindow, [], :pointer
     attach_function :igGetCurrentWindowRead, [], :pointer
-    attach_function :igGetCursorPos, [:pointer], :void
+    attach_function :igGetCursorPos, [], ImVec2.by_value
     attach_function :igGetCursorPosX, [], :float
     attach_function :igGetCursorPosY, [], :float
-    attach_function :igGetCursorScreenPos, [:pointer], :void
-    attach_function :igGetCursorStartPos, [:pointer], :void
+    attach_function :igGetCursorScreenPos, [], ImVec2.by_value
+    attach_function :igGetCursorStartPos, [], ImVec2.by_value
     attach_function :igGetDefaultFont, [], :pointer
     attach_function :igGetDragDropPayload, [], :pointer
     attach_function :igGetDrawData, [], :pointer
     attach_function :igGetDrawListSharedData, [], :pointer
     attach_function :igGetFocusID, [], :uint
     attach_function :igGetFont, [], :pointer
+    attach_function :igGetFontBaked, [], :pointer
     attach_function :igGetFontSize, [], :float
-    attach_function :igGetFontTexUvWhitePixel, [:pointer], :void
+    attach_function :igGetFontTexUvWhitePixel, [], ImVec2.by_value
     attach_function :igGetForegroundDrawList_ViewportPtr, [:pointer], :pointer
     attach_function :igGetForegroundDrawList_WindowPtr, [:pointer], :pointer
     attach_function :igGetFrameCount, [], :int
@@ -821,31 +888,36 @@ module ImGui
     attach_function :igGetIO, :igGetIO_Nil, [], :pointer
     attach_function :igGetIO_ContextPtr, [:pointer], :pointer
     attach_function :igGetInputTextState, [:uint], :pointer
+    attach_function :igGetItemClickedCountWithSingleClickDelay, [:int, :float], :int
     attach_function :igGetItemFlags, [], :int
     attach_function :igGetItemID, [], :uint
-    attach_function :igGetItemRectMax, [:pointer], :void
-    attach_function :igGetItemRectMin, [:pointer], :void
-    attach_function :igGetItemRectSize, [:pointer], :void
+    attach_function :igGetItemRectMax, [], ImVec2.by_value
+    attach_function :igGetItemRectMin, [], ImVec2.by_value
+    attach_function :igGetItemRectSize, [], ImVec2.by_value
     attach_function :igGetItemStatusFlags, [], :int
     attach_function :igGetKeyChordName, [:int], :string
     attach_function :igGetKeyData_ContextPtr, [:pointer, :int], :pointer
     attach_function :igGetKeyData_Key, [:int], :pointer
-    attach_function :igGetKeyMagnitude2d, [:pointer, :int, :int, :int, :int], :void
+    attach_function :igGetKeyMagnitude2d, [:int, :int, :int, :int], ImVec2.by_value
     attach_function :igGetKeyName, [:int], :string
     attach_function :igGetKeyOwner, [:int], :uint
     attach_function :igGetKeyOwnerData, [:pointer, :int], :pointer
     attach_function :igGetKeyPressedAmount, [:int, :float, :float], :int
     attach_function :igGetMainViewport, [], :pointer
+    attach_function :igGetMouseButtonFromPopupFlags, [:int], :int
     attach_function :igGetMouseClickedCount, [:int], :int
     attach_function :igGetMouseCursor, [], :int
-    attach_function :igGetMouseDragDelta, [:pointer, :int, :float], :void
-    attach_function :igGetMousePos, [:pointer], :void
-    attach_function :igGetMousePosOnOpeningCurrentPopup, [:pointer], :void
+    attach_function :igGetMouseDragDelta, [:int, :float], ImVec2.by_value
+    attach_function :igGetMousePos, [], ImVec2.by_value
+    attach_function :igGetMousePosOnOpeningCurrentPopup, [], ImVec2.by_value
     attach_function :igGetMultiSelectState, [:uint], :pointer
     attach_function :igGetNavTweakPressedAmount, [:int], :float
+    attach_function :igGetPixelDensity, [], :float
     attach_function :igGetPlatformIO_ContextPtr, [:pointer], :pointer
     attach_function :igGetPlatformIO_Nil, [], :pointer
-    attach_function :igGetPopupAllowedExtentRect, [:pointer, :pointer], :void
+    attach_function :igGetPopupAllowedExtentRect, [:pointer], ImRect.by_value
+    attach_function :igGetRoundedFontSize, [:float], :float
+    attach_function :igGetScale, [], :float
     attach_function :igGetScrollMaxX, [], :float
     attach_function :igGetScrollMaxY, [], :float
     attach_function :igGetScrollX, [], :float
@@ -872,32 +944,35 @@ module ImGui
     attach_function :igGetWindowDpiScale, [], :float
     attach_function :igGetWindowDrawList, [], :pointer
     attach_function :igGetWindowHeight, [], :float
-    attach_function :igGetWindowPos, [:pointer], :void
+    attach_function :igGetWindowPos, [], ImVec2.by_value
     attach_function :igGetWindowResizeBorderID, [:pointer, :int], :uint
     attach_function :igGetWindowResizeCornerID, [:pointer, :int], :uint
     attach_function :igGetWindowScrollbarID, [:pointer, :int], :uint
-    attach_function :igGetWindowScrollbarRect, [:pointer, :pointer, :int], :void
-    attach_function :igGetWindowSize, [:pointer], :void
+    attach_function :igGetWindowScrollbarRect, [:pointer, :int], ImRect.by_value
+    attach_function :igGetWindowSize, [], ImVec2.by_value
     attach_function :igGetWindowViewport, [], :pointer
     attach_function :igGetWindowWidth, [], :float
     attach_function :igImAbs_Float, [:float], :float
     attach_function :igImAbs_Int, [:int], :int
     attach_function :igImAbs_double, [:double], :double
     attach_function :igImAlphaBlendColors, [:uint, :uint], :uint
-    attach_function :igImBezierCubicCalc, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :float], :void
-    attach_function :igImBezierCubicClosestPoint, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :int], :void
-    attach_function :igImBezierCubicClosestPointCasteljau, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :float], :void
-    attach_function :igImBezierQuadraticCalc, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :float], :void
+    attach_function :igImBezierCubicCalc, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :float], ImVec2.by_value
+    attach_function :igImBezierCubicClosestPoint, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :int], ImVec2.by_value
+    attach_function :igImBezierCubicClosestPointCasteljau, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :float], ImVec2.by_value
+    attach_function :igImBezierQuadraticCalc, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :float], ImVec2.by_value
     attach_function :igImBitArrayClearAllBits, [:pointer, :int], :void
     attach_function :igImBitArrayClearBit, [:pointer, :int], :void
     attach_function :igImBitArrayGetStorageSizeInBytes, [:int], :size_t
     attach_function :igImBitArraySetBit, [:pointer, :int], :void
     attach_function :igImBitArraySetBitRange, [:pointer, :int, :int], :void
     attach_function :igImBitArrayTestBit, [:pointer, :int], :bool
+    attach_function :igImCeilFast, [:float], :float
     attach_function :igImCharIsBlankA, [:char], :bool
     attach_function :igImCharIsBlankW, [:uint], :bool
     attach_function :igImCharIsXdigitA, [:char], :bool
-    attach_function :igImClamp, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], :void
+    attach_function :igImClamp_Float, [:float, :float, :float], :float
+    attach_function :igImClamp_Int, [:int, :int, :int], :int
+    attach_function :igImClamp_Vec2, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], ImVec2.by_value
     attach_function :igImCountSetBits, [:uint], :uint
     attach_function :igImDot, [ImVec2.by_value, ImVec2.by_value], :float
     attach_function :igImExponentialMovingAverage, [:float, :float, :int], :float
@@ -908,42 +983,102 @@ module ImGui
     attach_function :igImFileRead, [:pointer, :ulong_long, :ulong_long, :pointer], :ulong_long
     attach_function :igImFileWrite, [:pointer, :ulong_long, :ulong_long, :pointer], :ulong_long
     attach_function :igImFloor_Float, [:float], :float
-    attach_function :igImFloor_Vec2, [:pointer, ImVec2.by_value], :void
-    attach_function :igImFontAtlasBuildFinish, [:pointer], :void
-    attach_function :igImFontAtlasBuildGetOversampleFactors, [:pointer, :pointer, :pointer], :void
+    attach_function :igImFloor_Vec2, [ImVec2.by_value], ImVec2.by_value
+    attach_function :igImFontAtlasAddDrawListSharedData, [:pointer, :pointer], :void
+    attach_function :igImFontAtlasBakedAdd, [:pointer, :pointer, :float, :float, :uint], :pointer
+    attach_function :igImFontAtlasBakedAddFontGlyph, [:pointer, :pointer, :pointer, :pointer], :pointer
+    attach_function :igImFontAtlasBakedAddFontGlyphAdvancedX, [:pointer, :pointer, :pointer, :ushort, :float], :void
+    attach_function :igImFontAtlasBakedDiscard, [:pointer, :pointer, :pointer], :void
+    attach_function :igImFontAtlasBakedDiscardFontGlyph, [:pointer, :pointer, :pointer, :pointer], :void
+    attach_function :igImFontAtlasBakedGetClosestMatch, [:pointer, :pointer, :float, :float], :pointer
+    attach_function :igImFontAtlasBakedGetId, [:uint, :float, :float], :uint
+    attach_function :igImFontAtlasBakedGetOrAdd, [:pointer, :pointer, :float, :float], :pointer
+    attach_function :igImFontAtlasBakedSetFontGlyphBitmap, [:pointer, :pointer, :pointer, :pointer, :pointer, :pointer, :int, :int], :void
+    attach_function :igImFontAtlasBuildClear, [:pointer], :void
+    attach_function :igImFontAtlasBuildDestroy, [:pointer], :void
+    attach_function :igImFontAtlasBuildDiscardBakes, [:pointer, :int], :void
+    attach_function :igImFontAtlasBuildGetOversampleFactors, [:pointer, :pointer, :pointer, :pointer], :void
     attach_function :igImFontAtlasBuildInit, [:pointer], :void
-    attach_function :igImFontAtlasBuildMultiplyCalcLookupTable, [:pointer, :float], :void
-    attach_function :igImFontAtlasBuildMultiplyRectAlpha8, [:pointer, :pointer, :int, :int, :int, :int, :int], :void
-    attach_function :igImFontAtlasBuildPackCustomRects, [:pointer, :pointer], :void
-    attach_function :igImFontAtlasBuildRender32bppRectFromString, [:pointer, :int, :int, :int, :int, :string, :char, :uint], :void
-    attach_function :igImFontAtlasBuildRender8bppRectFromString, [:pointer, :int, :int, :int, :int, :string, :char, :uchar], :void
-    attach_function :igImFontAtlasBuildSetupFont, [:pointer, :pointer, :pointer, :float, :float], :void
-    attach_function :igImFontAtlasGetBuilderForStbTruetype, [], :pointer
+    attach_function :igImFontAtlasBuildLegacyPreloadAllGlyphRanges, [:pointer], :void
+    attach_function :igImFontAtlasBuildMain, [:pointer], :void
+    attach_function :igImFontAtlasBuildNotifySetFont, [:pointer, :pointer, :pointer], :void
+    attach_function :igImFontAtlasBuildRenderBitmapFromString, [:pointer, :int, :int, :int, :int, :string, :char], :void
+    attach_function :igImFontAtlasBuildSetupFontLoader, [:pointer, :pointer], :void
+    attach_function :igImFontAtlasBuildSetupFontSpecialGlyphs, [:pointer, :pointer, :pointer], :void
+    attach_function :igImFontAtlasBuildUpdatePointers, [:pointer], :void
+    attach_function :igImFontAtlasDebugLogTextureRequests, [:pointer], :void
+    attach_function :igImFontAtlasFontDestroyOutput, [:pointer, :pointer], :void
+    attach_function :igImFontAtlasFontDestroySourceData, [:pointer, :pointer], :void
+    attach_function :igImFontAtlasFontDiscardBakes, [:pointer, :pointer, :int], :void
+    attach_function :igImFontAtlasFontInitOutput, [:pointer, :pointer], :bool
+    attach_function :igImFontAtlasFontRebuildOutput, [:pointer, :pointer], :void
+    attach_function :igImFontAtlasFontSourceAddToFont, [:pointer, :pointer, :pointer], :void
+    attach_function :igImFontAtlasFontSourceInit, [:pointer, :pointer], :bool
+    attach_function :igImFontAtlasGetFontLoaderForStbTruetype, [], :pointer
     attach_function :igImFontAtlasGetMouseCursorTexData, [:pointer, :int, :pointer, :pointer, :pointer, :pointer], :bool
-    attach_function :igImFontAtlasUpdateSourcesPointers, [:pointer], :void
+    attach_function :igImFontAtlasHeuristicShouldUseDefaultVectorFont, [:pointer], :bool
+    attach_function :igImFontAtlasPackAddRect, [:pointer, :int, :int, :pointer], :int
+    attach_function :igImFontAtlasPackDiscardRect, [:pointer, :int], :void
+    attach_function :igImFontAtlasPackGetRect, [:pointer, :int], :pointer
+    attach_function :igImFontAtlasPackGetRectSafe, [:pointer, :int], :pointer
+    attach_function :igImFontAtlasPackInit, [:pointer], :void
+    attach_function :igImFontAtlasRectId_GetGeneration, [:int], :uint
+    attach_function :igImFontAtlasRectId_GetIndex, [:int], :int
+    attach_function :igImFontAtlasRectId_Make, [:int, :int], :int
+    attach_function :igImFontAtlasRemoveDrawListSharedData, [:pointer, :pointer], :void
+    attach_function :igImFontAtlasTextureAdd, [:pointer, :int, :int], :pointer
+    attach_function :igImFontAtlasTextureBlockConvert, [:pointer, :int, :int, :pointer, :int, :int, :int, :int], :void
+    attach_function :igImFontAtlasTextureBlockCopy, [:pointer, :int, :int, :pointer, :int, :int, :int, :int], :void
+    attach_function :igImFontAtlasTextureBlockFill, [:pointer, :int, :int, :int, :int, :uint], :void
+    attach_function :igImFontAtlasTextureBlockPostProcess, [:pointer], :void
+    attach_function :igImFontAtlasTextureBlockPostProcessMultiply, [:pointer, :float], :void
+    attach_function :igImFontAtlasTextureBlockQueueUpload, [:pointer, :pointer, :int, :int, :int, :int], :void
+    attach_function :igImFontAtlasTextureCompact, [:pointer], :void
+    attach_function :igImFontAtlasTextureGetSizeEstimate, [:pointer], ImVec2i.by_value
+    attach_function :igImFontAtlasTextureGrow, [:pointer, :int, :int], :void
+    attach_function :igImFontAtlasTextureMakeSpace, [:pointer], :void
+    attach_function :igImFontAtlasTextureRepack, [:pointer, :int, :int], :void
+    attach_function :igImFontAtlasUpdateDrawListsSharedData, [:pointer], :void
+    attach_function :igImFontAtlasUpdateDrawListsTextures, [:pointer, ImTextureRef.by_value, ImTextureRef.by_value], :void
+    attach_function :igImFontAtlasUpdateNewFrame, [:pointer, :int, :bool], :void
+    attach_function :igImFontBaked_BuildLoadGlyphAdvanceX, [:pointer, :ushort], :float
+    attach_function :igImFontCalcTextSizeEx, [:pointer, :float, :float, :float, :string, :string, :string, :pointer, :pointer, :int], ImVec2.by_value
+    attach_function :igImFontCalcWordWrapPositionEx, [:pointer, :float, :string, :string, :float, :int], :string
+    attach_function :igImFormatString0, [:pointer, :size_t, :string], :int
+    attach_function :igImFormatStringToTempBuffer0, [:pointer, :pointer, :string], :void
     attach_function :igImFormatStringToTempBufferV, [:pointer, :pointer, :string, :pointer], :void
     attach_function :igImFormatStringV, [:pointer, :size_t, :string, :pointer], :int
     attach_function :igImHashData, [:pointer, :size_t, :uint], :uint
+    attach_function :igImHashSkipUncontributingPrefix, [:string], :string
     attach_function :igImHashStr, [:string, :size_t, :uint], :uint
     attach_function :igImInvLength, [ImVec2.by_value, :float], :float
     attach_function :igImIsFloatAboveGuaranteedIntegerPrecision, [:float], :bool
     attach_function :igImIsPowerOfTwo_Int, [:int], :bool
     attach_function :igImIsPowerOfTwo_U64, [:ulong_long], :bool
+    attach_function :igImIsTruncated, [:float], :bool
+    attach_function :igImIsTruncated4, [:float, :float, :float, :float], :bool
     attach_function :igImLengthSqr_Vec2, [ImVec2.by_value], :float
     attach_function :igImLengthSqr_Vec4, [ImVec4.by_value], :float
-    attach_function :igImLerp_Vec2Float, [:pointer, ImVec2.by_value, ImVec2.by_value, :float], :void
-    attach_function :igImLerp_Vec2Vec2, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], :void
-    attach_function :igImLerp_Vec4, [:pointer, ImVec4.by_value, ImVec4.by_value, :float], :void
-    attach_function :igImLineClosestPoint, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], :void
+    attach_function :igImLerp_Vec2Float, [ImVec2.by_value, ImVec2.by_value, :float], ImVec2.by_value
+    attach_function :igImLerp_Vec2Vec2, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], ImVec2.by_value
+    attach_function :igImLerp_Vec4, [ImVec4.by_value, ImVec4.by_value, :float], ImVec4.by_value
+    attach_function :igImLineClosestPoint, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], ImVec2.by_value
     attach_function :igImLinearRemapClamp, [:float, :float, :float, :float, :float], :float
     attach_function :igImLinearSweep, [:float, :float, :float], :float
     attach_function :igImLog_Float, [:float], :float
     attach_function :igImLog_double, [:double], :double
     attach_function :igImLowerBound, [:pointer, :pointer, :uint], :pointer
-    attach_function :igImMax, [:pointer, ImVec2.by_value, ImVec2.by_value], :void
-    attach_function :igImMin, [:pointer, ImVec2.by_value, ImVec2.by_value], :void
+    attach_function :igImMax_Float, [:float, :float], :float
+    attach_function :igImMax_Int, [:int, :int], :int
+    attach_function :igImMax_Vec2, [ImVec2.by_value, ImVec2.by_value], ImVec2.by_value
+    attach_function :igImMemdup, [:pointer, :size_t], :pointer
+    attach_function :igImMin_Float, [:float, :float], :float
+    attach_function :igImMin_Int, [:int, :int], :int
+    attach_function :igImMin_Vec2, [ImVec2.by_value, ImVec2.by_value], ImVec2.by_value
     attach_function :igImModPositive, [:int, :int], :int
-    attach_function :igImMul, [:pointer, ImVec2.by_value, ImVec2.by_value], :void
+    attach_function :igImMod_Float, [:float, :float], :float
+    attach_function :igImMod_double, [:double, :double], :double
+    attach_function :igImMul, [ImVec2.by_value, ImVec2.by_value], ImVec2.by_value
     attach_function :igImParseFormatFindEnd, [:string], :string
     attach_function :igImParseFormatFindStart, [:string], :string
     attach_function :igImParseFormatPrecision, [:string, :int], :int
@@ -953,7 +1088,13 @@ module ImGui
     attach_function :igImPow_Float, [:float, :float], :float
     attach_function :igImPow_double, [:double, :double], :double
     attach_function :igImQsort, [:pointer, :size_t, :size_t, :pointer], :void
-    attach_function :igImRotate, [:pointer, ImVec2.by_value, :float, :float], :void
+    attach_function :igImRotate, [ImVec2.by_value, :float, :float], ImVec2.by_value
+    attach_function :igImRoundPositive, [:float], :float
+    attach_function :igImRoundPositive64, [:float], :float
+    attach_function :igImRoundSigned64, [:float], :float
+    attach_function :igImRoundSigned_Float, [:float], :float
+    attach_function :igImRoundSigned_Vec2, [ImVec2.by_value], ImVec2.by_value
+    attach_function :igImRsqrtPrecise, [:float], :float
     attach_function :igImRsqrt_Float, [:float], :float
     attach_function :igImRsqrt_double, [:double], :double
     attach_function :igImSaturate, [:float], :float
@@ -971,28 +1112,40 @@ module ImGui
     attach_function :igImStrlenW, [:pointer], :int
     attach_function :igImStrncpy, [:pointer, :string, :size_t], :void
     attach_function :igImStrnicmp, [:string, :string, :size_t], :int
+    attach_function :igImTextCalcWordWrapNextLineStart, [:string, :string, :int], :string
     attach_function :igImTextCharFromUtf8, [:pointer, :string, :string], :int
-    attach_function :igImTextCharToUtf8, [:pointer, :uint], :string
+    attach_function :igImTextCharToUtf8, [:pointer, :uint], :int
+    attach_function :igImTextClassifierClear, [:pointer, :uint, :uint, :int], :void
+    attach_function :igImTextClassifierSetCharClass, [:pointer, :uint, :uint, :int, :uint], :void
+    attach_function :igImTextClassifierSetCharClassFromStr, [:pointer, :uint, :uint, :int, :string], :void
     attach_function :igImTextCountCharsFromUtf8, [:string, :string], :int
     attach_function :igImTextCountLines, [:string, :string], :int
     attach_function :igImTextCountUtf8BytesFromChar, [:string, :string], :int
     attach_function :igImTextCountUtf8BytesFromStr, [:pointer, :pointer], :int
     attach_function :igImTextFindPreviousUtf8Codepoint, [:string, :string], :string
+    attach_function :igImTextFindValidUtf8CodepointEnd, [:string, :string, :string], :string
+    attach_function :igImTextInitClassifiers, [], :void
     attach_function :igImTextStrFromUtf8, [:pointer, :int, :string, :string, :pointer], :int
     attach_function :igImTextStrToUtf8, [:pointer, :int, :pointer, :pointer], :int
+    attach_function :igImTextureDataGetFormatBytesPerPixel, [:int], :int
+    attach_function :igImTextureDataGetFormatName, [:int], :string
+    attach_function :igImTextureDataGetStatusName, [:int], :string
+    attach_function :igImTextureDataQueueUpload, [:pointer, :int, :int, :int, :int], :void
+    attach_function :igImTextureDataUpdateNewFrame, [:pointer], :bool
     attach_function :igImToUpper, [:char], :char
     attach_function :igImTriangleArea, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], :float
     attach_function :igImTriangleBarycentricCoords, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, :pointer, :pointer, :pointer], :void
-    attach_function :igImTriangleClosestPoint, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], :void
+    attach_function :igImTriangleClosestPoint, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], ImVec2.by_value
     attach_function :igImTriangleContainsPoint, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], :bool
     attach_function :igImTriangleIsClockwise, [ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], :bool
+    attach_function :igImTrunc64, [:float], :float
     attach_function :igImTrunc_Float, [:float], :float
-    attach_function :igImTrunc_Vec2, [:pointer, ImVec2.by_value], :void
+    attach_function :igImTrunc_Vec2, [ImVec2.by_value], ImVec2.by_value
     attach_function :igImUpperPowerOfTwo, [:int], :int
-    attach_function :igImage, [:ulong_long, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], :void
-    attach_function :igImageButton, [:string, :ulong_long, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec4.by_value, ImVec4.by_value], :bool
-    attach_function :igImageButtonEx, [:uint, :ulong_long, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec4.by_value, ImVec4.by_value, :int], :bool
-    attach_function :igImageWithBg, [:ulong_long, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec4.by_value, ImVec4.by_value], :void
+    attach_function :igImage, [ImTextureRef.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], :void
+    attach_function :igImageButton, [:string, ImTextureRef.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec4.by_value, ImVec4.by_value], :bool
+    attach_function :igImageButtonEx, [:uint, ImTextureRef.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec4.by_value, ImVec4.by_value, :int], :bool
+    attach_function :igImageWithBg, [ImTextureRef.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec4.by_value, ImVec4.by_value], :void
     attach_function :igIndent, [:float], :void
     attach_function :igInitialize, [], :void
     attach_function :igInputDouble, [:string, :pointer, :double, :double, :string, :int], :bool
@@ -1022,12 +1175,14 @@ module ImGui
     attach_function :igIsDragDropActive, [], :bool
     attach_function :igIsDragDropPayloadBeingAccepted, [], :bool
     attach_function :igIsGamepadKey, [:int], :bool
+    attach_function :igIsInNavFocusRoute, [:uint], :bool
     attach_function :igIsItemActivated, [], :bool
     attach_function :igIsItemActive, [], :bool
     attach_function :igIsItemActiveAsInputText, [], :bool
     attach_function :igIsItemClicked, [:int], :bool
     attach_function :igIsItemDeactivated, [], :bool
     attach_function :igIsItemDeactivatedAfterEdit, [], :bool
+    attach_function :igIsItemDisabled, [], :bool
     attach_function :igIsItemEdited, [], :bool
     attach_function :igIsItemFocused, [], :bool
     attach_function :igIsItemHovered, [:int], :bool
@@ -1061,6 +1216,8 @@ module ImGui
     attach_function :igIsMouseReleased_Nil, [:int], :bool
     attach_function :igIsNamedKey, [:int], :bool
     attach_function :igIsNamedKeyOrMod, [:int], :bool
+    attach_function :igIsPopupOpenRequestForItem, [:int, :uint], :bool
+    attach_function :igIsPopupOpenRequestForWindow, [:int], :bool
     attach_function :igIsPopupOpen_ID, [:uint, :int], :bool
     attach_function :igIsPopupOpen_Str, [:string, :int], :bool
     attach_function :igIsRectVisible_Nil, [ImVec2.by_value], :bool
@@ -1073,6 +1230,7 @@ module ImGui
     attach_function :igIsWindowDocked, [], :bool
     attach_function :igIsWindowFocused, [:int], :bool
     attach_function :igIsWindowHovered, [:int], :bool
+    attach_function :igIsWindowInBeginStack, [:pointer], :bool
     attach_function :igIsWindowNavFocusable, [:pointer], :bool
     attach_function :igIsWindowWithinBeginStackOf, [:pointer, :pointer], :bool
     attach_function :igItemAdd, [ImRect.by_value, :uint, :pointer, :int], :bool
@@ -1080,6 +1238,7 @@ module ImGui
     attach_function :igItemSize_Rect, [ImRect.by_value, :float], :void
     attach_function :igItemSize_Vec2, [ImVec2.by_value, :float], :void
     attach_function :igKeepAliveID, [:uint], :void
+    attach_function :igLabelText0, [:string, :string], :void
     attach_function :igLabelTextV, [:string, :string, :pointer], :void
     attach_function :igListBox_FnStrPtr, [:string, :pointer, :pointer, :pointer, :int, :int], :bool
     attach_function :igListBox_Str_arr, [:string, :pointer, :pointer, :int, :int], :bool
@@ -1092,6 +1251,7 @@ module ImGui
     attach_function :igLogFinish, [], :void
     attach_function :igLogRenderedText, [:pointer, :string, :string], :void
     attach_function :igLogSetNextTextDecoration, [:string, :string], :void
+    attach_function :igLogText0, [:string], :void
     attach_function :igLogTextV, [:string, :pointer], :void
     attach_function :igLogToBuffer, [:int], :void
     attach_function :igLogToClipboard, [:int], :void
@@ -1108,7 +1268,7 @@ module ImGui
     attach_function :igMouseButtonToKey, [:int], :int
     attach_function :igMultiSelectAddSetAll, [:pointer, :bool], :void
     attach_function :igMultiSelectAddSetRange, [:pointer, :bool, :int, :pointer, :pointer], :void
-    attach_function :igMultiSelectItemFooter, [:uint, :pointer, :pointer], :void
+    attach_function :igMultiSelectItemFooter, [:uint, :pointer, :pointer, :int], :void
     attach_function :igMultiSelectItemHeader, [:uint, :pointer, :pointer], :void
     attach_function :igNavClearPreferredPosForAxis, [:int], :void
     attach_function :igNavHighlightActivated, [:uint], :void
@@ -1126,10 +1286,10 @@ module ImGui
     attach_function :igNewFrame, [], :void
     attach_function :igNewLine, [], :void
     attach_function :igNextColumn, [], :void
-    attach_function :igOpenPopupEx, [:uint, :int], :void
-    attach_function :igOpenPopupOnItemClick, [:string, :int], :void
-    attach_function :igOpenPopup_ID, [:uint, :int], :void
-    attach_function :igOpenPopup_Str, [:string, :int], :void
+    attach_function :igOpenPopupEx, [:uint, :int], :bool
+    attach_function :igOpenPopupOnItemClick, [:string, :int], :bool
+    attach_function :igOpenPopup_ID, [:uint, :int], :bool
+    attach_function :igOpenPopup_Str, [:string, :int], :bool
     attach_function :igPlotEx, [:int, :string, :pointer, :pointer, :int, :int, :string, :float, :float, ImVec2.by_value], :int
     attach_function :igPlotHistogram_FloatPtr, [:string, :pointer, :int, :int, :string, :float, :float, ImVec2.by_value, :int], :void
     attach_function :igPlotHistogram_FnFloatPtr, [:string, :pointer, :pointer, :int, :int, :string, :float, :float, ImVec2.by_value], :void
@@ -1142,6 +1302,7 @@ module ImGui
     attach_function :igPopID, [], :void
     attach_function :igPopItemFlag, [], :void
     attach_function :igPopItemWidth, [], :void
+    attach_function :igPopPasswordFont, [], :void
     attach_function :igPopStyleColor, [:int], :void
     attach_function :igPopStyleVar, [:int], :void
     attach_function :igPopTextWrapPos, [], :void
@@ -1150,7 +1311,7 @@ module ImGui
     attach_function :igPushColumnClipRect, [:int], :void
     attach_function :igPushColumnsBackground, [], :void
     attach_function :igPushFocusScope, [:uint], :void
-    attach_function :igPushFont, [:pointer], :void
+    attach_function :igPushFont, [:pointer, :float], :void
     attach_function :igPushID_Int, [:int], :void
     attach_function :igPushID_Ptr, [:pointer], :void
     attach_function :igPushID_Str, [:string], :void
@@ -1169,27 +1330,32 @@ module ImGui
     attach_function :igPushTextWrapPos, [:float], :void
     attach_function :igRadioButton_Bool, [:string, :bool], :bool
     attach_function :igRadioButton_IntPtr, [:string, :pointer, :int], :bool
+    attach_function :igRegisterFontAtlas, [:pointer], :void
+    attach_function :igRegisterUserTexture, [:pointer], :void
     attach_function :igRemoveContextHook, [:pointer, :uint], :void
     attach_function :igRemoveSettingsHandler, [:string], :void
     attach_function :igRender, [], :void
     attach_function :igRenderArrow, [:pointer, ImVec2.by_value, :uint, :int, :float], :void
     attach_function :igRenderArrowDockMenu, [:pointer, ImVec2.by_value, :float, :uint], :void
-    attach_function :igRenderArrowPointingAt, [:pointer, ImVec2.by_value, ImVec2.by_value, :int, :uint], :void
+    attach_function :igRenderArrowEx, [:pointer, ImVec2.by_value, :uint, :float, :float, :float, ImVec2.by_value, :float], :void
     attach_function :igRenderBullet, [:pointer, ImVec2.by_value, :uint], :void
     attach_function :igRenderCheckMark, [:pointer, ImVec2.by_value, :uint, :float], :void
-    attach_function :igRenderColorRectWithAlphaCheckerboard, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, ImVec2.by_value, :float, :int], :void
-    attach_function :igRenderDragDropTargetRect, [ImRect.by_value, ImRect.by_value], :void
+    attach_function :igRenderColorComponentMarker, [ImRect.by_value, :uint, :float], :void
+    attach_function :igRenderColorRectWithAlphaCheckerboard, [:pointer, ImVec2.by_value, ImVec2.by_value, :uint, :float, :float, ImVec2.by_value, :float, :int], :void
+    attach_function :igRenderDragDropTargetRectEx, [:pointer, ImRect.by_value, :float], :void
+    attach_function :igRenderDragDropTargetRectForItem, [ImRect.by_value], :void
+    attach_function :igRenderDragDropTargetRectForViewport, [:uint, ImRect.by_value], :void
     attach_function :igRenderFrame, [ImVec2.by_value, ImVec2.by_value, :uint, :bool, :float], :void
     attach_function :igRenderFrameBorder, [ImVec2.by_value, ImVec2.by_value, :float], :void
     attach_function :igRenderMouseCursor, [ImVec2.by_value, :float, :int, :uint, :uint, :uint], :void
-    attach_function :igRenderNavCursor, [ImRect.by_value, :uint, :int], :void
+    attach_function :igRenderNavCursor, [ImRect.by_value, :uint, :int, :float], :void
     attach_function :igRenderPlatformWindowsDefault, [:pointer, :pointer], :void
-    attach_function :igRenderRectFilledRangeH, [:pointer, ImRect.by_value, :uint, :float, :float, :float], :void
+    attach_function :igRenderRectFilledInRangeH, [:pointer, ImRect.by_value, :uint, :float, :float, :float], :void
     attach_function :igRenderRectFilledWithHole, [:pointer, ImRect.by_value, ImRect.by_value, :uint, :float], :void
     attach_function :igRenderText, [ImVec2.by_value, :string, :string, :bool], :void
     attach_function :igRenderTextClipped, [ImVec2.by_value, ImVec2.by_value, :string, :string, :pointer, ImVec2.by_value, :pointer], :void
     attach_function :igRenderTextClippedEx, [:pointer, ImVec2.by_value, ImVec2.by_value, :string, :string, :pointer, ImVec2.by_value, :pointer], :void
-    attach_function :igRenderTextEllipsis, [:pointer, ImVec2.by_value, ImVec2.by_value, :float, :float, :string, :string, :pointer], :void
+    attach_function :igRenderTextEllipsis, [:pointer, ImVec2.by_value, ImVec2.by_value, :float, :string, :string, :pointer], :void
     attach_function :igRenderTextWrapped, [ImVec2.by_value, :string, :string, :float], :void
     attach_function :igResetMouseDragDelta, [:int], :void
     attach_function :igSameLine, [:float, :float], :void
@@ -1199,7 +1365,7 @@ module ImGui
     attach_function :igScrollToBringRectIntoView, [:pointer, ImRect.by_value], :void
     attach_function :igScrollToItem, [:int], :void
     attach_function :igScrollToRect, [:pointer, ImRect.by_value, :int], :void
-    attach_function :igScrollToRectEx, [:pointer, :pointer, ImRect.by_value, :int], :void
+    attach_function :igScrollToRectEx, [:pointer, ImRect.by_value, :int], ImVec2.by_value
     attach_function :igScrollbar, [:int], :void
     attach_function :igScrollbarEx, [ImRect.by_value, :uint, :int, :pointer, :pointer, :pointer, :int], :bool
     attach_function :igSelectable_Bool, [:string, :bool, :int, ImVec2.by_value], :bool
@@ -1212,11 +1378,11 @@ module ImGui
     attach_function :igSetActiveIdUsingAllKeyboardKeys, [], :void
     attach_function :igSetAllocatorFunctions, [:ImGuiMemAllocFunc, :ImGuiMemFreeFunc, :pointer], :void
     attach_function :igSetClipboardText, [:string], :void
-    attach_function :igSetColorEditOptions, [:int], :void
     attach_function :igSetColumnOffset, [:int, :float], :void
     attach_function :igSetColumnWidth, [:int, :float], :void
+    attach_function :igSetContextName, [:pointer, :string], :void
     attach_function :igSetCurrentContext, [:pointer], :void
-    attach_function :igSetCurrentFont, [:pointer], :void
+    attach_function :igSetCurrentFont, [:pointer, :float, :float], :void
     attach_function :igSetCurrentViewport, [:pointer, :pointer], :void
     attach_function :igSetCursorPos, [ImVec2.by_value], :void
     attach_function :igSetCursorPosX, [:float], :void
@@ -1226,8 +1392,9 @@ module ImGui
     attach_function :igSetFocusID, [:uint, :pointer], :void
     attach_function :igSetHoveredID, [:uint], :void
     attach_function :igSetItemDefaultFocus, [], :void
-    attach_function :igSetItemKeyOwner_InputFlags, [:int, :int], :void
-    attach_function :igSetItemKeyOwner_Nil, [:int], :void
+    attach_function :igSetItemKeyOwner_InputFlags, [:int, :int], :bool
+    attach_function :igSetItemKeyOwner_Nil, [:int], :bool
+    attach_function :igSetItemTooltip0, [:string], :void
     attach_function :igSetItemTooltipV, [:string, :pointer], :void
     attach_function :igSetKeyOwner, [:int, :uint, :int], :void
     attach_function :igSetKeyOwnersForKeyChord, [:int, :uint, :int], :void
@@ -1242,6 +1409,7 @@ module ImGui
     attach_function :igSetNextFrameWantCaptureKeyboard, [:bool], :void
     attach_function :igSetNextFrameWantCaptureMouse, [:bool], :void
     attach_function :igSetNextItemAllowOverlap, [], :void
+    attach_function :igSetNextItemColorMarker, [:uint], :void
     attach_function :igSetNextItemOpen, [:bool, :int], :void
     attach_function :igSetNextItemRefVal, [:int, :pointer], :void
     attach_function :igSetNextItemSelectionUserData, [:pointer], :void
@@ -1249,10 +1417,12 @@ module ImGui
     attach_function :igSetNextItemStorageID, [:uint], :void
     attach_function :igSetNextItemWidth, [:float], :void
     attach_function :igSetNextWindowBgAlpha, [:float], :void
+    attach_function :igSetNextWindowChildFlags, [:int, :bool], :void
     attach_function :igSetNextWindowClass, [:pointer], :void
     attach_function :igSetNextWindowCollapsed, [:bool, :int], :void
     attach_function :igSetNextWindowContentSize, [ImVec2.by_value], :void
     attach_function :igSetNextWindowDockID, [:uint, :int], :void
+    attach_function :igSetNextWindowFlags, [:int, :bool], :void
     attach_function :igSetNextWindowFocus, [], :void
     attach_function :igSetNextWindowPos, [ImVec2.by_value, :int, ImVec2.by_value], :void
     attach_function :igSetNextWindowRefreshPolicy, [:int], :void
@@ -1260,6 +1430,7 @@ module ImGui
     attach_function :igSetNextWindowSize, [ImVec2.by_value, :int], :void
     attach_function :igSetNextWindowSizeConstraints, [ImVec2.by_value, ImVec2.by_value, :ImGuiSizeCallback, :pointer], :void
     attach_function :igSetNextWindowViewport, [:uint], :void
+    attach_function :igSetPixelDensity, [:float], :void
     attach_function :igSetScrollFromPosX_Float, [:float, :float], :void
     attach_function :igSetScrollFromPosX_WindowPtr, [:pointer, :float, :float], :void
     attach_function :igSetScrollFromPosY_Float, [:float, :float], :void
@@ -1273,6 +1444,7 @@ module ImGui
     attach_function :igSetShortcutRouting, [:int, :int, :uint], :bool
     attach_function :igSetStateStorage, [:pointer], :void
     attach_function :igSetTabItemClosed, [:string], :void
+    attach_function :igSetTooltip0, [:string], :void
     attach_function :igSetTooltipV, [:string, :pointer], :void
     attach_function :igSetWindowClipRectBeforeSetChannel, [:pointer, ImRect.by_value], :void
     attach_function :igSetWindowCollapsed_Bool, [:bool, :int], :void
@@ -1281,7 +1453,6 @@ module ImGui
     attach_function :igSetWindowDock, [:pointer, :uint, :int], :void
     attach_function :igSetWindowFocus_Nil, [], :void
     attach_function :igSetWindowFocus_Str, [:string], :void
-    attach_function :igSetWindowFontScale, [:float], :void
     attach_function :igSetWindowHiddenAndSkipItemsForCurrentFrame, [:pointer], :void
     attach_function :igSetWindowHitTestHole, [:pointer, ImVec2.by_value, ImVec2.by_value], :void
     attach_function :igSetWindowParentWindowForFocusRoute, [:pointer, :pointer], :void
@@ -1307,7 +1478,7 @@ module ImGui
     attach_function :igShowStyleEditor, [:pointer], :void
     attach_function :igShowStyleSelector, [:string], :bool
     attach_function :igShowUserGuide, [], :void
-    attach_function :igShrinkWidths, [:pointer, :int, :float], :void
+    attach_function :igShrinkWidths, [:pointer, :int, :float, :float], :void
     attach_function :igShutdown, [], :void
     attach_function :igSliderAngle, [:string, :pointer, :float, :float, :string, :int], :bool
     attach_function :igSliderBehavior, [ImRect.by_value, :uint, :int, :pointer, :pointer, :pointer, :string, :int, :pointer], :bool
@@ -1326,33 +1497,39 @@ module ImGui
     attach_function :igSplitterBehavior, [ImRect.by_value, :uint, :int, :pointer, :pointer, :float, :float, :float, :float, :uint], :bool
     attach_function :igStartMouseMovingWindow, [:pointer], :void
     attach_function :igStartMouseMovingWindowOrNode, [:pointer, :pointer, :bool], :void
+    attach_function :igStopMouseMovingWindow, [], :void
     attach_function :igStyleColorsClassic, [:pointer], :void
     attach_function :igStyleColorsDark, [:pointer], :void
     attach_function :igStyleColorsLight, [:pointer], :void
     attach_function :igTabBarAddTab, [:pointer, :int, :pointer], :void
     attach_function :igTabBarCloseTab, [:pointer, :pointer], :void
+    attach_function :igTabBarFindByID, [:uint], :pointer
     attach_function :igTabBarFindMostRecentlySelectedTabForActiveWindow, [:pointer], :pointer
     attach_function :igTabBarFindTabByID, [:pointer, :uint], :pointer
     attach_function :igTabBarFindTabByOrder, [:pointer, :int], :pointer
     attach_function :igTabBarGetCurrentTab, [:pointer], :pointer
     attach_function :igTabBarGetTabName, [:pointer, :pointer], :string
     attach_function :igTabBarGetTabOrder, [:pointer, :pointer], :int
+    attach_function :igTabBarGetTabPos, [:pointer, :pointer], ImVec2.by_value
     attach_function :igTabBarProcessReorder, [:pointer], :bool
     attach_function :igTabBarQueueFocus_Str, [:pointer, :string], :void
     attach_function :igTabBarQueueFocus_TabItemPtr, [:pointer, :pointer], :void
     attach_function :igTabBarQueueReorder, [:pointer, :pointer, :int], :void
     attach_function :igTabBarQueueReorderFromMousePos, [:pointer, :pointer, ImVec2.by_value], :void
+    attach_function :igTabBarRemove, [:pointer], :void
     attach_function :igTabBarRemoveTab, [:pointer, :uint], :void
     attach_function :igTabItemBackground, [:pointer, ImRect.by_value, :int, :uint], :void
     attach_function :igTabItemButton, [:string, :int], :bool
-    attach_function :igTabItemCalcSize_Str, [:pointer, :string, :bool], :void
-    attach_function :igTabItemCalcSize_WindowPtr, [:pointer, :pointer], :void
+    attach_function :igTabItemCalcSize_Str, [:string, :bool], ImVec2.by_value
+    attach_function :igTabItemCalcSize_WindowPtr, [:pointer], ImVec2.by_value
     attach_function :igTabItemEx, [:pointer, :string, :pointer, :int, :pointer], :bool
+    attach_function :igTabItemIsContentsAppearing, [], :bool
     attach_function :igTabItemLabelAndCloseButton, [:pointer, ImRect.by_value, :int, ImVec2.by_value, :string, :uint, :uint, :bool, :pointer, :pointer], :void
     attach_function :igTabItemSpacing, [:string, :int, :float], :void
     attach_function :igTableAngledHeadersRow, [], :void
     attach_function :igTableAngledHeadersRowEx, [:uint, :float, :float, :pointer, :int], :void
-    attach_function :igTableBeginApplyRequests, [:pointer], :void
+    attach_function :igTableApplyExternalUnclipRect, [:pointer, :pointer], :void
+    attach_function :igTableApplyQueuedRequests, [:pointer], :void
     attach_function :igTableBeginCell, [:pointer, :int], :void
     attach_function :igTableBeginContextMenuPopup, [:pointer], :bool
     attach_function :igTableBeginInitMemory, [:pointer, :int], :void
@@ -1364,11 +1541,12 @@ module ImGui
     attach_function :igTableEndRow, [:pointer], :void
     attach_function :igTableFindByID, [:uint], :pointer
     attach_function :igTableFixColumnSortDirection, [:pointer, :pointer], :void
+    attach_function :igTableFixDisplayOrder, [:pointer], :void
     attach_function :igTableGcCompactSettings, [], :void
     attach_function :igTableGcCompactTransientBuffers_TablePtr, [:pointer], :void
     attach_function :igTableGcCompactTransientBuffers_TableTempDataPtr, [:pointer], :void
     attach_function :igTableGetBoundSettings, [:pointer], :pointer
-    attach_function :igTableGetCellBgRect, [:pointer, :pointer, :int], :void
+    attach_function :igTableGetCellBgRect, [:pointer, :int], ImRect.by_value
     attach_function :igTableGetColumnCount, [], :int
     attach_function :igTableGetColumnFlags, [:int], :int
     attach_function :igTableGetColumnIndex, [], :int
@@ -1387,17 +1565,25 @@ module ImGui
     attach_function :igTableGetSortSpecs, [], :pointer
     attach_function :igTableHeader, [:string], :void
     attach_function :igTableHeadersRow, [], :void
+    attach_function :igTableInitColumnDefaults, [:pointer, :pointer, :int], :void
     attach_function :igTableLoadSettings, [:pointer], :void
+    attach_function :igTableLoadSettingsForColumn, [:pointer, :pointer, :int], :void
+    attach_function :igTableLoadSettingsForColumns, [:pointer], :void
     attach_function :igTableMergeDrawChannels, [:pointer], :void
     attach_function :igTableNextColumn, [], :bool
     attach_function :igTableNextRow, [:int, :float], :void
     attach_function :igTableOpenContextMenu, [:int], :void
     attach_function :igTablePopBackgroundChannel, [], :void
+    attach_function :igTablePopColumnChannel, [], :void
     attach_function :igTablePushBackgroundChannel, [], :void
+    attach_function :igTablePushColumnChannel, [:int], :void
+    attach_function :igTableQueueSetColumnDisplayOrder, [:pointer, :int, :int], :void
+    attach_function :igTableReconcileColumns, [:pointer], :void
     attach_function :igTableRemove, [:pointer], :void
     attach_function :igTableResetSettings, [:pointer], :void
     attach_function :igTableSaveSettings, [:pointer], :void
     attach_function :igTableSetBgColor, [:int, :uint, :int], :void
+    attach_function :igTableSetColumnDisplayOrder, [:pointer, :int, :int], :void
     attach_function :igTableSetColumnEnabled, [:int, :bool], :void
     attach_function :igTableSetColumnIndex, [:int], :bool
     attach_function :igTableSetColumnSortDirection, [:int, :int, :bool], :void
@@ -1418,28 +1604,40 @@ module ImGui
     attach_function :igTeleportMousePos, [ImVec2.by_value], :void
     attach_function :igTempInputIsActive, [:uint], :bool
     attach_function :igTempInputScalar, [ImRect.by_value, :uint, :string, :int, :pointer, :string, :pointer, :pointer], :bool
-    attach_function :igTempInputText, [ImRect.by_value, :uint, :string, :pointer, :int, :int], :bool
+    attach_function :igTempInputText, [ImRect.by_value, :uint, :string, :pointer, :size_t, :int, :ImGuiInputTextCallback, :pointer], :bool
     attach_function :igTestKeyOwner, [:int, :uint], :bool
     attach_function :igTestShortcutRouting, [:int, :uint], :bool
+    attach_function :igText0, [:string], :void
+    attach_function :igTextAligned0, [:float, :float, :string], :void
+    attach_function :igTextAlignedV, [:float, :float, :string, :pointer], :void
+    attach_function :igTextColored0, [ImVec4.by_value, :string], :void
     attach_function :igTextColoredV, [ImVec4.by_value, :string, :pointer], :void
+    attach_function :igTextDisabled0, [:string], :void
     attach_function :igTextDisabledV, [:string, :pointer], :void
     attach_function :igTextEx, [:string, :string, :int], :void
     attach_function :igTextLink, [:string], :bool
-    attach_function :igTextLinkOpenURL, [:string, :string], :void
+    attach_function :igTextLinkOpenURL, [:string, :string], :bool
     attach_function :igTextUnformatted, [:string, :string], :void
     attach_function :igTextV, [:string, :pointer], :void
+    attach_function :igTextWrapped0, [:string], :void
     attach_function :igTextWrappedV, [:string, :pointer], :void
     attach_function :igTranslateWindowsInViewport, [:pointer, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value, ImVec2.by_value], :void
     attach_function :igTreeNodeBehavior, [:uint, :int, :string, :string], :bool
+    attach_function :igTreeNodeDrawLineToChildNode, [ImVec2.by_value], :void
+    attach_function :igTreeNodeDrawLineToTreePop, [:pointer], :void
     attach_function :igTreeNodeExV_Ptr, [:pointer, :int, :string, :pointer], :bool
     attach_function :igTreeNodeExV_Str, [:string, :int, :string, :pointer], :bool
+    attach_function :igTreeNodeEx_Ptr0, [:pointer, :int, :string], :bool
     attach_function :igTreeNodeEx_Str, [:string, :int], :bool
-    attach_function :igTreeNodeGetOpen, [:uint], :bool
+    attach_function :igTreeNodeEx_StrStr0, [:string, :int, :string], :bool
+    attach_function :igTreeNodeGetOpen, [:uint, :int], :bool
     attach_function :igTreeNodeSetOpen, [:uint, :bool], :void
     attach_function :igTreeNodeUpdateNextOpen, [:uint, :int], :bool
     attach_function :igTreeNodeV_Ptr, [:pointer, :string, :pointer], :bool
     attach_function :igTreeNodeV_Str, [:string, :string, :pointer], :bool
+    attach_function :igTreeNode_Ptr0, [:pointer, :string], :bool
     attach_function :igTreeNode_Str, [:string], :bool
+    attach_function :igTreeNode_StrStr0, [:string, :string], :bool
     attach_function :igTreePop, [], :void
     attach_function :igTreePushOverrideID, [:uint], :void
     attach_function :igTreePush_Ptr, [:pointer], :void
@@ -1448,7 +1646,10 @@ module ImGui
     attach_function :igTypingSelectFindMatch, [:pointer, :int, :pointer, :pointer, :int], :int
     attach_function :igTypingSelectFindNextSingleCharMatch, [:pointer, :int, :pointer, :pointer, :int], :int
     attach_function :igUnindent, [:float], :void
-    attach_function :igUpdateHoveredWindowAndCaptureFlags, [], :void
+    attach_function :igUnregisterFontAtlas, [:pointer], :void
+    attach_function :igUnregisterUserTexture, [:pointer], :void
+    attach_function :igUpdateCurrentFontSize, [:float], :void
+    attach_function :igUpdateHoveredWindowAndCaptureFlags, [ImVec2.by_value], :void
     attach_function :igUpdateInputEvents, [:bool], :void
     attach_function :igUpdateMouseMovingWindowEndFrame, [], :void
     attach_function :igUpdateMouseMovingWindowNewFrame, [], :void
@@ -1462,9 +1663,9 @@ module ImGui
     attach_function :igValue_Float, [:string, :float, :string], :void
     attach_function :igValue_Int, [:string, :int], :void
     attach_function :igValue_Uint, [:string, :uint], :void
-    attach_function :igWindowPosAbsToRel, [:pointer, :pointer, ImVec2.by_value], :void
-    attach_function :igWindowPosRelToAbs, [:pointer, :pointer, ImVec2.by_value], :void
-    attach_function :igWindowRectAbsToRel, [:pointer, :pointer, ImRect.by_value], :void
-    attach_function :igWindowRectRelToAbs, [:pointer, :pointer, ImRect.by_value], :void
+    attach_function :igWindowPosAbsToRel, [:pointer, ImVec2.by_value], ImVec2.by_value
+    attach_function :igWindowPosRelToAbs, [:pointer, ImVec2.by_value], ImVec2.by_value
+    attach_function :igWindowRectAbsToRel, [:pointer, ImRect.by_value], ImRect.by_value
+    attach_function :igWindowRectRelToAbs, [:pointer, ImRect.by_value], ImRect.by_value
   end
 end

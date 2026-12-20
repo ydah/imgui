@@ -24,6 +24,7 @@ module ImGui
     class ImPlotPointError < FFI::Struct; end
     class ImPlotRange < FFI::Struct; end
     class ImPlotRect < FFI::Struct; end
+    class ImPlotSpec < FFI::Struct; end
     class ImPlotStyle < FFI::Struct; end
     class ImPlotSubplot < FFI::Struct; end
     class ImPlotTag < FFI::Struct; end
@@ -40,6 +41,7 @@ module ImGui
     typedef :int, :ImPlotBarGroupsFlags
     typedef :int, :ImPlotBarsFlags
     typedef :int, :ImPlotBin
+    typedef :int, :ImPlotBubblesFlags
     typedef :int, :ImPlotCol
     typedef :int, :ImPlotColormap
     typedef :int, :ImPlotColormapScaleFlags
@@ -62,8 +64,11 @@ module ImGui
     typedef :int, :ImPlotLocation
     callback :ImPlotLocator, [:pointer, :pointer, :float, :bool, :ImPlotFormatter, :pointer], :void
     typedef :int, :ImPlotMarker
+    typedef :int, :ImPlotMarkerInternal
     typedef :int, :ImPlotMouseTextFlags
     typedef :int, :ImPlotPieChartFlags
+    typedef :int, :ImPlotPolygonFlags
+    typedef :int, :ImPlotProp
     typedef :int, :ImPlotScale
     typedef :int, :ImPlotScatterFlags
     typedef :int, :ImPlotShadedFlags

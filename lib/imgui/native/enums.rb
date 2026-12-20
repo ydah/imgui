@@ -6,34 +6,57 @@
 module ImGui
   module Native
     ImDrawFlags_None = 0
-    ImDrawFlags_Closed = 1
-    ImDrawFlags_RoundCornersTopLeft = 16
-    ImDrawFlags_RoundCornersTopRight = 32
-    ImDrawFlags_RoundCornersBottomLeft = 64
-    ImDrawFlags_RoundCornersBottomRight = 128
-    ImDrawFlags_RoundCornersNone = 256
-    ImDrawFlags_RoundCornersTop = 48
-    ImDrawFlags_RoundCornersBottom = 192
-    ImDrawFlags_RoundCornersLeft = 80
-    ImDrawFlags_RoundCornersRight = 160
-    ImDrawFlags_RoundCornersAll = 240
-    ImDrawFlags_RoundCornersDefault_ = 240
-    ImDrawFlags_RoundCornersMask_ = 496
-    ImDrawListFlags_None = 0
-    ImDrawListFlags_AntiAliasedLines = 1
-    ImDrawListFlags_AntiAliasedLinesUseTex = 2
-    ImDrawListFlags_AntiAliasedFill = 4
-    ImDrawListFlags_AllowVtxOffset = 8
+    ImDrawFlags_RoundTopLeft = 16
+    ImDrawFlags_RoundTopRight = 32
+    ImDrawFlags_RoundBottomLeft = 64
+    ImDrawFlags_RoundBottomRight = 128
+    ImDrawFlags_RoundNone = 256
+    ImDrawFlags_RoundAll = 240
+    ImDrawFlags_RoundTop = 48
+    ImDrawFlags_RoundBottom = 192
+    ImDrawFlags_RoundLeft = 80
+    ImDrawFlags_RoundRight = 160
+    ImDrawFlags_Closed = 512
+    ImDrawFlags_JoinMiter = 1024
+    ImDrawFlags_CapSquare = 2048
+    ImDrawFlags_AAFill = 4096
+    ImDrawFlags_AALines = 8192
+    ImDrawFlags_AALineEnds = 16384
+    ImDrawFlags_StrokeInside = 131072
+    ImDrawFlags_StrokeCenter = 262144
+    ImDrawFlags_StrokeCenterBiased = 393216
+    ImDrawFlags_StrokeOutside = 524288
+    ImDrawFlags_StrokeLegacy = 917504
+    ImDrawFlags_TextNoPixelSnap = 1048576
+    ImDrawFlags_UseTexForRoundCorners = 2097152
+    ImDrawFlags_UseVtxOffset = 4194304
+    ImDrawFlags_AllowTexForRoundCorners_ = 8388608
+    ImDrawFlags_RoundMask_ = 496
+    ImDrawFlags_AllowInPushScope_ = 8286704
+    ImDrawFlags_AllowInFrameScope_ = 16675312
+    ImDrawFlags_StrokeMask_ = 917504
+    ImDrawFlags_InvalidMask_ = -2147483633
+    ImDrawTextFlags_None = 0
+    ImDrawTextFlags_CpuFineClip = 1
+    ImDrawTextFlags_WrapKeepBlanks = 2
+    ImDrawTextFlags_StopOnNewLine = 4
     ImFontAtlasFlags_None = 0
     ImFontAtlasFlags_NoPowerOfTwoHeight = 1
     ImFontAtlasFlags_NoMouseCursors = 2
     ImFontAtlasFlags_NoBakedLines = 4
+    ImFontAtlasFlags_NoBakedRoundCorners = 8
+    ImFontFlags_None = 0
+    ImFontFlags_NoLoadError = 2
+    ImFontFlags_NoLoadGlyphs = 4
+    ImFontFlags_LockBakedSizes = 8
+    ImFontFlags_ImplicitRefSize = 16
     ImGuiActivateFlags_None = 0
     ImGuiActivateFlags_PreferInput = 1
     ImGuiActivateFlags_PreferTweak = 2
     ImGuiActivateFlags_TryToPreserveState = 4
     ImGuiActivateFlags_FromTabbing = 8
     ImGuiActivateFlags_FromShortcut = 16
+    ImGuiActivateFlags_FromFocusApi = 32
     ImGuiAxis_None = -1
     ImGuiAxis_X = 0
     ImGuiAxis_Y = 1
@@ -42,9 +65,11 @@ module ImGui
     ImGuiBackendFlags_HasMouseCursors = 2
     ImGuiBackendFlags_HasSetMousePos = 4
     ImGuiBackendFlags_RendererHasVtxOffset = 8
-    ImGuiBackendFlags_PlatformHasViewports = 1024
-    ImGuiBackendFlags_HasMouseHoveredViewport = 2048
-    ImGuiBackendFlags_RendererHasViewports = 4096
+    ImGuiBackendFlags_RendererHasTextures = 16
+    ImGuiBackendFlags_RendererHasViewports = 1024
+    ImGuiBackendFlags_PlatformHasViewports = 2048
+    ImGuiBackendFlags_HasMouseHoveredViewport = 4096
+    ImGuiBackendFlags_HasParentViewport = 8192
     ImGuiButtonFlags_PressedOnClick = 16
     ImGuiButtonFlags_PressedOnClickRelease = 32
     ImGuiButtonFlags_PressedOnClickReleaseAnywhere = 64
@@ -52,7 +77,6 @@ module ImGui
     ImGuiButtonFlags_PressedOnDoubleClick = 256
     ImGuiButtonFlags_PressedOnDragDropHold = 512
     ImGuiButtonFlags_FlattenChildren = 2048
-    ImGuiButtonFlags_AllowOverlap = 4096
     ImGuiButtonFlags_AlignTextBaseLine = 32768
     ImGuiButtonFlags_NoKeyModsAllowed = 65536
     ImGuiButtonFlags_NoHoldingActiveId = 131072
@@ -60,6 +84,7 @@ module ImGui
     ImGuiButtonFlags_NoHoveredOnFocus = 524288
     ImGuiButtonFlags_NoSetKeyOwner = 1048576
     ImGuiButtonFlags_NoTestKeyOwner = 2097152
+    ImGuiButtonFlags_NoFocus = 4194304
     ImGuiButtonFlags_PressedOnMask_ = 1008
     ImGuiButtonFlags_PressedOnDefault_ = 32
     ImGuiButtonFlags_None = 0
@@ -68,6 +93,7 @@ module ImGui
     ImGuiButtonFlags_MouseButtonMiddle = 4
     ImGuiButtonFlags_MouseButtonMask_ = 7
     ImGuiButtonFlags_EnableNav = 8
+    ImGuiButtonFlags_AllowOverlap = 4096
     ImGuiChildFlags_None = 0
     ImGuiChildFlags_Borders = 1
     ImGuiChildFlags_AlwaysUseWindowPadding = 2
@@ -97,46 +123,51 @@ module ImGui
     ImGuiCol_ScrollbarGrabHovered = 16
     ImGuiCol_ScrollbarGrabActive = 17
     ImGuiCol_CheckMark = 18
-    ImGuiCol_SliderGrab = 19
-    ImGuiCol_SliderGrabActive = 20
-    ImGuiCol_Button = 21
-    ImGuiCol_ButtonHovered = 22
-    ImGuiCol_ButtonActive = 23
-    ImGuiCol_Header = 24
-    ImGuiCol_HeaderHovered = 25
-    ImGuiCol_HeaderActive = 26
-    ImGuiCol_Separator = 27
-    ImGuiCol_SeparatorHovered = 28
-    ImGuiCol_SeparatorActive = 29
-    ImGuiCol_ResizeGrip = 30
-    ImGuiCol_ResizeGripHovered = 31
-    ImGuiCol_ResizeGripActive = 32
-    ImGuiCol_TabHovered = 33
-    ImGuiCol_Tab = 34
-    ImGuiCol_TabSelected = 35
-    ImGuiCol_TabSelectedOverline = 36
-    ImGuiCol_TabDimmed = 37
-    ImGuiCol_TabDimmedSelected = 38
-    ImGuiCol_TabDimmedSelectedOverline = 39
-    ImGuiCol_DockingPreview = 40
-    ImGuiCol_DockingEmptyBg = 41
-    ImGuiCol_PlotLines = 42
-    ImGuiCol_PlotLinesHovered = 43
-    ImGuiCol_PlotHistogram = 44
-    ImGuiCol_PlotHistogramHovered = 45
-    ImGuiCol_TableHeaderBg = 46
-    ImGuiCol_TableBorderStrong = 47
-    ImGuiCol_TableBorderLight = 48
-    ImGuiCol_TableRowBg = 49
-    ImGuiCol_TableRowBgAlt = 50
-    ImGuiCol_TextLink = 51
-    ImGuiCol_TextSelectedBg = 52
-    ImGuiCol_DragDropTarget = 53
-    ImGuiCol_NavCursor = 54
-    ImGuiCol_NavWindowingHighlight = 55
-    ImGuiCol_NavWindowingDimBg = 56
-    ImGuiCol_ModalWindowDimBg = 57
-    ImGuiCol_COUNT = 58
+    ImGuiCol_CheckboxSelectedBg = 19
+    ImGuiCol_SliderGrab = 20
+    ImGuiCol_SliderGrabActive = 21
+    ImGuiCol_Button = 22
+    ImGuiCol_ButtonHovered = 23
+    ImGuiCol_ButtonActive = 24
+    ImGuiCol_Header = 25
+    ImGuiCol_HeaderHovered = 26
+    ImGuiCol_HeaderActive = 27
+    ImGuiCol_Separator = 28
+    ImGuiCol_SeparatorHovered = 29
+    ImGuiCol_SeparatorActive = 30
+    ImGuiCol_ResizeGrip = 31
+    ImGuiCol_ResizeGripHovered = 32
+    ImGuiCol_ResizeGripActive = 33
+    ImGuiCol_InputTextCursor = 34
+    ImGuiCol_TabHovered = 35
+    ImGuiCol_Tab = 36
+    ImGuiCol_TabSelected = 37
+    ImGuiCol_TabSelectedOverline = 38
+    ImGuiCol_TabDimmed = 39
+    ImGuiCol_TabDimmedSelected = 40
+    ImGuiCol_TabDimmedSelectedOverline = 41
+    ImGuiCol_DockingPreview = 42
+    ImGuiCol_DockingEmptyBg = 43
+    ImGuiCol_PlotLines = 44
+    ImGuiCol_PlotLinesHovered = 45
+    ImGuiCol_PlotHistogram = 46
+    ImGuiCol_PlotHistogramHovered = 47
+    ImGuiCol_TableHeaderBg = 48
+    ImGuiCol_TableBorderStrong = 49
+    ImGuiCol_TableBorderLight = 50
+    ImGuiCol_TableRowBg = 51
+    ImGuiCol_TableRowBgAlt = 52
+    ImGuiCol_TextLink = 53
+    ImGuiCol_TextSelectedBg = 54
+    ImGuiCol_TreeLines = 55
+    ImGuiCol_DragDropTarget = 56
+    ImGuiCol_DragDropTargetBg = 57
+    ImGuiCol_UnsavedMarker = 58
+    ImGuiCol_NavCursor = 59
+    ImGuiCol_NavWindowingHighlight = 60
+    ImGuiCol_NavWindowingDimBg = 61
+    ImGuiCol_ModalWindowDimBg = 62
+    ImGuiCol_COUNT = 63
     ImGuiColorEditFlags_None = 0
     ImGuiColorEditFlags_NoAlpha = 2
     ImGuiColorEditFlags_NoPicker = 4
@@ -148,10 +179,11 @@ module ImGui
     ImGuiColorEditFlags_NoSidePreview = 256
     ImGuiColorEditFlags_NoDragDrop = 512
     ImGuiColorEditFlags_NoBorder = 1024
-    ImGuiColorEditFlags_AlphaOpaque = 2048
-    ImGuiColorEditFlags_AlphaNoBg = 4096
-    ImGuiColorEditFlags_AlphaPreviewHalf = 8192
-    ImGuiColorEditFlags_AlphaBar = 65536
+    ImGuiColorEditFlags_NoColorMarkers = 2048
+    ImGuiColorEditFlags_AlphaOpaque = 4096
+    ImGuiColorEditFlags_AlphaNoBg = 8192
+    ImGuiColorEditFlags_AlphaPreviewHalf = 16384
+    ImGuiColorEditFlags_AlphaBar = 262144
     ImGuiColorEditFlags_HDR = 524288
     ImGuiColorEditFlags_DisplayRGB = 1048576
     ImGuiColorEditFlags_DisplayHSV = 2097152
@@ -160,15 +192,15 @@ module ImGui
     ImGuiColorEditFlags_Float = 16777216
     ImGuiColorEditFlags_PickerHueBar = 33554432
     ImGuiColorEditFlags_PickerHueWheel = 67108864
-    ImGuiColorEditFlags_InputRGB = 134217728
-    ImGuiColorEditFlags_InputHSV = 268435456
-    ImGuiColorEditFlags_DefaultOptions_ = 177209344
-    ImGuiColorEditFlags_AlphaMask_ = 14338
+    ImGuiColorEditFlags_PickerNoRotate = 134217728
+    ImGuiColorEditFlags_InputRGB = 268435456
+    ImGuiColorEditFlags_InputHSV = 536870912
+    ImGuiColorEditFlags_DefaultOptions_ = 311427072
+    ImGuiColorEditFlags_AlphaMask_ = 28674
     ImGuiColorEditFlags_DisplayMask_ = 7340032
     ImGuiColorEditFlags_DataTypeMask_ = 25165824
     ImGuiColorEditFlags_PickerMask_ = 100663296
-    ImGuiColorEditFlags_InputMask_ = 402653184
-    ImGuiComboFlags_CustomPreview = 1048576
+    ImGuiColorEditFlags_InputMask_ = 805306368
     ImGuiComboFlags_None = 0
     ImGuiComboFlags_PopupAlignLeft = 1
     ImGuiComboFlags_HeightSmall = 2
@@ -192,8 +224,6 @@ module ImGui
     ImGuiConfigFlags_NoKeyboard = 64
     ImGuiConfigFlags_DockingEnable = 128
     ImGuiConfigFlags_ViewportsEnable = 1024
-    ImGuiConfigFlags_DpiEnableScaleViewports = 16384
-    ImGuiConfigFlags_DpiEnableScaleFonts = 32768
     ImGuiConfigFlags_IsSRGB = 1048576
     ImGuiConfigFlags_IsTouchScreen = 2097152
     ImGuiContextHookType_NewFramePre = 0
@@ -235,9 +265,11 @@ module ImGui
     ImGuiDebugLogFlags_EventInputRouting = 512
     ImGuiDebugLogFlags_EventDocking = 1024
     ImGuiDebugLogFlags_EventViewport = 2048
-    ImGuiDebugLogFlags_EventMask_ = 4095
+    ImGuiDebugLogFlags_EventTable = 4096
+    ImGuiDebugLogFlags_EventMask_ = 8191
     ImGuiDebugLogFlags_OutputToTTY = 1048576
-    ImGuiDebugLogFlags_OutputToTestEngine = 2097152
+    ImGuiDebugLogFlags_OutputToDebugger = 2097152
+    ImGuiDebugLogFlags_OutputToTestEngine = 4194304
     ImGuiDir_None = -1
     ImGuiDir_Left = 0
     ImGuiDir_Right = 1
@@ -286,6 +318,7 @@ module ImGui
     ImGuiDragDropFlags_AcceptBeforeDelivery = 1024
     ImGuiDragDropFlags_AcceptNoDrawDefaultRect = 2048
     ImGuiDragDropFlags_AcceptNoPreviewTooltip = 4096
+    ImGuiDragDropFlags_AcceptDrawAsHovered = 8192
     ImGuiDragDropFlags_AcceptPeekOnly = 3072
     ImGuiFocusRequestFlags_None = 0
     ImGuiFocusRequestFlags_RestoreFocusedChild = 1
@@ -297,16 +330,16 @@ module ImGui
     ImGuiFocusedFlags_NoPopupHierarchy = 8
     ImGuiFocusedFlags_DockHierarchy = 16
     ImGuiFocusedFlags_RootAndChildWindows = 3
-    ImGuiFreeTypeBuilderFlags_NoHinting = 1
-    ImGuiFreeTypeBuilderFlags_NoAutoHint = 2
-    ImGuiFreeTypeBuilderFlags_ForceAutoHint = 4
-    ImGuiFreeTypeBuilderFlags_LightHinting = 8
-    ImGuiFreeTypeBuilderFlags_MonoHinting = 16
-    ImGuiFreeTypeBuilderFlags_Bold = 32
-    ImGuiFreeTypeBuilderFlags_Oblique = 64
-    ImGuiFreeTypeBuilderFlags_Monochrome = 128
-    ImGuiFreeTypeBuilderFlags_LoadColor = 256
-    ImGuiFreeTypeBuilderFlags_Bitmap = 512
+    ImGuiFreeTypeLoaderFlags_NoHinting = 1
+    ImGuiFreeTypeLoaderFlags_NoAutoHint = 2
+    ImGuiFreeTypeLoaderFlags_ForceAutoHint = 4
+    ImGuiFreeTypeLoaderFlags_LightHinting = 8
+    ImGuiFreeTypeLoaderFlags_MonoHinting = 16
+    ImGuiFreeTypeLoaderFlags_Bold = 32
+    ImGuiFreeTypeLoaderFlags_Oblique = 64
+    ImGuiFreeTypeLoaderFlags_Monochrome = 128
+    ImGuiFreeTypeLoaderFlags_LoadColor = 256
+    ImGuiFreeTypeLoaderFlags_Bitmap = 512
     ImGuiHoveredFlags_DelayMask_ = 245760
     ImGuiHoveredFlags_AllowedMaskForIsWindowHovered = 12479
     ImGuiHoveredFlags_AllowedMaskForIsItemHovered = 262048
@@ -381,7 +414,7 @@ module ImGui
     ImGuiInputSource_Gamepad = 3
     ImGuiInputSource_COUNT = 4
     ImGuiInputTextFlags_Multiline = 67108864
-    ImGuiInputTextFlags_MergedItem = 134217728
+    ImGuiInputTextFlags_TempInput = 134217728
     ImGuiInputTextFlags_LocalizeDecimalPoint = 268435456
     ImGuiInputTextFlags_None = 0
     ImGuiInputTextFlags_CharsDecimal = 1
@@ -408,17 +441,17 @@ module ImGui
     ImGuiInputTextFlags_CallbackCharFilter = 2097152
     ImGuiInputTextFlags_CallbackResize = 4194304
     ImGuiInputTextFlags_CallbackEdit = 8388608
-    ImGuiItemFlags_Disabled = 1024
+    ImGuiInputTextFlags_WordWrap = 16777216
     ImGuiItemFlags_ReadOnly = 2048
-    ImGuiItemFlags_MixedValue = 4096
     ImGuiItemFlags_NoWindowHoverableCheck = 8192
     ImGuiItemFlags_AllowOverlap = 16384
     ImGuiItemFlags_NoNavDisableMouseHover = 32768
     ImGuiItemFlags_NoMarkEdited = 65536
+    ImGuiItemFlags_NoFocus = 131072
     ImGuiItemFlags_Inputable = 1048576
     ImGuiItemFlags_HasSelectionUserData = 2097152
     ImGuiItemFlags_IsMultiSelect = 4194304
-    ImGuiItemFlags_Default_ = 16
+    ImGuiItemFlags_Default_ = 144
     ImGuiItemFlags_None = 0
     ImGuiItemFlags_NoTabStop = 1
     ImGuiItemFlags_NoNav = 2
@@ -426,6 +459,11 @@ module ImGui
     ImGuiItemFlags_ButtonRepeat = 8
     ImGuiItemFlags_AutoClosePopups = 16
     ImGuiItemFlags_AllowDuplicateId = 32
+    ImGuiItemFlags_Disabled = 64
+    ImGuiItemFlags_LiveEditOnInputText = 128
+    ImGuiItemFlags_LiveEditOnInputScalar = 256
+    ImGuiItemFlags_LiveEditOnInput = 384
+    ImGuiItemFlags_MixedValue = 512
     ImGuiItemStatusFlags_None = 0
     ImGuiItemStatusFlags_HoveredRect = 1
     ImGuiItemStatusFlags_HasDisplayRect = 2
@@ -438,6 +476,7 @@ module ImGui
     ImGuiItemStatusFlags_Visible = 256
     ImGuiItemStatusFlags_HasClipRect = 512
     ImGuiItemStatusFlags_HasShortcut = 1024
+    ImGuiItemStatusFlags_EditedInternal = 2048
     ImGuiKey_None = 0
     ImGuiKey_NamedKey_BEGIN = 512
     ImGuiKey_Tab = 512
@@ -596,29 +635,34 @@ module ImGui
     ImGuiKey_ReservedForModAlt = 665
     ImGuiKey_ReservedForModSuper = 666
     ImGuiKey_NamedKey_END = 667
+    ImGuiKey_NamedKey_COUNT = 155
     ImGuiMod_None = 0
     ImGuiMod_Ctrl = 4096
     ImGuiMod_Shift = 8192
     ImGuiMod_Alt = 16384
     ImGuiMod_Super = 32768
     ImGuiMod_Mask_ = 61440
-    ImGuiKey_NamedKey_COUNT = 155
     ImGuiLayoutType_Horizontal = 0
     ImGuiLayoutType_Vertical = 1
+    ImGuiListClipperFlags_None = 0
+    ImGuiListClipperFlags_NoSetTableRowCounters = 1
     ImGuiLocKey_VersionStr = 0
     ImGuiLocKey_TableSizeOne = 1
     ImGuiLocKey_TableSizeAllFit = 2
     ImGuiLocKey_TableSizeAllDefault = 3
-    ImGuiLocKey_TableResetOrder = 4
-    ImGuiLocKey_WindowingMainMenuBar = 5
-    ImGuiLocKey_WindowingPopup = 6
-    ImGuiLocKey_WindowingUntitled = 7
-    ImGuiLocKey_OpenLink_s = 8
-    ImGuiLocKey_CopyLink = 9
-    ImGuiLocKey_DockingHideTabBar = 10
-    ImGuiLocKey_DockingHoldShiftToDock = 11
-    ImGuiLocKey_DockingDragToUndockOrMoveNode = 12
-    ImGuiLocKey_COUNT = 13
+    ImGuiLocKey_TableReset = 4
+    ImGuiLocKey_TableResetOrder = 5
+    ImGuiLocKey_TableResetVisibility = 6
+    ImGuiLocKey_TableResetSizing = 7
+    ImGuiLocKey_WindowingMainMenuBar = 8
+    ImGuiLocKey_WindowingPopup = 9
+    ImGuiLocKey_WindowingUntitled = 10
+    ImGuiLocKey_OpenLink_s = 11
+    ImGuiLocKey_CopyLink = 12
+    ImGuiLocKey_DockingHideTabBar = 13
+    ImGuiLocKey_DockingHoldShiftToDock = 14
+    ImGuiLocKey_DockingDragToUndockOrMoveNode = 15
+    ImGuiLocKey_COUNT = 16
     ImGuiLogFlags_None = 0
     ImGuiLogFlags_OutputTTY = 1
     ImGuiLogFlags_OutputFile = 2
@@ -660,9 +704,13 @@ module ImGui
     ImGuiMultiSelectFlags_ClearOnClickVoid = 1024
     ImGuiMultiSelectFlags_ScopeWindow = 2048
     ImGuiMultiSelectFlags_ScopeRect = 4096
-    ImGuiMultiSelectFlags_SelectOnClick = 8192
-    ImGuiMultiSelectFlags_SelectOnClickRelease = 16384
+    ImGuiMultiSelectFlags_SelectOnAuto = 8192
+    ImGuiMultiSelectFlags_SelectOnClickAlways = 16384
+    ImGuiMultiSelectFlags_SelectOnClickRelease = 32768
     ImGuiMultiSelectFlags_NavWrapX = 65536
+    ImGuiMultiSelectFlags_NoSelectOnRightClick = 131072
+    ImGuiMultiSelectFlags_SelectOnMask_ = 57344
+    ImGuiMultiSelectFlags_CheckboxMode_ = 1048576
     ImGuiNavLayer_Main = 0
     ImGuiNavLayer_Menu = 1
     ImGuiNavLayer_COUNT = 2
@@ -687,13 +735,13 @@ module ImGui
     ImGuiNavRenderCursorFlags_None = 0
     ImGuiNavRenderCursorFlags_Compact = 2
     ImGuiNavRenderCursorFlags_AlwaysDraw = 4
-    ImGuiNavRenderCursorFlags_NoRounding = 8
     ImGuiNextItemDataFlags_None = 0
     ImGuiNextItemDataFlags_HasWidth = 1
     ImGuiNextItemDataFlags_HasOpen = 2
     ImGuiNextItemDataFlags_HasShortcut = 4
     ImGuiNextItemDataFlags_HasRefVal = 8
     ImGuiNextItemDataFlags_HasStorageID = 16
+    ImGuiNextItemDataFlags_HasColorMarker = 32
     ImGuiNextWindowDataFlags_None = 0
     ImGuiNextWindowDataFlags_HasPos = 1
     ImGuiNextWindowDataFlags_HasSize = 2
@@ -718,17 +766,18 @@ module ImGui
     ImGuiPlotType_Lines = 0
     ImGuiPlotType_Histogram = 1
     ImGuiPopupFlags_None = 0
-    ImGuiPopupFlags_MouseButtonLeft = 0
-    ImGuiPopupFlags_MouseButtonRight = 1
-    ImGuiPopupFlags_MouseButtonMiddle = 2
-    ImGuiPopupFlags_MouseButtonMask_ = 31
-    ImGuiPopupFlags_MouseButtonDefault_ = 1
+    ImGuiPopupFlags_MouseButtonLeft = 4
+    ImGuiPopupFlags_MouseButtonRight = 8
+    ImGuiPopupFlags_MouseButtonMiddle = 12
     ImGuiPopupFlags_NoReopen = 32
     ImGuiPopupFlags_NoOpenOverExistingPopup = 128
     ImGuiPopupFlags_NoOpenOverItems = 256
     ImGuiPopupFlags_AnyPopupId = 1024
     ImGuiPopupFlags_AnyPopupLevel = 2048
     ImGuiPopupFlags_AnyPopup = 3072
+    ImGuiPopupFlags_MouseButtonShift_ = 2
+    ImGuiPopupFlags_MouseButtonMask_ = 12
+    ImGuiPopupFlags_InvalidMask_ = 3
     ImGuiPopupPositionPolicy_Default = 0
     ImGuiPopupPositionPolicy_ComboBox = 1
     ImGuiPopupPositionPolicy_Tooltip = 2
@@ -743,7 +792,6 @@ module ImGui
     ImGuiScrollFlags_MaskX_ = 21
     ImGuiScrollFlags_MaskY_ = 42
     ImGuiSelectableFlags_NoHoldingActiveID = 1048576
-    ImGuiSelectableFlags_SelectOnNav = 2097152
     ImGuiSelectableFlags_SelectOnClick = 4194304
     ImGuiSelectableFlags_SelectOnRelease = 8388608
     ImGuiSelectableFlags_SpanAvailWidth = 16777216
@@ -757,6 +805,7 @@ module ImGui
     ImGuiSelectableFlags_Disabled = 8
     ImGuiSelectableFlags_AllowOverlap = 16
     ImGuiSelectableFlags_Highlight = 32
+    ImGuiSelectableFlags_SelectOnNav = 64
     ImGuiSelectionRequestType_None = 0
     ImGuiSelectionRequestType_SetAll = 1
     ImGuiSelectionRequestType_SetRange = 2
@@ -774,6 +823,7 @@ module ImGui
     ImGuiSliderFlags_ClampOnInput = 512
     ImGuiSliderFlags_ClampZeroRange = 1024
     ImGuiSliderFlags_NoSpeedTweaks = 2048
+    ImGuiSliderFlags_ColorMarkers = 4096
     ImGuiSliderFlags_AlwaysClamp = 1536
     ImGuiSliderFlags_InvalidMask_ = 1879048207
     ImGuiSortDirection_None = 0
@@ -799,22 +849,32 @@ module ImGui
     ImGuiStyleVar_CellPadding = 17
     ImGuiStyleVar_ScrollbarSize = 18
     ImGuiStyleVar_ScrollbarRounding = 19
-    ImGuiStyleVar_GrabMinSize = 20
-    ImGuiStyleVar_GrabRounding = 21
-    ImGuiStyleVar_ImageBorderSize = 22
-    ImGuiStyleVar_TabRounding = 23
-    ImGuiStyleVar_TabBorderSize = 24
-    ImGuiStyleVar_TabBarBorderSize = 25
-    ImGuiStyleVar_TabBarOverlineSize = 26
-    ImGuiStyleVar_TableAngledHeadersAngle = 27
-    ImGuiStyleVar_TableAngledHeadersTextAlign = 28
-    ImGuiStyleVar_ButtonTextAlign = 29
-    ImGuiStyleVar_SelectableTextAlign = 30
-    ImGuiStyleVar_SeparatorTextBorderSize = 31
-    ImGuiStyleVar_SeparatorTextAlign = 32
-    ImGuiStyleVar_SeparatorTextPadding = 33
-    ImGuiStyleVar_DockingSeparatorSize = 34
-    ImGuiStyleVar_COUNT = 35
+    ImGuiStyleVar_ScrollbarPadding = 20
+    ImGuiStyleVar_GrabMinSize = 21
+    ImGuiStyleVar_GrabRounding = 22
+    ImGuiStyleVar_ImageRounding = 23
+    ImGuiStyleVar_ImageBorderSize = 24
+    ImGuiStyleVar_TabRounding = 25
+    ImGuiStyleVar_TabBorderSize = 26
+    ImGuiStyleVar_TabMinWidthBase = 27
+    ImGuiStyleVar_TabMinWidthShrink = 28
+    ImGuiStyleVar_TabBarBorderSize = 29
+    ImGuiStyleVar_TabBarOverlineSize = 30
+    ImGuiStyleVar_TableAngledHeadersAngle = 31
+    ImGuiStyleVar_TableAngledHeadersTextAlign = 32
+    ImGuiStyleVar_TreeLinesSize = 33
+    ImGuiStyleVar_TreeLinesRounding = 34
+    ImGuiStyleVar_MenuItemRounding = 35
+    ImGuiStyleVar_SelectableRounding = 36
+    ImGuiStyleVar_DragDropTargetRounding = 37
+    ImGuiStyleVar_ButtonTextAlign = 38
+    ImGuiStyleVar_SelectableTextAlign = 39
+    ImGuiStyleVar_SeparatorSize = 40
+    ImGuiStyleVar_SeparatorTextBorderSize = 41
+    ImGuiStyleVar_SeparatorTextAlign = 42
+    ImGuiStyleVar_SeparatorTextPadding = 43
+    ImGuiStyleVar_DockingSeparatorSize = 44
+    ImGuiStyleVar_COUNT = 45
     ImGuiTabBarFlags_DockNode = 1048576
     ImGuiTabBarFlags_IsFocused = 2097152
     ImGuiTabBarFlags_SaveSettings = 4194304
@@ -826,9 +886,10 @@ module ImGui
     ImGuiTabBarFlags_NoTabListScrollingButtons = 16
     ImGuiTabBarFlags_NoTooltip = 32
     ImGuiTabBarFlags_DrawSelectedOverline = 64
-    ImGuiTabBarFlags_FittingPolicyResizeDown = 128
-    ImGuiTabBarFlags_FittingPolicyScroll = 256
-    ImGuiTabBarFlags_FittingPolicyMask_ = 384
+    ImGuiTabBarFlags_FittingPolicyMixed = 128
+    ImGuiTabBarFlags_FittingPolicyShrink = 256
+    ImGuiTabBarFlags_FittingPolicyScroll = 512
+    ImGuiTabBarFlags_FittingPolicyMask_ = 896
     ImGuiTabBarFlags_FittingPolicyDefault_ = 128
     ImGuiTabItemFlags_SectionMask_ = 192
     ImGuiTabItemFlags_NoCloseButton = 1048576
@@ -920,9 +981,11 @@ module ImGui
     ImGuiTextFlags_NoWidthForLargeClippedText = 1
     ImGuiTooltipFlags_None = 0
     ImGuiTooltipFlags_OverridePrevious = 2
+    ImGuiTreeNodeFlags_NoNavFocus = 134217728
     ImGuiTreeNodeFlags_ClipLabelForTrailingButton = 268435456
     ImGuiTreeNodeFlags_UpsideDownArrow = 536870912
     ImGuiTreeNodeFlags_OpenOnMask_ = 192
+    ImGuiTreeNodeFlags_DrawLinesMask_ = 1835008
     ImGuiTreeNodeFlags_None = 0
     ImGuiTreeNodeFlags_Selected = 1
     ImGuiTreeNodeFlags_Framed = 2
@@ -940,8 +1003,11 @@ module ImGui
     ImGuiTreeNodeFlags_SpanLabelWidth = 8192
     ImGuiTreeNodeFlags_SpanAllColumns = 16384
     ImGuiTreeNodeFlags_LabelSpanAllColumns = 32768
-    ImGuiTreeNodeFlags_NavLeftJumpsBackHere = 131072
+    ImGuiTreeNodeFlags_NavLeftJumpsToParent = 131072
     ImGuiTreeNodeFlags_CollapsingHeader = 26
+    ImGuiTreeNodeFlags_DrawLinesNone = 262144
+    ImGuiTreeNodeFlags_DrawLinesFull = 524288
+    ImGuiTreeNodeFlags_DrawLinesToNodes = 1048576
     ImGuiTypingSelectFlags_None = 0
     ImGuiTypingSelectFlags_AllowBackspace = 1
     ImGuiTypingSelectFlags_AllowSingleCharMode = 2
@@ -960,6 +1026,8 @@ module ImGui
     ImGuiViewportFlags_CanHostOtherWindows = 2048
     ImGuiViewportFlags_IsMinimized = 4096
     ImGuiViewportFlags_IsFocused = 8192
+    ImGuiWindowBgClickFlags_None = 0
+    ImGuiWindowBgClickFlags_Move = 1
     ImGuiWindowDockStyleCol_Text = 0
     ImGuiWindowDockStyleCol_TabHovered = 1
     ImGuiWindowDockStyleCol_TabFocused = 2
@@ -968,7 +1036,8 @@ module ImGui
     ImGuiWindowDockStyleCol_TabDimmed = 5
     ImGuiWindowDockStyleCol_TabDimmedSelected = 6
     ImGuiWindowDockStyleCol_TabDimmedSelectedOverline = 7
-    ImGuiWindowDockStyleCol_COUNT = 8
+    ImGuiWindowDockStyleCol_UnsavedMarker = 8
+    ImGuiWindowDockStyleCol_COUNT = 9
     ImGuiWindowFlags_None = 0
     ImGuiWindowFlags_NoTitleBar = 1
     ImGuiWindowFlags_NoResize = 2
@@ -1003,31 +1072,57 @@ module ImGui
     ImGuiWindowRefreshFlags_TryToAvoidRefresh = 1
     ImGuiWindowRefreshFlags_RefreshOnHover = 2
     ImGuiWindowRefreshFlags_RefreshOnFocus = 4
+    ImTextureFormat_RGBA32 = 0
+    ImTextureFormat_Alpha8 = 1
+    ImTextureStatus_OK = 0
+    ImTextureStatus_Destroyed = 1
+    ImTextureStatus_WantCreate = 2
+    ImTextureStatus_WantUpdates = 3
+    ImTextureStatus_WantDestroy = 4
+    ImWcharClass_Blank = 0
+    ImWcharClass_Punct = 1
+    ImWcharClass_Other = 2
   end
 
   module DrawFlags
     None = Native::ImDrawFlags_None
+    RoundTopLeft = Native::ImDrawFlags_RoundTopLeft
+    RoundTopRight = Native::ImDrawFlags_RoundTopRight
+    RoundBottomLeft = Native::ImDrawFlags_RoundBottomLeft
+    RoundBottomRight = Native::ImDrawFlags_RoundBottomRight
+    RoundNone = Native::ImDrawFlags_RoundNone
+    RoundAll = Native::ImDrawFlags_RoundAll
+    RoundTop = Native::ImDrawFlags_RoundTop
+    RoundBottom = Native::ImDrawFlags_RoundBottom
+    RoundLeft = Native::ImDrawFlags_RoundLeft
+    RoundRight = Native::ImDrawFlags_RoundRight
     Closed = Native::ImDrawFlags_Closed
-    RoundCornersTopLeft = Native::ImDrawFlags_RoundCornersTopLeft
-    RoundCornersTopRight = Native::ImDrawFlags_RoundCornersTopRight
-    RoundCornersBottomLeft = Native::ImDrawFlags_RoundCornersBottomLeft
-    RoundCornersBottomRight = Native::ImDrawFlags_RoundCornersBottomRight
-    RoundCornersNone = Native::ImDrawFlags_RoundCornersNone
-    RoundCornersTop = Native::ImDrawFlags_RoundCornersTop
-    RoundCornersBottom = Native::ImDrawFlags_RoundCornersBottom
-    RoundCornersLeft = Native::ImDrawFlags_RoundCornersLeft
-    RoundCornersRight = Native::ImDrawFlags_RoundCornersRight
-    RoundCornersAll = Native::ImDrawFlags_RoundCornersAll
-    RoundCornersDefault_ = Native::ImDrawFlags_RoundCornersDefault_
-    RoundCornersMask_ = Native::ImDrawFlags_RoundCornersMask_
+    JoinMiter = Native::ImDrawFlags_JoinMiter
+    CapSquare = Native::ImDrawFlags_CapSquare
+    AAFill = Native::ImDrawFlags_AAFill
+    AALines = Native::ImDrawFlags_AALines
+    AALineEnds = Native::ImDrawFlags_AALineEnds
+    StrokeInside = Native::ImDrawFlags_StrokeInside
+    StrokeCenter = Native::ImDrawFlags_StrokeCenter
+    StrokeCenterBiased = Native::ImDrawFlags_StrokeCenterBiased
+    StrokeOutside = Native::ImDrawFlags_StrokeOutside
+    StrokeLegacy = Native::ImDrawFlags_StrokeLegacy
+    TextNoPixelSnap = Native::ImDrawFlags_TextNoPixelSnap
+    UseTexForRoundCorners = Native::ImDrawFlags_UseTexForRoundCorners
+    UseVtxOffset = Native::ImDrawFlags_UseVtxOffset
+    AllowTexForRoundCorners_ = Native::ImDrawFlags_AllowTexForRoundCorners_
+    RoundMask_ = Native::ImDrawFlags_RoundMask_
+    AllowInPushScope_ = Native::ImDrawFlags_AllowInPushScope_
+    AllowInFrameScope_ = Native::ImDrawFlags_AllowInFrameScope_
+    StrokeMask_ = Native::ImDrawFlags_StrokeMask_
+    InvalidMask_ = Native::ImDrawFlags_InvalidMask_
   end
 
-  module DrawListFlags
-    None = Native::ImDrawListFlags_None
-    AntiAliasedLines = Native::ImDrawListFlags_AntiAliasedLines
-    AntiAliasedLinesUseTex = Native::ImDrawListFlags_AntiAliasedLinesUseTex
-    AntiAliasedFill = Native::ImDrawListFlags_AntiAliasedFill
-    AllowVtxOffset = Native::ImDrawListFlags_AllowVtxOffset
+  module DrawTextFlags
+    None = Native::ImDrawTextFlags_None
+    CpuFineClip = Native::ImDrawTextFlags_CpuFineClip
+    WrapKeepBlanks = Native::ImDrawTextFlags_WrapKeepBlanks
+    StopOnNewLine = Native::ImDrawTextFlags_StopOnNewLine
   end
 
   module FontAtlasFlags
@@ -1035,6 +1130,15 @@ module ImGui
     NoPowerOfTwoHeight = Native::ImFontAtlasFlags_NoPowerOfTwoHeight
     NoMouseCursors = Native::ImFontAtlasFlags_NoMouseCursors
     NoBakedLines = Native::ImFontAtlasFlags_NoBakedLines
+    NoBakedRoundCorners = Native::ImFontAtlasFlags_NoBakedRoundCorners
+  end
+
+  module FontFlags
+    None = Native::ImFontFlags_None
+    NoLoadError = Native::ImFontFlags_NoLoadError
+    NoLoadGlyphs = Native::ImFontFlags_NoLoadGlyphs
+    LockBakedSizes = Native::ImFontFlags_LockBakedSizes
+    ImplicitRefSize = Native::ImFontFlags_ImplicitRefSize
   end
 
   module ActivateFlags
@@ -1044,6 +1148,7 @@ module ImGui
     TryToPreserveState = Native::ImGuiActivateFlags_TryToPreserveState
     FromTabbing = Native::ImGuiActivateFlags_FromTabbing
     FromShortcut = Native::ImGuiActivateFlags_FromShortcut
+    FromFocusApi = Native::ImGuiActivateFlags_FromFocusApi
   end
 
   module Axis
@@ -1058,9 +1163,11 @@ module ImGui
     HasMouseCursors = Native::ImGuiBackendFlags_HasMouseCursors
     HasSetMousePos = Native::ImGuiBackendFlags_HasSetMousePos
     RendererHasVtxOffset = Native::ImGuiBackendFlags_RendererHasVtxOffset
+    RendererHasTextures = Native::ImGuiBackendFlags_RendererHasTextures
+    RendererHasViewports = Native::ImGuiBackendFlags_RendererHasViewports
     PlatformHasViewports = Native::ImGuiBackendFlags_PlatformHasViewports
     HasMouseHoveredViewport = Native::ImGuiBackendFlags_HasMouseHoveredViewport
-    RendererHasViewports = Native::ImGuiBackendFlags_RendererHasViewports
+    HasParentViewport = Native::ImGuiBackendFlags_HasParentViewport
   end
 
   module ButtonFlagsPrivate
@@ -1071,7 +1178,6 @@ module ImGui
     ImGuiButtonFlags_PressedOnDoubleClick = Native::ImGuiButtonFlags_PressedOnDoubleClick
     ImGuiButtonFlags_PressedOnDragDropHold = Native::ImGuiButtonFlags_PressedOnDragDropHold
     ImGuiButtonFlags_FlattenChildren = Native::ImGuiButtonFlags_FlattenChildren
-    ImGuiButtonFlags_AllowOverlap = Native::ImGuiButtonFlags_AllowOverlap
     ImGuiButtonFlags_AlignTextBaseLine = Native::ImGuiButtonFlags_AlignTextBaseLine
     ImGuiButtonFlags_NoKeyModsAllowed = Native::ImGuiButtonFlags_NoKeyModsAllowed
     ImGuiButtonFlags_NoHoldingActiveId = Native::ImGuiButtonFlags_NoHoldingActiveId
@@ -1079,6 +1185,7 @@ module ImGui
     ImGuiButtonFlags_NoHoveredOnFocus = Native::ImGuiButtonFlags_NoHoveredOnFocus
     ImGuiButtonFlags_NoSetKeyOwner = Native::ImGuiButtonFlags_NoSetKeyOwner
     ImGuiButtonFlags_NoTestKeyOwner = Native::ImGuiButtonFlags_NoTestKeyOwner
+    ImGuiButtonFlags_NoFocus = Native::ImGuiButtonFlags_NoFocus
     ImGuiButtonFlags_PressedOnMask_ = Native::ImGuiButtonFlags_PressedOnMask_
     ImGuiButtonFlags_PressedOnDefault_ = Native::ImGuiButtonFlags_PressedOnDefault_
   end
@@ -1090,6 +1197,7 @@ module ImGui
     MouseButtonMiddle = Native::ImGuiButtonFlags_MouseButtonMiddle
     MouseButtonMask_ = Native::ImGuiButtonFlags_MouseButtonMask_
     EnableNav = Native::ImGuiButtonFlags_EnableNav
+    AllowOverlap = Native::ImGuiButtonFlags_AllowOverlap
   end
 
   module ChildFlags
@@ -1125,6 +1233,7 @@ module ImGui
     ScrollbarGrabHovered = Native::ImGuiCol_ScrollbarGrabHovered
     ScrollbarGrabActive = Native::ImGuiCol_ScrollbarGrabActive
     CheckMark = Native::ImGuiCol_CheckMark
+    CheckboxSelectedBg = Native::ImGuiCol_CheckboxSelectedBg
     SliderGrab = Native::ImGuiCol_SliderGrab
     SliderGrabActive = Native::ImGuiCol_SliderGrabActive
     Button = Native::ImGuiCol_Button
@@ -1139,6 +1248,7 @@ module ImGui
     ResizeGrip = Native::ImGuiCol_ResizeGrip
     ResizeGripHovered = Native::ImGuiCol_ResizeGripHovered
     ResizeGripActive = Native::ImGuiCol_ResizeGripActive
+    InputTextCursor = Native::ImGuiCol_InputTextCursor
     TabHovered = Native::ImGuiCol_TabHovered
     Tab = Native::ImGuiCol_Tab
     TabSelected = Native::ImGuiCol_TabSelected
@@ -1159,7 +1269,10 @@ module ImGui
     TableRowBgAlt = Native::ImGuiCol_TableRowBgAlt
     TextLink = Native::ImGuiCol_TextLink
     TextSelectedBg = Native::ImGuiCol_TextSelectedBg
+    TreeLines = Native::ImGuiCol_TreeLines
     DragDropTarget = Native::ImGuiCol_DragDropTarget
+    DragDropTargetBg = Native::ImGuiCol_DragDropTargetBg
+    UnsavedMarker = Native::ImGuiCol_UnsavedMarker
     NavCursor = Native::ImGuiCol_NavCursor
     NavWindowingHighlight = Native::ImGuiCol_NavWindowingHighlight
     NavWindowingDimBg = Native::ImGuiCol_NavWindowingDimBg
@@ -1179,6 +1292,7 @@ module ImGui
     NoSidePreview = Native::ImGuiColorEditFlags_NoSidePreview
     NoDragDrop = Native::ImGuiColorEditFlags_NoDragDrop
     NoBorder = Native::ImGuiColorEditFlags_NoBorder
+    NoColorMarkers = Native::ImGuiColorEditFlags_NoColorMarkers
     AlphaOpaque = Native::ImGuiColorEditFlags_AlphaOpaque
     AlphaNoBg = Native::ImGuiColorEditFlags_AlphaNoBg
     AlphaPreviewHalf = Native::ImGuiColorEditFlags_AlphaPreviewHalf
@@ -1191,6 +1305,7 @@ module ImGui
     Float = Native::ImGuiColorEditFlags_Float
     PickerHueBar = Native::ImGuiColorEditFlags_PickerHueBar
     PickerHueWheel = Native::ImGuiColorEditFlags_PickerHueWheel
+    PickerNoRotate = Native::ImGuiColorEditFlags_PickerNoRotate
     InputRGB = Native::ImGuiColorEditFlags_InputRGB
     InputHSV = Native::ImGuiColorEditFlags_InputHSV
     DefaultOptions_ = Native::ImGuiColorEditFlags_DefaultOptions_
@@ -1199,10 +1314,6 @@ module ImGui
     DataTypeMask_ = Native::ImGuiColorEditFlags_DataTypeMask_
     PickerMask_ = Native::ImGuiColorEditFlags_PickerMask_
     InputMask_ = Native::ImGuiColorEditFlags_InputMask_
-  end
-
-  module ComboFlagsPrivate
-    ImGuiComboFlags_CustomPreview = Native::ImGuiComboFlags_CustomPreview
   end
 
   module ComboFlags
@@ -1235,8 +1346,6 @@ module ImGui
     NoKeyboard = Native::ImGuiConfigFlags_NoKeyboard
     DockingEnable = Native::ImGuiConfigFlags_DockingEnable
     ViewportsEnable = Native::ImGuiConfigFlags_ViewportsEnable
-    DpiEnableScaleViewports = Native::ImGuiConfigFlags_DpiEnableScaleViewports
-    DpiEnableScaleFonts = Native::ImGuiConfigFlags_DpiEnableScaleFonts
     IsSRGB = Native::ImGuiConfigFlags_IsSRGB
     IsTouchScreen = Native::ImGuiConfigFlags_IsTouchScreen
   end
@@ -1293,8 +1402,10 @@ module ImGui
     EventInputRouting = Native::ImGuiDebugLogFlags_EventInputRouting
     EventDocking = Native::ImGuiDebugLogFlags_EventDocking
     EventViewport = Native::ImGuiDebugLogFlags_EventViewport
+    EventTable = Native::ImGuiDebugLogFlags_EventTable
     EventMask_ = Native::ImGuiDebugLogFlags_EventMask_
     OutputToTTY = Native::ImGuiDebugLogFlags_OutputToTTY
+    OutputToDebugger = Native::ImGuiDebugLogFlags_OutputToDebugger
     OutputToTestEngine = Native::ImGuiDebugLogFlags_OutputToTestEngine
   end
 
@@ -1359,6 +1470,7 @@ module ImGui
     AcceptBeforeDelivery = Native::ImGuiDragDropFlags_AcceptBeforeDelivery
     AcceptNoDrawDefaultRect = Native::ImGuiDragDropFlags_AcceptNoDrawDefaultRect
     AcceptNoPreviewTooltip = Native::ImGuiDragDropFlags_AcceptNoPreviewTooltip
+    AcceptDrawAsHovered = Native::ImGuiDragDropFlags_AcceptDrawAsHovered
     AcceptPeekOnly = Native::ImGuiDragDropFlags_AcceptPeekOnly
   end
 
@@ -1378,17 +1490,17 @@ module ImGui
     RootAndChildWindows = Native::ImGuiFocusedFlags_RootAndChildWindows
   end
 
-  module FreeTypeBuilderFlags
-    NoHinting = Native::ImGuiFreeTypeBuilderFlags_NoHinting
-    NoAutoHint = Native::ImGuiFreeTypeBuilderFlags_NoAutoHint
-    ForceAutoHint = Native::ImGuiFreeTypeBuilderFlags_ForceAutoHint
-    LightHinting = Native::ImGuiFreeTypeBuilderFlags_LightHinting
-    MonoHinting = Native::ImGuiFreeTypeBuilderFlags_MonoHinting
-    Bold = Native::ImGuiFreeTypeBuilderFlags_Bold
-    Oblique = Native::ImGuiFreeTypeBuilderFlags_Oblique
-    Monochrome = Native::ImGuiFreeTypeBuilderFlags_Monochrome
-    LoadColor = Native::ImGuiFreeTypeBuilderFlags_LoadColor
-    Bitmap = Native::ImGuiFreeTypeBuilderFlags_Bitmap
+  module FreeTypeLoaderFlags
+    NoHinting = Native::ImGuiFreeTypeLoaderFlags_NoHinting
+    NoAutoHint = Native::ImGuiFreeTypeLoaderFlags_NoAutoHint
+    ForceAutoHint = Native::ImGuiFreeTypeLoaderFlags_ForceAutoHint
+    LightHinting = Native::ImGuiFreeTypeLoaderFlags_LightHinting
+    MonoHinting = Native::ImGuiFreeTypeLoaderFlags_MonoHinting
+    Bold = Native::ImGuiFreeTypeLoaderFlags_Bold
+    Oblique = Native::ImGuiFreeTypeLoaderFlags_Oblique
+    Monochrome = Native::ImGuiFreeTypeLoaderFlags_Monochrome
+    LoadColor = Native::ImGuiFreeTypeLoaderFlags_LoadColor
+    Bitmap = Native::ImGuiFreeTypeLoaderFlags_Bitmap
   end
 
   module HoveredFlagsPrivate
@@ -1484,7 +1596,7 @@ module ImGui
 
   module InputTextFlagsPrivate
     ImGuiInputTextFlags_Multiline = Native::ImGuiInputTextFlags_Multiline
-    ImGuiInputTextFlags_MergedItem = Native::ImGuiInputTextFlags_MergedItem
+    ImGuiInputTextFlags_TempInput = Native::ImGuiInputTextFlags_TempInput
     ImGuiInputTextFlags_LocalizeDecimalPoint = Native::ImGuiInputTextFlags_LocalizeDecimalPoint
   end
 
@@ -1514,16 +1626,16 @@ module ImGui
     CallbackCharFilter = Native::ImGuiInputTextFlags_CallbackCharFilter
     CallbackResize = Native::ImGuiInputTextFlags_CallbackResize
     CallbackEdit = Native::ImGuiInputTextFlags_CallbackEdit
+    WordWrap = Native::ImGuiInputTextFlags_WordWrap
   end
 
   module ItemFlagsPrivate
-    ImGuiItemFlags_Disabled = Native::ImGuiItemFlags_Disabled
     ImGuiItemFlags_ReadOnly = Native::ImGuiItemFlags_ReadOnly
-    ImGuiItemFlags_MixedValue = Native::ImGuiItemFlags_MixedValue
     ImGuiItemFlags_NoWindowHoverableCheck = Native::ImGuiItemFlags_NoWindowHoverableCheck
     ImGuiItemFlags_AllowOverlap = Native::ImGuiItemFlags_AllowOverlap
     ImGuiItemFlags_NoNavDisableMouseHover = Native::ImGuiItemFlags_NoNavDisableMouseHover
     ImGuiItemFlags_NoMarkEdited = Native::ImGuiItemFlags_NoMarkEdited
+    ImGuiItemFlags_NoFocus = Native::ImGuiItemFlags_NoFocus
     ImGuiItemFlags_Inputable = Native::ImGuiItemFlags_Inputable
     ImGuiItemFlags_HasSelectionUserData = Native::ImGuiItemFlags_HasSelectionUserData
     ImGuiItemFlags_IsMultiSelect = Native::ImGuiItemFlags_IsMultiSelect
@@ -1538,6 +1650,11 @@ module ImGui
     ButtonRepeat = Native::ImGuiItemFlags_ButtonRepeat
     AutoClosePopups = Native::ImGuiItemFlags_AutoClosePopups
     AllowDuplicateId = Native::ImGuiItemFlags_AllowDuplicateId
+    Disabled = Native::ImGuiItemFlags_Disabled
+    LiveEditOnInputText = Native::ImGuiItemFlags_LiveEditOnInputText
+    LiveEditOnInputScalar = Native::ImGuiItemFlags_LiveEditOnInputScalar
+    LiveEditOnInput = Native::ImGuiItemFlags_LiveEditOnInput
+    MixedValue = Native::ImGuiItemFlags_MixedValue
   end
 
   module ItemStatusFlags
@@ -1553,6 +1670,7 @@ module ImGui
     Visible = Native::ImGuiItemStatusFlags_Visible
     HasClipRect = Native::ImGuiItemStatusFlags_HasClipRect
     HasShortcut = Native::ImGuiItemStatusFlags_HasShortcut
+    EditedInternal = Native::ImGuiItemStatusFlags_EditedInternal
   end
 
   module Key
@@ -1714,13 +1832,13 @@ module ImGui
     ReservedForModAlt = Native::ImGuiKey_ReservedForModAlt
     ReservedForModSuper = Native::ImGuiKey_ReservedForModSuper
     NamedKey_END = Native::ImGuiKey_NamedKey_END
+    NamedKey_COUNT = Native::ImGuiKey_NamedKey_COUNT
     ImGuiMod_None = Native::ImGuiMod_None
     ImGuiMod_Ctrl = Native::ImGuiMod_Ctrl
     ImGuiMod_Shift = Native::ImGuiMod_Shift
     ImGuiMod_Alt = Native::ImGuiMod_Alt
     ImGuiMod_Super = Native::ImGuiMod_Super
     ImGuiMod_Mask_ = Native::ImGuiMod_Mask_
-    NamedKey_COUNT = Native::ImGuiKey_NamedKey_COUNT
   end
 
   module LayoutType
@@ -1728,12 +1846,20 @@ module ImGui
     Vertical = Native::ImGuiLayoutType_Vertical
   end
 
+  module ListClipperFlags
+    None = Native::ImGuiListClipperFlags_None
+    NoSetTableRowCounters = Native::ImGuiListClipperFlags_NoSetTableRowCounters
+  end
+
   module LocKey
     VersionStr = Native::ImGuiLocKey_VersionStr
     TableSizeOne = Native::ImGuiLocKey_TableSizeOne
     TableSizeAllFit = Native::ImGuiLocKey_TableSizeAllFit
     TableSizeAllDefault = Native::ImGuiLocKey_TableSizeAllDefault
+    TableReset = Native::ImGuiLocKey_TableReset
     TableResetOrder = Native::ImGuiLocKey_TableResetOrder
+    TableResetVisibility = Native::ImGuiLocKey_TableResetVisibility
+    TableResetSizing = Native::ImGuiLocKey_TableResetSizing
     WindowingMainMenuBar = Native::ImGuiLocKey_WindowingMainMenuBar
     WindowingPopup = Native::ImGuiLocKey_WindowingPopup
     WindowingUntitled = Native::ImGuiLocKey_WindowingUntitled
@@ -1799,9 +1925,13 @@ module ImGui
     ClearOnClickVoid = Native::ImGuiMultiSelectFlags_ClearOnClickVoid
     ScopeWindow = Native::ImGuiMultiSelectFlags_ScopeWindow
     ScopeRect = Native::ImGuiMultiSelectFlags_ScopeRect
-    SelectOnClick = Native::ImGuiMultiSelectFlags_SelectOnClick
+    SelectOnAuto = Native::ImGuiMultiSelectFlags_SelectOnAuto
+    SelectOnClickAlways = Native::ImGuiMultiSelectFlags_SelectOnClickAlways
     SelectOnClickRelease = Native::ImGuiMultiSelectFlags_SelectOnClickRelease
     NavWrapX = Native::ImGuiMultiSelectFlags_NavWrapX
+    NoSelectOnRightClick = Native::ImGuiMultiSelectFlags_NoSelectOnRightClick
+    SelectOnMask_ = Native::ImGuiMultiSelectFlags_SelectOnMask_
+    CheckboxMode_ = Native::ImGuiMultiSelectFlags_CheckboxMode_
   end
 
   module NavLayer
@@ -1835,7 +1965,6 @@ module ImGui
     None = Native::ImGuiNavRenderCursorFlags_None
     Compact = Native::ImGuiNavRenderCursorFlags_Compact
     AlwaysDraw = Native::ImGuiNavRenderCursorFlags_AlwaysDraw
-    NoRounding = Native::ImGuiNavRenderCursorFlags_NoRounding
   end
 
   module NextItemDataFlags
@@ -1845,6 +1974,7 @@ module ImGui
     HasShortcut = Native::ImGuiNextItemDataFlags_HasShortcut
     HasRefVal = Native::ImGuiNextItemDataFlags_HasRefVal
     HasStorageID = Native::ImGuiNextItemDataFlags_HasStorageID
+    HasColorMarker = Native::ImGuiNextItemDataFlags_HasColorMarker
   end
 
   module NextWindowDataFlags
@@ -1884,14 +2014,15 @@ module ImGui
     MouseButtonLeft = Native::ImGuiPopupFlags_MouseButtonLeft
     MouseButtonRight = Native::ImGuiPopupFlags_MouseButtonRight
     MouseButtonMiddle = Native::ImGuiPopupFlags_MouseButtonMiddle
-    MouseButtonMask_ = Native::ImGuiPopupFlags_MouseButtonMask_
-    MouseButtonDefault_ = Native::ImGuiPopupFlags_MouseButtonDefault_
     NoReopen = Native::ImGuiPopupFlags_NoReopen
     NoOpenOverExistingPopup = Native::ImGuiPopupFlags_NoOpenOverExistingPopup
     NoOpenOverItems = Native::ImGuiPopupFlags_NoOpenOverItems
     AnyPopupId = Native::ImGuiPopupFlags_AnyPopupId
     AnyPopupLevel = Native::ImGuiPopupFlags_AnyPopupLevel
     AnyPopup = Native::ImGuiPopupFlags_AnyPopup
+    MouseButtonShift_ = Native::ImGuiPopupFlags_MouseButtonShift_
+    MouseButtonMask_ = Native::ImGuiPopupFlags_MouseButtonMask_
+    InvalidMask_ = Native::ImGuiPopupFlags_InvalidMask_
   end
 
   module PopupPositionPolicy
@@ -1915,7 +2046,6 @@ module ImGui
 
   module SelectableFlagsPrivate
     ImGuiSelectableFlags_NoHoldingActiveID = Native::ImGuiSelectableFlags_NoHoldingActiveID
-    ImGuiSelectableFlags_SelectOnNav = Native::ImGuiSelectableFlags_SelectOnNav
     ImGuiSelectableFlags_SelectOnClick = Native::ImGuiSelectableFlags_SelectOnClick
     ImGuiSelectableFlags_SelectOnRelease = Native::ImGuiSelectableFlags_SelectOnRelease
     ImGuiSelectableFlags_SpanAvailWidth = Native::ImGuiSelectableFlags_SpanAvailWidth
@@ -1932,6 +2062,7 @@ module ImGui
     Disabled = Native::ImGuiSelectableFlags_Disabled
     AllowOverlap = Native::ImGuiSelectableFlags_AllowOverlap
     Highlight = Native::ImGuiSelectableFlags_Highlight
+    SelectOnNav = Native::ImGuiSelectableFlags_SelectOnNav
   end
 
   module SelectionRequestType
@@ -1961,6 +2092,7 @@ module ImGui
     ClampOnInput = Native::ImGuiSliderFlags_ClampOnInput
     ClampZeroRange = Native::ImGuiSliderFlags_ClampZeroRange
     NoSpeedTweaks = Native::ImGuiSliderFlags_NoSpeedTweaks
+    ColorMarkers = Native::ImGuiSliderFlags_ColorMarkers
     AlwaysClamp = Native::ImGuiSliderFlags_AlwaysClamp
     InvalidMask_ = Native::ImGuiSliderFlags_InvalidMask_
   end
@@ -1992,17 +2124,27 @@ module ImGui
     CellPadding = Native::ImGuiStyleVar_CellPadding
     ScrollbarSize = Native::ImGuiStyleVar_ScrollbarSize
     ScrollbarRounding = Native::ImGuiStyleVar_ScrollbarRounding
+    ScrollbarPadding = Native::ImGuiStyleVar_ScrollbarPadding
     GrabMinSize = Native::ImGuiStyleVar_GrabMinSize
     GrabRounding = Native::ImGuiStyleVar_GrabRounding
+    ImageRounding = Native::ImGuiStyleVar_ImageRounding
     ImageBorderSize = Native::ImGuiStyleVar_ImageBorderSize
     TabRounding = Native::ImGuiStyleVar_TabRounding
     TabBorderSize = Native::ImGuiStyleVar_TabBorderSize
+    TabMinWidthBase = Native::ImGuiStyleVar_TabMinWidthBase
+    TabMinWidthShrink = Native::ImGuiStyleVar_TabMinWidthShrink
     TabBarBorderSize = Native::ImGuiStyleVar_TabBarBorderSize
     TabBarOverlineSize = Native::ImGuiStyleVar_TabBarOverlineSize
     TableAngledHeadersAngle = Native::ImGuiStyleVar_TableAngledHeadersAngle
     TableAngledHeadersTextAlign = Native::ImGuiStyleVar_TableAngledHeadersTextAlign
+    TreeLinesSize = Native::ImGuiStyleVar_TreeLinesSize
+    TreeLinesRounding = Native::ImGuiStyleVar_TreeLinesRounding
+    MenuItemRounding = Native::ImGuiStyleVar_MenuItemRounding
+    SelectableRounding = Native::ImGuiStyleVar_SelectableRounding
+    DragDropTargetRounding = Native::ImGuiStyleVar_DragDropTargetRounding
     ButtonTextAlign = Native::ImGuiStyleVar_ButtonTextAlign
     SelectableTextAlign = Native::ImGuiStyleVar_SelectableTextAlign
+    SeparatorSize = Native::ImGuiStyleVar_SeparatorSize
     SeparatorTextBorderSize = Native::ImGuiStyleVar_SeparatorTextBorderSize
     SeparatorTextAlign = Native::ImGuiStyleVar_SeparatorTextAlign
     SeparatorTextPadding = Native::ImGuiStyleVar_SeparatorTextPadding
@@ -2025,7 +2167,8 @@ module ImGui
     NoTabListScrollingButtons = Native::ImGuiTabBarFlags_NoTabListScrollingButtons
     NoTooltip = Native::ImGuiTabBarFlags_NoTooltip
     DrawSelectedOverline = Native::ImGuiTabBarFlags_DrawSelectedOverline
-    FittingPolicyResizeDown = Native::ImGuiTabBarFlags_FittingPolicyResizeDown
+    FittingPolicyMixed = Native::ImGuiTabBarFlags_FittingPolicyMixed
+    FittingPolicyShrink = Native::ImGuiTabBarFlags_FittingPolicyShrink
     FittingPolicyScroll = Native::ImGuiTabBarFlags_FittingPolicyScroll
     FittingPolicyMask_ = Native::ImGuiTabBarFlags_FittingPolicyMask_
     FittingPolicyDefault_ = Native::ImGuiTabBarFlags_FittingPolicyDefault_
@@ -2146,9 +2289,11 @@ module ImGui
   end
 
   module TreeNodeFlagsPrivate
+    ImGuiTreeNodeFlags_NoNavFocus = Native::ImGuiTreeNodeFlags_NoNavFocus
     ImGuiTreeNodeFlags_ClipLabelForTrailingButton = Native::ImGuiTreeNodeFlags_ClipLabelForTrailingButton
     ImGuiTreeNodeFlags_UpsideDownArrow = Native::ImGuiTreeNodeFlags_UpsideDownArrow
     ImGuiTreeNodeFlags_OpenOnMask_ = Native::ImGuiTreeNodeFlags_OpenOnMask_
+    ImGuiTreeNodeFlags_DrawLinesMask_ = Native::ImGuiTreeNodeFlags_DrawLinesMask_
   end
 
   module TreeNodeFlags
@@ -2169,8 +2314,11 @@ module ImGui
     SpanLabelWidth = Native::ImGuiTreeNodeFlags_SpanLabelWidth
     SpanAllColumns = Native::ImGuiTreeNodeFlags_SpanAllColumns
     LabelSpanAllColumns = Native::ImGuiTreeNodeFlags_LabelSpanAllColumns
-    NavLeftJumpsBackHere = Native::ImGuiTreeNodeFlags_NavLeftJumpsBackHere
+    NavLeftJumpsToParent = Native::ImGuiTreeNodeFlags_NavLeftJumpsToParent
     CollapsingHeader = Native::ImGuiTreeNodeFlags_CollapsingHeader
+    DrawLinesNone = Native::ImGuiTreeNodeFlags_DrawLinesNone
+    DrawLinesFull = Native::ImGuiTreeNodeFlags_DrawLinesFull
+    DrawLinesToNodes = Native::ImGuiTreeNodeFlags_DrawLinesToNodes
   end
 
   module TypingSelectFlags
@@ -2197,6 +2345,11 @@ module ImGui
     IsFocused = Native::ImGuiViewportFlags_IsFocused
   end
 
+  module WindowBgClickFlags
+    None = Native::ImGuiWindowBgClickFlags_None
+    Move = Native::ImGuiWindowBgClickFlags_Move
+  end
+
   module WindowDockStyleCol
     Text = Native::ImGuiWindowDockStyleCol_Text
     TabHovered = Native::ImGuiWindowDockStyleCol_TabHovered
@@ -2206,6 +2359,7 @@ module ImGui
     TabDimmed = Native::ImGuiWindowDockStyleCol_TabDimmed
     TabDimmedSelected = Native::ImGuiWindowDockStyleCol_TabDimmedSelected
     TabDimmedSelectedOverline = Native::ImGuiWindowDockStyleCol_TabDimmedSelectedOverline
+    UnsavedMarker = Native::ImGuiWindowDockStyleCol_UnsavedMarker
     COUNT = Native::ImGuiWindowDockStyleCol_COUNT
   end
 
@@ -2247,5 +2401,24 @@ module ImGui
     TryToAvoidRefresh = Native::ImGuiWindowRefreshFlags_TryToAvoidRefresh
     RefreshOnHover = Native::ImGuiWindowRefreshFlags_RefreshOnHover
     RefreshOnFocus = Native::ImGuiWindowRefreshFlags_RefreshOnFocus
+  end
+
+  module TextureFormat
+    RGBA32 = Native::ImTextureFormat_RGBA32
+    Alpha8 = Native::ImTextureFormat_Alpha8
+  end
+
+  module TextureStatus
+    OK = Native::ImTextureStatus_OK
+    Destroyed = Native::ImTextureStatus_Destroyed
+    WantCreate = Native::ImTextureStatus_WantCreate
+    WantUpdates = Native::ImTextureStatus_WantUpdates
+    WantDestroy = Native::ImTextureStatus_WantDestroy
+  end
+
+  module WcharClass
+    Blank = Native::ImWcharClass_Blank
+    Punct = Native::ImWcharClass_Punct
+    Other = Native::ImWcharClass_Other
   end
 end

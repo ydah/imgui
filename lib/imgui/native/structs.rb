@@ -18,11 +18,16 @@ module ImGui
     class ImDrawVert < FFI::Struct; end
     class ImFont < FFI::Struct; end
     class ImFontAtlas < FFI::Struct; end
-    class ImFontAtlasCustomRect < FFI::Struct; end
-    class ImFontBuilderIO < FFI::Struct; end
+    class ImFontAtlasBuilder < FFI::Struct; end
+    class ImFontAtlasPostProcessData < FFI::Struct; end
+    class ImFontAtlasRect < FFI::Struct; end
+    class ImFontAtlasRectEntry < FFI::Struct; end
+    class ImFontBaked < FFI::Struct; end
     class ImFontConfig < FFI::Struct; end
     class ImFontGlyph < FFI::Struct; end
     class ImFontGlyphRangesBuilder < FFI::Struct; end
+    class ImFontLoader < FFI::Struct; end
+    class ImFontStackData < FFI::Struct; end
     class ImGuiBoxSelectState < FFI::Struct; end
     class ImGuiColorMod < FFI::Struct; end
     class ImGuiComboPreviewData < FFI::Struct; end
@@ -33,6 +38,7 @@ module ImGui
     class ImGuiDeactivatedItemData < FFI::Struct; end
     class ImGuiDebugAllocEntry < FFI::Struct; end
     class ImGuiDebugAllocInfo < FFI::Struct; end
+    class ImGuiDebugItemPathQuery < FFI::Struct; end
     class ImGuiDockContext < FFI::Struct; end
     class ImGuiDockNode < FFI::Struct; end
     class ImGuiErrorRecoveryState < FFI::Struct; end
@@ -71,6 +77,7 @@ module ImGui
     class ImGuiOldColumnData < FFI::Struct; end
     class ImGuiOldColumns < FFI::Struct; end
     class ImGuiOnceUponAFrame < FFI::Struct; end
+    class ImGuiPackedDate < FFI::Struct; end
     class ImGuiPayload < FFI::Struct; end
     class ImGuiPlatformIO < FFI::Struct; end
     class ImGuiPlatformImeData < FFI::Struct; end
@@ -80,6 +87,7 @@ module ImGui
     class ImGuiSelectionBasicStorage < FFI::Struct; end
     class ImGuiSelectionExternalStorage < FFI::Struct; end
     class ImGuiSelectionRequest < FFI::Struct; end
+    class ImGuiSettingsCleanupArgs < FFI::Struct; end
     class ImGuiSettingsHandler < FFI::Struct; end
     class ImGuiShrinkWidthItem < FFI::Struct; end
     class ImGuiSizeCallbackData < FFI::Struct; end
@@ -98,13 +106,14 @@ module ImGui
     class ImGuiTableColumnSortSpecs < FFI::Struct; end
     class ImGuiTableHeaderData < FFI::Struct; end
     class ImGuiTableInstanceData < FFI::Struct; end
+    class ImGuiTableReconcileColumnData < FFI::Struct; end
     class ImGuiTableSettings < FFI::Struct; end
     class ImGuiTableSortSpecs < FFI::Struct; end
     class ImGuiTableTempData < FFI::Struct; end
     class ImGuiTextBuffer < FFI::Struct; end
     class ImGuiTextFilter < FFI::Struct; end
+    class ImGuiTextFilterItem < FFI::Struct; end
     class ImGuiTextIndex < FFI::Struct; end
-    class ImGuiTextRange < FFI::Struct; end
     class ImGuiTreeNodeStackData < FFI::Struct; end
     class ImGuiTypingSelectRequest < FFI::Struct; end
     class ImGuiTypingSelectState < FFI::Struct; end
@@ -117,11 +126,20 @@ module ImGui
     class ImGuiWindowStackData < FFI::Struct; end
     class ImGuiWindowTempData < FFI::Struct; end
     class ImRect < FFI::Struct; end
+    class ImTextureData < FFI::Struct; end
+    class ImTextureRect < FFI::Struct; end
+    class ImTextureRef < FFI::Struct; end
     class ImVec1 < FFI::Struct; end
     class ImVec2 < FFI::Struct; end
+    class ImVec2i < FFI::Struct; end
     class ImVec2ih < FFI::Struct; end
     class ImVec4 < FFI::Struct; end
     class ImVector < FFI::Struct; end
+    class STB_TexteditState < FFI::Struct; end
+    class StbTexteditRow < FFI::Struct; end
+    class StbUndoRecord < FFI::Struct; end
+    class StbUndoState < FFI::Struct; end
+    class Stbrp_context_opaque < FFI::Struct; end
 
     ImVector.layout(
         "Size", :int,
@@ -144,9 +162,13 @@ module ImGui
         "_CmdBuffer", ImVector.by_value,
         "_IdxBuffer", ImVector.by_value
     )
+    ImTextureRef.layout(
+        "_TexData", :pointer,
+        "_TexID", :ulong_long
+    )
     ImDrawCmd.layout(
         "ClipRect", ImVec4.by_value,
-        "TextureId", :ulong_long,
+        "TexRef", ImTextureRef.by_value,
         "VtxOffset", :uint,
         "IdxOffset", :uint,
         "ElemCount", :uint,
@@ -157,7 +179,7 @@ module ImGui
     )
     ImDrawCmdHeader.layout(
         "ClipRect", ImVec4.by_value,
-        "TextureId", :ulong_long,
+        "TexRef", ImTextureRef.by_value,
         "VtxOffset", :uint
     )
     ImVec2.layout(
@@ -166,14 +188,15 @@ module ImGui
     )
     ImDrawData.layout(
         "Valid", :bool,
-        "CmdListsCount", :int,
+        "FrameCount", :int,
         "TotalIdxCount", :int,
         "TotalVtxCount", :int,
         "CmdLists", ImVector.by_value,
         "DisplayPos", ImVec2.by_value,
         "DisplaySize", ImVec2.by_value,
         "FramebufferScale", ImVec2.by_value,
-        "OwnerViewport", :pointer
+        "OwnerViewport", :pointer,
+        "Textures", :pointer
     )
     ImDrawDataBuilder.layout(
         "Layers[2]", [:pointer, 2],
@@ -197,24 +220,30 @@ module ImGui
         "_CmdHeader", ImDrawCmdHeader.by_value,
         "_Splitter", ImDrawListSplitter.by_value,
         "_ClipRectStack", ImVector.by_value,
-        "_TextureIdStack", ImVector.by_value,
+        "_TextureStack", ImVector.by_value,
         "_CallbacksDataBuf", ImVector.by_value,
+        "_DrawFlagsStack", :pointer,
         "_FringeScale", :float,
+        "_InvFringeScale", :float,
+        "_FringeScaleIsInteger", :bool,
         "_OwnerName", :pointer
     )
     ImDrawListSharedData.layout(
         "TexUvWhitePixel", ImVec2.by_value,
         "TexUvLines", :pointer,
+        "TexUvCorners", :pointer,
+        "FontAtlas", :pointer,
         "Font", :pointer,
         "FontSize", :float,
         "FontScale", :float,
-        "CurveTessellationTol", :float,
-        "CircleSegmentMaxError", :float,
-        "InitialFringeScale", :float,
-        "InitialFlags", :int,
+        "CurveTessellationMaxError", :float,
+        "CircleTessellationMaxError", :float,
+        "InitialDrawFlags", :int,
         "ClipRectFullscreen", ImVec4.by_value,
         "TempBuffer", ImVector.by_value,
-        "ArcFastVtx[48]", [ImVec2.by_value, 48],
+        "DrawLists", ImVector.by_value,
+        "Context", :pointer,
+        "ArcFastVtx[(48)]", [ImVec2.by_value, 48],
         "ArcFastRadiusCutoff", :float,
         "CircleSegmentCounts[64]", [:uchar, 64]
     )
@@ -223,86 +252,154 @@ module ImGui
         "uv", ImVec2.by_value,
         "col", :uint
     )
+    ImGuiStorage.layout(
+        "Data", ImVector.by_value
+    )
     ImFont.layout(
-        "IndexAdvanceX", ImVector.by_value,
-        "FallbackAdvanceX", :float,
-        "FontSize", :float,
-        "IndexLookup", ImVector.by_value,
-        "Glyphs", ImVector.by_value,
-        "FallbackGlyph", :pointer,
-        "ContainerAtlas", :pointer,
-        "Sources", :pointer,
-        "SourcesCount", :short,
-        "EllipsisCharCount", :short,
+        "LastBaked", :pointer,
+        "OwnerAtlas", :pointer,
+        "Flags", :int,
+        "CurrentRasterizerDensity", :float,
+        "FontId", :uint,
+        "LegacySize", :float,
+        "Sources", ImVector.by_value,
         "EllipsisChar", :ushort,
         "FallbackChar", :ushort,
-        "EllipsisWidth", :float,
-        "EllipsisCharStep", :float,
-        "Scale", :float,
-        "Ascent", :float,
-        "Descent", :float,
-        "MetricsTotalSurface", :int,
-        "DirtyLookupTables", :bool,
-        "Used8kPagesMap[(0xFFFF+1)/8192/8]", [:uchar, 1]
+        "Used8kPagesMap[(0xFFFF+1)/8192/8]", [:uchar, 1],
+        "EllipsisAutoBake", :bool,
+        "RemapPairs", ImGuiStorage.by_value
     )
     ImFontAtlas.layout(
         "Flags", :int,
-        "TexID", :ulong_long,
-        "TexDesiredWidth", :int,
+        "TexDesiredFormat", :int,
         "TexGlyphPadding", :int,
+        "TexMinWidth", :int,
+        "TexMinHeight", :int,
+        "TexMaxWidth", :int,
+        "TexMaxHeight", :int,
         "UserData", :pointer,
+        "TexRef", ImTextureRef.by_value,
+        "TexData", :pointer,
+        "TexList", ImVector.by_value,
         "Locked", :bool,
-        "TexReady", :bool,
+        "RendererHasTextures", :bool,
+        "TexIsBuilt", :bool,
         "TexPixelsUseColors", :bool,
-        "TexPixelsAlpha8", :pointer,
-        "TexPixelsRGBA32", :pointer,
-        "TexWidth", :int,
-        "TexHeight", :int,
         "TexUvScale", ImVec2.by_value,
         "TexUvWhitePixel", ImVec2.by_value,
         "Fonts", ImVector.by_value,
-        "CustomRects", ImVector.by_value,
         "Sources", ImVector.by_value,
-        "TexUvLines[(32)+1]", [ImVec4.by_value, 33],
-        "FontBuilderIO", :pointer,
-        "FontBuilderFlags", :uint,
+        "TexNextUniqueID", :int,
+        "FontNextUniqueID", :int,
+        "DrawListSharedDatas", ImVector.by_value,
+        "Builder", :pointer,
+        "FontLoader", :pointer,
+        "FontLoaderName", :pointer,
+        "FontLoaderData", :pointer,
+        "FontLoaderFlags", :uint,
+        "RefCount", :int,
+        "OwnerContext", :pointer
+    )
+    Stbrp_context_opaque.layout(
+        "data[80]", [:char, 80]
+    )
+    ImVec2i.layout(
+        "x", :int,
+        "y", :int
+    )
+    ImFontAtlasBuilder.layout(
+        "PackContext", Stbrp_context_opaque.by_value,
+        "PackNodes", ImVector.by_value,
+        "Rects", ImVector.by_value,
+        "RectsIndex", ImVector.by_value,
+        "TempBuffer", ImVector.by_value,
+        "RectsIndexFreeListStart", :int,
+        "RectsPackedCount", :int,
+        "RectsPackedSurface", :int,
+        "RectsDiscardedCount", :int,
+        "RectsDiscardedSurface", :int,
+        "FrameCount", :int,
+        "MaxRectSize", ImVec2i.by_value,
+        "MaxRectBounds", ImVec2i.by_value,
+        "LockDisableResize", :bool,
+        "PreloadedAllGlyphsRanges", :bool,
+        "LoadedFontDefaultAsVector", :char,
+        "BakedPool", :pointer,
+        "BakedMap", ImGuiStorage.by_value,
+        "BakedDiscardedCount", :int,
         "PackIdMouseCursors", :int,
-        "PackIdLines", :int
+        "PackIdLinesTexData", :int,
+        "PackIdLineFractTexData", :int,
+        "PackIdCornersTexData", :int,
+        "1)*(4)+1)]", :pointer,
+        "TexUvCorners[(16)*(4)]", [ImVec4.by_value, 64]
     )
-    ImFontAtlasCustomRect.layout(
-        "X", :ushort,
-        "Y", :ushort,
-        "Width", :ushort,
-        "Height", :ushort,
+    ImFontAtlasPostProcessData.layout(
+        "FontAtlas", :pointer,
+        "Font", :pointer,
+        "FontSrc", :pointer,
+        "FontBaked", :pointer,
+        "Glyph", :pointer,
+        "Pixels", :pointer,
+        "Format", :int,
+        "Pitch", :int,
+        "Width", :int,
+        "Height", :int
+    )
+    ImFontAtlasRect.layout(
+        "x", :ushort,
+        "y", :ushort,
+        "w", :ushort,
+        "h", :ushort,
+        "uv0", ImVec2.by_value,
+        "uv1", ImVec2.by_value
+    )
+    ImFontAtlasRectEntry.layout(
+        "_bitfield_1", :int,
+        "_bitfield_2", :uint
+    )
+    ImFontBaked.layout(
+        "IndexAdvanceX", ImVector.by_value,
+        "FallbackAdvanceX", :float,
+        "Size", :float,
+        "RasterizerDensity", :float,
+        "IndexLookup", ImVector.by_value,
+        "Glyphs", ImVector.by_value,
+        "FallbackGlyphIndex", :int,
+        "Ascent", :float,
+        "Descent", :float,
         "_bitfield_1", :uint,
-        "GlyphAdvanceX", :float,
-        "GlyphOffset", ImVec2.by_value,
-        "Font", :pointer
-    )
-    ImFontBuilderIO.layout(
-        "FontBuilder_Build", :pointer
+        "LastUsedFrame", :int,
+        "BakedId", :uint,
+        "OwnerFont", :pointer,
+        "FontLoaderDatas", :pointer
     )
     ImFontConfig.layout(
+        "Name[40]", [:char, 40],
         "FontData", :pointer,
         "FontDataSize", :int,
         "FontDataOwnedByAtlas", :bool,
         "MergeMode", :bool,
         "PixelSnapH", :bool,
-        "FontNo", :int,
-        "OversampleH", :int,
-        "OversampleV", :int,
+        "OversampleH", :char,
+        "OversampleV", :char,
+        "EllipsisChar", :ushort,
         "SizePixels", :float,
-        "GlyphOffset", ImVec2.by_value,
         "GlyphRanges", :pointer,
+        "GlyphExcludeRanges", :pointer,
+        "GlyphOffset", ImVec2.by_value,
         "GlyphMinAdvanceX", :float,
         "GlyphMaxAdvanceX", :float,
         "GlyphExtraAdvanceX", :float,
-        "FontBuilderFlags", :uint,
+        "FontNo", :uint,
+        "FontLoaderFlags", :uint,
         "RasterizerMultiply", :float,
         "RasterizerDensity", :float,
-        "EllipsisChar", :ushort,
-        "Name[40]", [:char, 40],
-        "DstFont", :pointer
+        "ExtraSizeScale", :float,
+        "Flags", :int,
+        "DstFont", :pointer,
+        "FontLoader", :pointer,
+        "FontLoaderData", :pointer
     )
     ImFontGlyph.layout(
         "_bitfield_1", :uint,
@@ -314,10 +411,29 @@ module ImGui
         "U0", :float,
         "V0", :float,
         "U1", :float,
-        "V1", :float
+        "V1", :float,
+        "PackId", :int
     )
     ImFontGlyphRangesBuilder.layout(
         "UsedChars", ImVector.by_value
+    )
+    ImFontLoader.layout(
+        "Name", :pointer,
+        "LoaderInit", :pointer,
+        "LoaderShutdown", :pointer,
+        "FontSrcInit", :pointer,
+        "FontSrcDestroy", :pointer,
+        "FontSrcGetGlyphIndexFromCodepoint", :pointer,
+        "FontSrcContainsGlyph", :pointer,
+        "FontBakedInit", :pointer,
+        "FontBakedDestroy", :pointer,
+        "FontBakedLoadGlyph", :pointer,
+        "FontBakedSrcLoaderDataSize", :size_t
+    )
+    ImFontStackData.layout(
+        "Font", :pointer,
+        "FontSizeBeforeScaling", :float,
+        "FontSizeAfterScaling", :float
     )
     ImRect.layout(
         "Min", ImVec2.by_value,
@@ -337,6 +453,7 @@ module ImGui
         "Window", :pointer,
         "UnclipMode", :bool,
         "UnclipRect", ImRect.by_value,
+        "UnclipRects[2]", [ImRect.by_value, 2],
         "BoxSelectRectPrev", ImRect.by_value,
         "BoxSelectRectCurr", ImRect.by_value
     )
@@ -350,7 +467,9 @@ module ImGui
         "BackupCursorMaxPos", ImVec2.by_value,
         "BackupCursorPosPrevLine", ImVec2.by_value,
         "BackupPrevLineTextBaseOffset", :float,
-        "BackupLayout", :int
+        "BackupWorkRectMaxX", :float,
+        "BackupContentRectMaxX", :float,
+        "_bitfield_1", :int
     )
     ImGuiKeyData.layout(
         "Down", :bool,
@@ -362,16 +481,15 @@ module ImGui
         "ConfigFlags", :int,
         "BackendFlags", :int,
         "DisplaySize", ImVec2.by_value,
+        "DisplayFramebufferScale", ImVec2.by_value,
         "DeltaTime", :float,
         "IniSavingRate", :float,
         "IniFilename", :pointer,
         "LogFilename", :pointer,
         "UserData", :pointer,
         "Fonts", :pointer,
-        "FontGlobalScale", :float,
-        "FontAllowUserScaling", :bool,
         "FontDefault", :pointer,
-        "DisplayFramebufferScale", ImVec2.by_value,
+        "FontAllowUserScaling", :bool,
         "ConfigNavSwapGamepadButtons", :bool,
         "ConfigNavMoveSetMousePos", :bool,
         "ConfigNavCaptureKeyboard", :bool,
@@ -380,6 +498,7 @@ module ImGui
         "ConfigNavCursorVisibleAuto", :bool,
         "ConfigNavCursorVisibleAlways", :bool,
         "ConfigDockingNoSplit", :bool,
+        "ConfigDockingNoDockingOver", :bool,
         "ConfigDockingWithShift", :bool,
         "ConfigDockingAlwaysTabBar", :bool,
         "ConfigDockingTransparentPayload", :bool,
@@ -387,19 +506,27 @@ module ImGui
         "ConfigViewportsNoTaskBarIcon", :bool,
         "ConfigViewportsNoDecoration", :bool,
         "ConfigViewportsNoDefaultParent", :bool,
-        "MouseDrawCursor", :bool,
+        "ConfigViewportsPlatformFocusSetsImGuiFocus", :bool,
+        "ConfigDpiScaleFonts", :bool,
+        "ConfigDpiScaleViewports", :bool,
         "ConfigMacOSXBehaviors", :bool,
         "ConfigInputTrickleEventQueue", :bool,
         "ConfigInputTextCursorBlink", :bool,
         "ConfigInputTextEnterKeepActive", :bool,
+        "ConfigColorEditFlags", :int,
         "ConfigDragClickToInputText", :bool,
         "ConfigWindowsResizeFromEdges", :bool,
         "ConfigWindowsMoveFromTitleBarOnly", :bool,
         "ConfigWindowsCopyContentsWithCtrlC", :bool,
         "ConfigScrollbarScrollByPage", :bool,
+        "ConfigIniSettingsSaveLastUsedDate", :bool,
+        "ConfigIniSettingsAutoDiscardMonths", :int,
+        "ConfigDebugIniSettings", :bool,
+        "MouseDrawCursor", :bool,
         "ConfigMemoryCompactTimer", :float,
         "MouseDoubleClickTime", :float,
         "MouseDoubleClickMaxDist", :float,
+        "MouseSingleClickDelay", :float,
         "MouseDragThreshold", :float,
         "KeyRepeatDelay", :float,
         "KeyRepeatRate", :float,
@@ -413,7 +540,7 @@ module ImGui
         "ConfigDebugBeginReturnValueOnce", :bool,
         "ConfigDebugBeginReturnValueLoop", :bool,
         "ConfigDebugIgnoreFocusLoss", :bool,
-        "ConfigDebugIniSettings", :bool,
+        "ConfigDebugDrawListDefaultsToStrokeLegacy", :bool,
         "BackendPlatformName", :pointer,
         "BackendRendererName", :pointer,
         "BackendPlatformUserData", :pointer,
@@ -478,7 +605,14 @@ module ImGui
         "Platform_SetImeDataFn", :pointer,
         "Platform_ImeUserData", :pointer,
         "Platform_LocaleDecimalPoint", :ushort,
+        "Platform_SessionDate", :int,
+        "Renderer_TextureMaxWidth", :int,
+        "Renderer_TextureMaxHeight", :int,
         "Renderer_RenderState", :pointer,
+        "DrawCallback_ResetRenderState", :ImDrawCallback,
+        "DrawCallback_SetSamplerLinear", :ImDrawCallback,
+        "DrawCallback_SetSamplerNearest", :ImDrawCallback,
+        "DrawCallback_SetSamplerFromTex", :ImDrawCallback,
         "Platform_CreateWindow", :pointer,
         "Platform_DestroyWindow", :pointer,
         "Platform_ShowWindow", :pointer,
@@ -486,6 +620,7 @@ module ImGui
         "Platform_GetWindowPos", :pointer,
         "Platform_SetWindowSize", :pointer,
         "Platform_GetWindowSize", :pointer,
+        "Platform_GetWindowFramebufferScale", :pointer,
         "Platform_SetWindowFocus", :pointer,
         "Platform_GetWindowFocus", :pointer,
         "Platform_GetWindowMinimized", :pointer,
@@ -504,9 +639,13 @@ module ImGui
         "Renderer_RenderWindow", :pointer,
         "Renderer_SwapBuffers", :pointer,
         "Monitors", ImVector.by_value,
+        "Textures", ImVector.by_value,
         "Viewports", ImVector.by_value
     )
     ImGuiStyle.layout(
+        "FontSizeBase", :float,
+        "FontScaleMain", :float,
+        "FontScaleDpi", :float,
         "Alpha", :float,
         "DisabledAlpha", :float,
         "WindowPadding", ImVec2.by_value,
@@ -531,42 +670,59 @@ module ImGui
         "ColumnsMinSpacing", :float,
         "ScrollbarSize", :float,
         "ScrollbarRounding", :float,
+        "ScrollbarPadding", :float,
         "GrabMinSize", :float,
         "GrabRounding", :float,
         "LogSliderDeadzone", :float,
+        "ImageRounding", :float,
         "ImageBorderSize", :float,
         "TabRounding", :float,
         "TabBorderSize", :float,
+        "TabMinWidthBase", :float,
+        "TabMinWidthShrink", :float,
         "TabCloseButtonMinWidthSelected", :float,
         "TabCloseButtonMinWidthUnselected", :float,
         "TabBarBorderSize", :float,
         "TabBarOverlineSize", :float,
         "TableAngledHeadersAngle", :float,
         "TableAngledHeadersTextAlign", ImVec2.by_value,
+        "TreeLinesFlags", :int,
+        "TreeLinesSize", :float,
+        "TreeLinesRounding", :float,
+        "MenuItemRounding", :float,
+        "SelectableRounding", :float,
+        "DragDropTargetRounding", :float,
+        "DragDropTargetBorderSize", :float,
+        "DragDropTargetPadding", :float,
+        "ColorMarkerSize", :float,
         "ColorButtonPosition", :int,
         "ButtonTextAlign", ImVec2.by_value,
         "SelectableTextAlign", ImVec2.by_value,
+        "InputTextCursorSize", :float,
+        "SeparatorSize", :float,
         "SeparatorTextBorderSize", :float,
         "SeparatorTextAlign", ImVec2.by_value,
         "SeparatorTextPadding", ImVec2.by_value,
         "DisplayWindowPadding", ImVec2.by_value,
         "DisplaySafeAreaPadding", ImVec2.by_value,
+        "DockingNodeHasCloseButton", :bool,
         "DockingSeparatorSize", :float,
         "MouseCursorScale", :float,
+        "SymbolArrowSizeFactor", ImVec2.by_value,
+        "SymbolArrowThicknessFactor", :float,
         "AntiAliasedLines", :bool,
-        "AntiAliasedLinesUseTex", :bool,
+        "AntiAliasedLineEnds", :bool,
         "AntiAliasedFill", :bool,
-        "CurveTessellationTol", :float,
+        "CurveTessellationMaxError", :float,
         "CircleTessellationMaxError", :float,
-        "Colors[ImGuiCol_COUNT]", [ImVec4.by_value, 58],
+        "Colors[ImGuiCol_COUNT]", [ImVec4.by_value, 63],
         "HoverStationaryDelay", :float,
         "HoverDelayShort", :float,
         "HoverDelayNormal", :float,
         "HoverFlagsForTooltipMouse", :int,
-        "HoverFlagsForTooltipNav", :int
-    )
-    ImGuiStorage.layout(
-        "Data", ImVector.by_value
+        "HoverFlagsForTooltipNav", :int,
+        "_MainScale", :float,
+        "_NextFrameFontSizeBase", :float
     )
     ImGuiDeactivatedItemData.layout(
         "ID", :uint,
@@ -590,7 +746,7 @@ module ImGui
     )
     ImGuiNextItemData.layout(
         "HasFlags", :int,
-        "ItemFlags", :int,
+        "ItemFlagsSet", :int,
         "FocusScopeId", :uint,
         "SelectionUserData", :pointer,
         "Width", :float,
@@ -599,7 +755,8 @@ module ImGui
         "OpenVal", :bool,
         "OpenCond", :uchar,
         "RefVal", ImGuiDataTypeStorage.by_value,
-        "StorageId", :uint
+        "StorageId", :uint,
+        "ColorMarker", :uint
     )
     ImGuiLastItemData.layout(
         "ID", :uint,
@@ -620,7 +777,8 @@ module ImGui
         "TabItemFlagsOverrideSet", :int,
         "DockNodeFlagsOverrideSet", :int,
         "DockingAlwaysTabBar", :bool,
-        "DockingAllowUnclassed", :bool
+        "DockingAllowUnclassed", :bool,
+        "PlatformIconData", :pointer
     )
     ImGuiNextWindowData.layout(
         "HasFlags", :int,
@@ -633,8 +791,10 @@ module ImGui
         "SizeVal", ImVec2.by_value,
         "ContentSizeVal", ImVec2.by_value,
         "ScrollVal", ImVec2.by_value,
-        "WindowFlags", :int,
-        "ChildFlags", :int,
+        "WindowFlagsSet", :int,
+        "WindowFlagsClear", :int,
+        "ChildFlagsSet", :int,
+        "ChildFlagsClear", :int,
         "PosUndock", :bool,
         "CollapsedVal", :bool,
         "SizeConstraintRect", ImRect.by_value,
@@ -688,16 +848,27 @@ module ImGui
         "CallbackTextBackup", ImVector.by_value,
         "BufCapacity", :int,
         "Scroll", ImVec2.by_value,
+        "LineCount", :int,
+        "WrapWidth", :float,
         "CursorAnim", :float,
         "CursorFollow", :bool,
+        "CursorCenterY", :bool,
         "SelectedAllMouseLock", :bool,
-        "Edited", :bool,
+        "EditedBefore", :bool,
+        "EditedThisFrame", :bool,
+        "ValidatedThisFrame", :bool,
         "WantReloadUserBuf", :bool,
+        "LastMoveDirectionLR", :char,
         "ReloadSelectionStart", :int,
         "ReloadSelectionEnd", :int
     )
+    ImGuiTextIndex.layout(
+        "Offsets", ImVector.by_value,
+        "EndOffset", :int
+    )
     ImGuiInputTextDeactivatedState.layout(
         "ID", :uint,
+        "ElapseFrame", :int,
         "TextA", ImVector.by_value
     )
     ImGuiTypingSelectRequest.layout(
@@ -718,14 +889,19 @@ module ImGui
     )
     ImGuiPlatformImeData.layout(
         "WantVisible", :bool,
+        "WantTextInput", :bool,
         "InputPos", ImVec2.by_value,
-        "InputLineHeight", :float
+        "InputLineHeight", :float,
+        "ViewportId", :uint
     )
     ImGuiDockContext.layout(
         "Nodes", ImGuiStorage.by_value,
         "Requests", ImVector.by_value,
         "NodesSettings", ImVector.by_value,
         "WantFullRebuild", :bool
+    )
+    ImGuiPackedDate.layout(
+        "_bitfield_1", :ushort
     )
     ImGuiTextBuffer.layout(
         "Buf", ImVector.by_value
@@ -743,10 +919,6 @@ module ImGui
         "SizeOfBeginPopupStack", :short,
         "SizeOfDisabledStack", :short
     )
-    ImGuiTextIndex.layout(
-        "LineOffsets", ImVector.by_value,
-        "EndOffset", :int
-    )
     ImGuiMetricsConfig.layout(
         "ShowDebugLog", :bool,
         "ShowIDStackTool", :bool,
@@ -756,20 +928,30 @@ module ImGui
         "ShowDrawCmdMesh", :bool,
         "ShowDrawCmdBoundingBoxes", :bool,
         "ShowTextEncodingViewer", :bool,
+        "ShowTextureUsedRect", :bool,
         "ShowDockingNodes", :bool,
         "ShowWindowsRectsType", :int,
         "ShowTablesRectsType", :int,
         "HighlightMonitorIdx", :int,
-        "HighlightViewportID", :uint
+        "HighlightViewportID", :uint,
+        "SettingsDiscardMonths", :int,
+        "SettingsHighlightOldEntries", :bool,
+        "ShowFontPreview", :bool
+    )
+    ImGuiDebugItemPathQuery.layout(
+        "MainID", :uint,
+        "Active", :bool,
+        "Complete", :bool,
+        "Step", :char,
+        "Results", ImVector.by_value,
+        "ResultsDescBuf", ImGuiTextBuffer.by_value,
+        "ResultPathBuf", ImGuiTextBuffer.by_value
     )
     ImGuiIDStackTool.layout(
+        "OptHexEncodeNonAsciiChars", :bool,
+        "OptCopyToClipboardOnCtrlC", :bool,
         "LastActiveFrame", :int,
-        "StackLevel", :int,
-        "QueryId", :uint,
-        "Results", ImVector.by_value,
-        "CopyToClipboardOnCtrlC", :bool,
-        "CopyToClipboardLastTime", :float,
-        "ResultPathBuf", ImGuiTextBuffer.by_value
+        "CopyToClipboardLastTime", :float
     )
     ImGuiDebugAllocEntry.layout(
         "FrameCount", :int,
@@ -784,30 +966,32 @@ module ImGui
     )
     ImGuiContext.layout(
         "Initialized", :bool,
-        "FontAtlasOwnedByContext", :bool,
+        "WithinFrameScope", :bool,
+        "WithinFrameScopeWithImplicitWindow", :bool,
+        "TestEngineHookItems", :bool,
+        "FrameCount", :int,
+        "FrameCountEnded", :int,
+        "FrameCountPlatformEnded", :int,
+        "FrameCountRendered", :int,
+        "Time", :double,
+        "ContextName[16]", [:char, 16],
         "IO", ImGuiIO.by_value,
         "PlatformIO", ImGuiPlatformIO.by_value,
         "Style", ImGuiStyle.by_value,
         "ConfigFlagsCurrFrame", :int,
         "ConfigFlagsLastFrame", :int,
+        "FontAtlases", ImVector.by_value,
         "Font", :pointer,
+        "FontBaked", :pointer,
         "FontSize", :float,
-        "FontBaseSize", :float,
-        "FontScale", :float,
+        "FontSizeBase", :float,
+        "FontBakedScale", :float,
+        "CurrentPixelDensity", :float,
         "CurrentDpiScale", :float,
         "DrawListSharedData", ImDrawListSharedData.by_value,
-        "Time", :double,
-        "FrameCount", :int,
-        "FrameCountEnded", :int,
-        "FrameCountPlatformEnded", :int,
-        "FrameCountRendered", :int,
         "WithinEndChildID", :uint,
-        "WithinFrameScope", :bool,
-        "WithinFrameScopeWithImplicitWindow", :bool,
-        "GcCompactAll", :bool,
-        "TestEngineHookItems", :bool,
+        "WithinEndPopupID", :uint,
         "TestEngine", :pointer,
-        "ContextName[16]", [:char, 16],
         "InputEventsQueue", ImVector.by_value,
         "InputEventsTrail", ImVector.by_value,
         "InputEventsNextMouseSource", :int,
@@ -832,8 +1016,9 @@ module ImGui
         "WheelingWindowReleaseTimer", :float,
         "WheelingWindowWheelRemainder", ImVec2.by_value,
         "WheelingAxisAvg", ImVec2.by_value,
-        "DebugDrawIdConflicts", :uint,
-        "DebugHookIdInfo", :uint,
+        "MixedValueLabel", :pointer,
+        "DebugDrawIdConflictsId", :uint,
+        "DebugHookIdInfoId", :uint,
         "HoveredId", :uint,
         "HoveredIdPreviousFrame", :uint,
         "HoveredIdPreviousFrameItemCount", :int,
@@ -842,25 +1027,31 @@ module ImGui
         "HoveredIdAllowOverlap", :bool,
         "HoveredIdIsDisabled", :bool,
         "ItemUnclipByLog", :bool,
+        "AnyIdHasBeenEditedThisFrame", :bool,
         "ActiveId", :uint,
         "ActiveIdIsAlive", :uint,
         "ActiveIdTimer", :float,
         "ActiveIdIsJustActivated", :bool,
+        "ActiveIdWasSelected", :bool,
+        "ActiveIdWasSoleSelected", :bool,
         "ActiveIdAllowOverlap", :bool,
         "ActiveIdNoClearOnFocusLoss", :bool,
         "ActiveIdHasBeenPressedBefore", :bool,
         "ActiveIdHasBeenEditedBefore", :bool,
         "ActiveIdHasBeenEditedThisFrame", :bool,
         "ActiveIdFromShortcut", :bool,
-        "_bitfield_1", :int,
+        "ActiveIdMouseButton", :char,
+        "ActiveIdDisabledId", :uint,
         "ActiveIdClickOffset", ImVec2.by_value,
-        "ActiveIdWindow", :pointer,
         "ActiveIdSource", :int,
+        "ActiveIdWindow", :pointer,
         "ActiveIdPreviousFrame", :uint,
         "DeactivatedItemData", ImGuiDeactivatedItemData.by_value,
         "ActiveIdValueOnActivation", ImGuiDataTypeStorage.by_value,
         "LastActiveId", :uint,
         "LastActiveIdTimer", :float,
+        "LastActiveIdWasSelected", :bool,
+        "LastActiveIdWasSoleSelected", :bool,
         "LastKeyModsChangeTime", :double,
         "LastKeyModsChangeFromNoneTime", :double,
         "LastKeyboardKeyPressTime", :double,
@@ -877,6 +1068,7 @@ module ImGui
         "LastItemData", ImGuiLastItemData.by_value,
         "NextWindowData", ImGuiNextWindowData.by_value,
         "DebugShowGroupRects", :bool,
+        "GcCompactAll", :bool,
         "DebugFlashStyleColorIdx", :int,
         "ColorStack", ImVector.by_value,
         "StyleVarStack", ImVector.by_value,
@@ -905,6 +1097,7 @@ module ImGui
         "NavWindow", :pointer,
         "NavFocusScopeId", :uint,
         "NavLayer", :int,
+        "NavIdItemFlags", :int,
         "NavActivateId", :uint,
         "NavActivateDownId", :uint,
         "NavActivatePressedId", :uint,
@@ -912,6 +1105,8 @@ module ImGui
         "NavFocusRoute", ImVector.by_value,
         "NavHighlightActivatedId", :uint,
         "NavHighlightActivatedTimer", :float,
+        "NavOpenContextMenuItemId", :uint,
+        "NavOpenContextMenuWindowId", :uint,
         "NavNextActivateId", :uint,
         "NavNextActivateFlags", :int,
         "NavInputSource", :int,
@@ -944,7 +1139,10 @@ module ImGui
         "NavJustMovedToFocusScopeId", :uint,
         "NavJustMovedToKeyMods", :int,
         "NavJustMovedToIsTabbing", :bool,
+        "NavJustMovedToIsInit", :bool,
         "NavJustMovedToHasSelectionData", :bool,
+        "ConfigNavEnableTabbing", :bool,
+        "ConfigNavWindowingWithGamepad", :bool,
         "ConfigNavWindowingKeyNext", :int,
         "ConfigNavWindowingKeyPrev", :int,
         "NavWindowingTarget", :pointer,
@@ -952,6 +1150,7 @@ module ImGui
         "NavWindowingListWindow", :pointer,
         "NavWindowingTimer", :float,
         "NavWindowingHighlightAlpha", :float,
+        "NavWindowingInputSource", :int,
         "NavWindowingToggleLayer", :bool,
         "NavWindowingToggleKey", :int,
         "NavWindowingAccumDeltaPos", ImVec2.by_value,
@@ -967,7 +1166,9 @@ module ImGui
         "DragDropTargetRect", ImRect.by_value,
         "DragDropTargetClipRect", ImRect.by_value,
         "DragDropTargetId", :uint,
-        "DragDropAcceptFlags", :int,
+        "DragDropTargetFullViewport", :uint,
+        "DragDropAcceptFlagsCurr", :int,
+        "DragDropAcceptFlagsPrev", :int,
         "DragDropAcceptIdCurrRectSurface", :float,
         "DragDropAcceptIdCurr", :uint,
         "DragDropAcceptIdPrev", :uint,
@@ -988,6 +1189,7 @@ module ImGui
         "TabBars", :pointer,
         "CurrentTabBarStack", ImVector.by_value,
         "ShrinkWidthBuffer", ImVector.by_value,
+        "ConfigDockingTabBarFlags", :int,
         "BoxSelectState", ImGuiBoxSelectState.by_value,
         "CurrentMultiSelect", :pointer,
         "MultiSelectTempDataStacked", :int,
@@ -1003,13 +1205,15 @@ module ImGui
         "MouseStationaryTimer", :float,
         "MouseLastValidPos", ImVec2.by_value,
         "InputTextState", ImGuiInputTextState.by_value,
+        "InputTextLineIndex", ImGuiTextIndex.by_value,
         "InputTextDeactivatedState", ImGuiInputTextDeactivatedState.by_value,
-        "InputTextPasswordFont", ImFont.by_value,
+        "InputTextPasswordFontBackupBaked", ImFontBaked.by_value,
+        "InputTextPasswordFontBackupFlags", :int,
+        "InputTextReactivateId", :uint,
         "TempInputId", :uint,
         "DataTypeZeroValue", ImGuiDataTypeStorage.by_value,
         "BeginMenuDepth", :int,
         "BeginComboDepth", :int,
-        "ColorEditOptions", :int,
         "ColorEditCurrentID", :uint,
         "ColorEditSavedID", :uint,
         "ColorEditSavedHue", :float,
@@ -1036,9 +1240,10 @@ module ImGui
         "TypingSelectState", ImGuiTypingSelectState.by_value,
         "PlatformImeData", ImGuiPlatformImeData.by_value,
         "PlatformImeDataPrev", ImGuiPlatformImeData.by_value,
-        "PlatformImeViewport", :uint,
+        "UserTextures", ImVector.by_value,
         "DockContext", ImGuiDockContext.by_value,
         "DockNodeWindowMenuHandler", :pointer,
+        "SessionDate", ImGuiPackedDate.by_value,
         "SettingsLoaded", :bool,
         "SettingsDirtyTimer", :float,
         "SettingsIniData", ImGuiTextBuffer.by_value,
@@ -1047,8 +1252,10 @@ module ImGui
         "SettingsTables", :pointer,
         "Hooks", ImVector.by_value,
         "HookIdNext", :uint,
-        "LocalizationTable[ImGuiLocKey_COUNT]", [:pointer, 13],
+        "DemoMarkerCallback", :ImGuiDemoMarkerCallback,
+        "LocalizationTable[ImGuiLocKey_COUNT]", [:pointer, 16],
         "LogEnabled", :bool,
+        "LogLineFirstItem", :bool,
         "LogFlags", :int,
         "LogWindow", :pointer,
         "LogFile", :pointer,
@@ -1056,7 +1263,6 @@ module ImGui
         "LogNextPrefix", :pointer,
         "LogNextSuffix", :pointer,
         "LogLinePosY", :float,
-        "LogLineFirstItem", :bool,
         "LogDepthRef", :int,
         "LogDepthToExpand", :int,
         "LogDepthToExpandDefault", :int,
@@ -1084,6 +1290,7 @@ module ImGui
         "DebugFlashStyleColorTime", :float,
         "DebugFlashStyleColorBackup", ImVec4.by_value,
         "DebugMetricsConfig", ImGuiMetricsConfig.by_value,
+        "DebugItemPathQuery", ImGuiDebugItemPathQuery.by_value,
         "DebugIDStackTool", ImGuiIDStackTool.by_value,
         "DebugAllocInfo", ImGuiDebugAllocInfo.by_value,
         "DebugHoveredDockNode", :pointer,
@@ -1125,8 +1332,8 @@ module ImGui
         "Size", ImVec2.by_value,
         "SizeRef", ImVec2.by_value,
         "SplitAxis", :int,
-        "WindowClass", ImGuiWindowClass.by_value,
         "LastBgColor", :uint,
+        "WindowClass", ImGuiWindowClass.by_value,
         "HostWindow", :pointer,
         "VisibleWindow", :pointer,
         "CentralNode", :pointer,
@@ -1139,7 +1346,7 @@ module ImGui
         "SelectedTabId", :uint,
         "WantCloseTabId", :uint,
         "RefViewportId", :uint,
-        "_bitfield_1", :int,
+        "_bitfield_1", :uchar,
         "_bitfield_2", :bool
     )
     ImGuiFocusScopeData.layout(
@@ -1159,6 +1366,7 @@ module ImGui
         "BackupCurrLineSize", ImVec2.by_value,
         "BackupCurrLineTextBaseOffset", :float,
         "BackupActiveIdIsAlive", :uint,
+        "BackupAnyIdHasBeenEditedThisFrame", :bool,
         "BackupDeactivatedIdIsAlive", :bool,
         "BackupHoveredIdIsAlive", :bool,
         "BackupIsSameLine", :bool,
@@ -1205,12 +1413,14 @@ module ImGui
         "EventFlag", :int,
         "Flags", :int,
         "UserData", :pointer,
-        "EventChar", :ushort,
+        "ID", :uint,
         "EventKey", :int,
+        "EventChar", :ushort,
+        "EventActivated", :bool,
+        "BufDirty", :bool,
         "Buf", :pointer,
         "BufTextLen", :int,
         "BufSize", :int,
-        "BufDirty", :bool,
         "CursorPos", :int,
         "SelectionStart", :int,
         "SelectionEnd", :int
@@ -1218,19 +1428,21 @@ module ImGui
     ImGuiKeyRoutingData.layout(
         "NextEntryIndex", :pointer,
         "Mods", :ushort,
-        "RoutingCurrScore", :uchar,
-        "RoutingNextScore", :uchar,
+        "RoutingCurrScore", :ushort,
+        "RoutingNextScore", :ushort,
         "RoutingCurr", :uint,
         "RoutingNext", :uint
     )
     ImGuiListClipper.layout(
-        "Ctx", :pointer,
         "DisplayStart", :int,
         "DisplayEnd", :int,
+        "UserIndex", :int,
         "ItemsCount", :int,
         "ItemsHeight", :float,
-        "StartPosY", :float,
+        "Flags", :int,
+        "StartPosY", :double,
         "StartSeekOffsetY", :double,
+        "Ctx", :pointer,
         "TempData", :pointer
     )
     ImGuiListClipperData.layout(
@@ -1286,7 +1498,6 @@ module ImGui
         "Flags", :int,
         "ScopeRectMin", ImVec2.by_value,
         "BackupCursorMaxPos", ImVec2.by_value,
-        "LastSubmittedItem", :pointer,
         "BoxSelectId", :uint,
         "KeyMods", :int,
         "LoopRequestSetAll", :char,
@@ -1295,7 +1506,8 @@ module ImGui
         "IsKeyboardSetRange", :bool,
         "NavIdPassedBy", :bool,
         "RangeSrcPassedBy", :bool,
-        "RangeDstPassedBy", :bool
+        "RangeDstPassedBy", :bool,
+        "IsSoleOrUnknownSelectionSize", :bool
     )
     ImGuiOldColumnData.layout(
         "OffsetNorm", :float,
@@ -1358,6 +1570,15 @@ module ImGui
         "RangeFirstItem", :pointer,
         "RangeLastItem", :pointer
     )
+    ImGuiSettingsCleanupArgs.layout(
+        "TypeHashFilter", :uint,
+        "DiscardOlderThanMonths", :int,
+        "DiscardWhenMissingDate", :bool,
+        "DiscardAll", :bool,
+        "SetCurrentSessionDateToAll", :bool,
+        "SetCurrentSessionDateWhenMissingDate", :bool,
+        "_DiscardOlderThanDate", :int
+    )
     ImGuiSettingsHandler.layout(
         "TypeName", :pointer,
         "TypeHash", :uint,
@@ -1384,8 +1605,8 @@ module ImGui
         "ID", :uint,
         "QueryFrameCount", :char,
         "QuerySuccess", :bool,
-        "_bitfield_1", :int,
-        "Desc[57]", [:char, 57]
+        "DataType", :char,
+        "DescOffset", :int
     )
     ImGuiStoragePair.layout(
         "key", :uint,
@@ -1407,10 +1628,12 @@ module ImGui
         "ID", :uint,
         "SelectedTabId", :uint,
         "NextSelectedTabId", :uint,
-        "VisibleTabId", :uint,
+        "NextScrollToTabId", :uint,
+        "VisibleTabContentsId", :uint,
         "CurrFrameVisible", :int,
         "PrevFrameVisible", :int,
         "BarRect", ImRect.by_value,
+        "BarRectPrevWidth", :float,
         "CurrTabsContentsHeight", :float,
         "PrevTabsContentsHeight", :float,
         "WidthAllTabs", :float,
@@ -1428,7 +1651,9 @@ module ImGui
         "BeginCount", :char,
         "WantLayout", :bool,
         "VisibleTabWasSubmitted", :bool,
+        "LastTabItemContentsAppearing", :bool,
         "TabsAddedNew", :bool,
+        "ScrollButtonEnabled", :bool,
         "TabsActiveCount", :pointer,
         "LastTabItemIdx", :pointer,
         "ItemSpacingY", :float,
@@ -1449,7 +1674,8 @@ module ImGui
         "NameOffset", :pointer,
         "BeginOrder", :pointer,
         "IndexDuringLayout", :pointer,
-        "WantClose", :bool
+        "WantClose", :bool,
+        "ContentsIsVisible", :bool
     )
     ImGuiTableInstanceData.layout(
         "TableInstanceID", :uint,
@@ -1459,16 +1685,16 @@ module ImGui
         "HoveredRowLast", :int,
         "HoveredRowNext", :int
     )
+    ImGuiTableSortSpecs.layout(
+        "Specs", :pointer,
+        "SpecsCount", :int,
+        "SpecsDirty", :bool
+    )
     ImGuiTableColumnSortSpecs.layout(
         "ColumnUserID", :uint,
         "ColumnIndex", :pointer,
         "SortOrder", :pointer,
         "SortDirection", :int
-    )
-    ImGuiTableSortSpecs.layout(
-        "Specs", :pointer,
-        "SpecsCount", :int,
-        "SpecsDirty", :bool
     )
     ImGuiTable.layout(
         "ID", :uint,
@@ -1502,6 +1728,7 @@ module ImGui
         "BorderColorLight", :uint,
         "BorderX1", :float,
         "BorderX2", :float,
+        "BorderSize", :float,
         "HostIndentX", :float,
         "MinColumnWidth", :float,
         "OuterPaddingX", :float,
@@ -1532,9 +1759,9 @@ module ImGui
         "DrawSplitter", :pointer,
         "InstanceDataFirst", ImGuiTableInstanceData.by_value,
         "InstanceDataExtra", ImVector.by_value,
-        "SortSpecsSingle", ImGuiTableColumnSortSpecs.by_value,
-        "SortSpecsMulti", ImVector.by_value,
         "SortSpecs", ImGuiTableSortSpecs.by_value,
+        "SortSpecsMulti", ImVector.by_value,
+        "SortSpecsSingle", ImGuiTableColumnSortSpecs.by_value,
         "SortSpecsCount", :pointer,
         "ColumnsEnabledCount", :pointer,
         "ColumnsEnabledFixedCount", :pointer,
@@ -1547,8 +1774,9 @@ module ImGui
         "ResizedColumn", :pointer,
         "LastResizedColumn", :pointer,
         "HeldHeaderColumn", :pointer,
+        "LastHeldHeaderColumn", :pointer,
         "ReorderColumn", :pointer,
-        "ReorderColumnDir", :pointer,
+        "ReorderColumnDstOrder", :pointer,
         "LeftMostEnabledColumn", :pointer,
         "RightMostEnabledColumn", :pointer,
         "LeftMostStretchedColumn", :pointer,
@@ -1565,7 +1793,9 @@ module ImGui
         "NavLayer", :char,
         "IsLayoutLocked", :bool,
         "IsInsideRow", :bool,
+        "IsNewTable", :bool,
         "IsInitializing", :bool,
+        "IsReconcileMode", :bool,
         "IsSortSpecsDirty", :bool,
         "IsUsingHeaders", :bool,
         "IsContextPopupOpen", :bool,
@@ -1573,8 +1803,11 @@ module ImGui
         "IsSettingsRequestLoad", :bool,
         "IsSettingsDirty", :bool,
         "IsDefaultDisplayOrder", :bool,
+        "IsDefaultVisibility", :bool,
         "IsResetAllRequest", :bool,
         "IsResetDisplayOrderRequest", :bool,
+        "IsResetVisibilityRequest", :bool,
+        "IsResetSizesRequest", :bool,
         "IsUnfrozenRows", :bool,
         "IsDefaultSizingPolicy", :bool,
         "IsActiveIdAliveBeforeTable", :bool,
@@ -1599,7 +1832,8 @@ module ImGui
         "StretchWeight", :float,
         "InitStretchWeightOrWidth", :float,
         "ClipRect", ImRect.by_value,
-        "UserID", :uint,
+        "ID", :uint,
+        "UserData", :uint,
         "WorkMinX", :float,
         "WorkMaxX", :float,
         "ItemWidth", :float,
@@ -1623,22 +1857,21 @@ module ImGui
         "IsVisibleY", :bool,
         "IsRequestOutput", :bool,
         "IsSkipItems", :bool,
-        "IsPreserveWidthAuto", :bool,
+        "_bitfield_1", :bool,
         "NavLayerCurrent", :char,
-        "AutoFitQueue", :uchar,
-        "CannotSkipItemsQueue", :uchar,
-        "_bitfield_1", :uchar,
+        "_bitfield_2", :uchar,
         "SortDirectionsAvailList", :uchar
     )
     ImGuiTableColumnSettings.layout(
         "WidthOrWeight", :float,
-        "UserID", :uint,
+        "ID", :uint,
         "Index", :pointer,
         "DisplayOrder", :pointer,
         "SortOrder", :pointer,
         "_bitfield_1", :uchar,
         "_bitfield_2", :char,
-        "_bitfield_3", :uchar
+        "_bitfield_3", :uchar,
+        "_bitfield_4", :bool
     )
     ImGuiTableHeaderData.layout(
         "Index", :pointer,
@@ -1646,19 +1879,35 @@ module ImGui
         "BgColor0", :uint,
         "BgColor1", :uint
     )
+    ImGuiTableReconcileColumnData.layout(
+        "ID", :uint,
+        "NameOffset", :pointer,
+        "Flags", :int,
+        "InitWidthOrWeight", :float,
+        "UserData", :uint,
+        "ColumnNewIdx", :pointer,
+        "ColumnOldIdx", :pointer,
+        "ColumnOldData", ImGuiTableColumn.by_value
+    )
     ImGuiTableSettings.layout(
         "ID", :uint,
         "SaveFlags", :int,
         "RefScale", :float,
         "ColumnsCount", :pointer,
         "ColumnsCountMax", :pointer,
-        "WantApply", :bool
+        "LastUsedDate", ImGuiPackedDate.by_value,
+        "_bitfield_1", :bool
     )
     ImGuiTableTempData.layout(
+        "WindowID", :uint,
         "TableIndex", :int,
         "LastTimeActive", :float,
         "AngledHeadersExtraWidth", :float,
+        "BorderOuterSizes", ImRect.by_value,
         "AngledHeadersRequests", ImVector.by_value,
+        "ReconcileColumnsRequests", ImVector.by_value,
+        "OldColumnsRawData", :pointer,
+        "OldColumnsData", :pointer,
         "UserOuterSize", ImVec2.by_value,
         "DrawSplitter", ImDrawListSplitter.by_value,
         "HostBackupWorkRect", ImRect.by_value,
@@ -1668,35 +1917,44 @@ module ImGui
         "HostBackupCursorMaxPos", ImVec2.by_value,
         "HostBackupColumnsOffset", ImVec1.by_value,
         "HostBackupItemWidth", :float,
-        "HostBackupItemWidthStackSize", :int
+        "HostBackupItemWidthStackSize", :int,
+        "HostBackupLayoutType", :int
     )
     ImGuiTextFilter.layout(
         "InputBuf[256]", [:char, 256],
-        "Filters", ImVector.by_value,
-        "CountGrep", :int
+        "_CountExclude", :int,
+        "_Items", ImVector.by_value
     )
-    ImGuiTextRange.layout(
-        "b", :pointer,
-        "e", :pointer
+    ImGuiTextFilterItem.layout(
+        "Begin", :pointer,
+        "Len", :int,
+        "CountInclude", :short,
+        "MatchIncludesMask", :ushort
     )
     ImGuiTreeNodeStackData.layout(
         "ID", :uint,
         "TreeFlags", :int,
         "ItemFlags", :int,
-        "NavRect", ImRect.by_value
+        "NavRect", ImRect.by_value,
+        "DrawLinesX1", :float,
+        "DrawLinesToNodesY2", :float,
+        "DrawLinesTableColumn", :pointer
     )
     ImGuiViewport.layout(
         "ID", :uint,
         "Flags", :int,
         "Pos", ImVec2.by_value,
         "Size", ImVec2.by_value,
+        "FramebufferScale", ImVec2.by_value,
         "WorkPos", ImVec2.by_value,
         "WorkSize", ImVec2.by_value,
         "DpiScale", :float,
         "ParentViewportId", :uint,
+        "ParentViewport", :pointer,
         "DrawData", :pointer,
         "RendererUserData", :pointer,
         "PlatformUserData", :pointer,
+        "PlatformIconData", :pointer,
         "PlatformHandle", :pointer,
         "PlatformHandleRaw", :pointer,
         "PlatformWindowCreated", :bool,
@@ -1717,8 +1975,9 @@ module ImGui
         "LastAlpha", :float,
         "LastFocusedHadNavWindow", :bool,
         "PlatformMonitor", :short,
-        "BgFgDrawListsLastFrame[2]", [:int, 2],
         "BgFgDrawLists[2]", [:pointer, 2],
+        "BgFgDrawListsLastFrameActive[2]", [:int, 2],
+        "BgFgDrawListsLastTimeActive[2]", [:float, 2],
         "DrawDataP", ImDrawData.by_value,
         "DrawDataBuilder", ImDrawDataBuilder.by_value,
         "LastPlatformPos", ImVec2.by_value,
@@ -1756,6 +2015,7 @@ module ImGui
         "MenuColumns", ImGuiMenuColumns.by_value,
         "TreeDepth", :int,
         "TreeHasStackDataDepthMask", :uint,
+        "TreeRecordsClippedNodesY2Mask", :uint,
         "ChildWindows", ImVector.by_value,
         "StateStorage", :pointer,
         "CurrentColumns", :pointer,
@@ -1768,6 +2028,7 @@ module ImGui
         "DockTabItemStatusFlags", :int,
         "DockTabItemRect", ImRect.by_value,
         "ItemWidth", :float,
+        "ItemWidthDefault", :float,
         "TextWrapPos", :float,
         "ItemWidthStack", ImVector.by_value,
         "TextWrapPosStack", ImVector.by_value
@@ -1777,7 +2038,7 @@ module ImGui
         "y", :short
     )
     ImGuiWindowDockStyle.layout(
-        "Colors[ImGuiWindowDockStyleCol_COUNT]", [:uint, 8]
+        "Colors[ImGuiWindowDockStyleCol_COUNT]", [:uint, 9]
     )
     ImGuiWindow.layout(
         "Ctx", :pointer,
@@ -1843,10 +2104,10 @@ module ImGui
         "BeginOrderWithinParent", :short,
         "BeginOrderWithinContext", :short,
         "FocusOrder", :short,
+        "AutoPosLastDirection", :int,
         "AutoFitFramesX", :char,
         "AutoFitFramesY", :char,
         "AutoFitOnlyGrows", :bool,
-        "AutoPosLastDirection", :int,
         "HiddenFramesCanSkipItems", :char,
         "HiddenFramesCannotSkipItems", :char,
         "HiddenFramesForRenderOnly", :char,
@@ -1868,12 +2129,10 @@ module ImGui
         "LastFrameActive", :int,
         "LastFrameJustFocused", :int,
         "LastTimeActive", :float,
-        "ItemWidthDefault", :float,
         "StateStorage", ImGuiStorage.by_value,
         "ColumnsStorage", ImVector.by_value,
         "FontWindowScale", :float,
         "FontWindowScaleParents", :float,
-        "FontDpiScale", :float,
         "FontRefSize", :float,
         "SettingsOffset", :int,
         "DrawList", :pointer,
@@ -1910,17 +2169,79 @@ module ImGui
         "DockId", :uint,
         "ClassId", :uint,
         "DockOrder", :short,
-        "Collapsed", :bool,
-        "IsChild", :bool,
-        "WantApply", :bool,
-        "WantDelete", :bool
+        "LastUsedDate", ImGuiPackedDate.by_value,
+        "_bitfield_1", :bool
     )
     ImGuiWindowStackData.layout(
         "Window", :pointer,
         "ParentLastItemDataBackup", ImGuiLastItemData.by_value,
         "StackSizesInBegin", ImGuiErrorRecoveryState.by_value,
         "DisabledOverrideReenable", :bool,
-        "DisabledOverrideReenableAlphaBackup", :float
+        "DisabledOverrideReenableAlphaBackup", :float,
+        "ParentLastComboPreviewRect", ImRect.by_value
+    )
+    ImTextureRect.layout(
+        "x", :ushort,
+        "y", :ushort,
+        "w", :ushort,
+        "h", :ushort
+    )
+    ImTextureData.layout(
+        "UniqueID", :int,
+        "Status", :int,
+        "BackendUserData", :pointer,
+        "QueueUserData", :pointer,
+        "TexID", :ulong_long,
+        "Format", :int,
+        "Width", :int,
+        "Height", :int,
+        "BytesPerPixel", :int,
+        "Pixels", :pointer,
+        "UsedRect", ImTextureRect.by_value,
+        "UpdateRect", ImTextureRect.by_value,
+        "Updates", ImVector.by_value,
+        "UnusedFrames", :int,
+        "RefCount", :ushort,
+        "UseColors", :bool,
+        "WantDestroyNextFrame", :bool
+    )
+    StbUndoRecord.layout(
+        "where", :int,
+        "insert_length", :int,
+        "delete_length", :int,
+        "char_storage", :int
+    )
+    StbUndoState.layout(
+        "undo_rec[99]", [StbUndoRecord.by_value, 99],
+        "undo_char[999]", [:char, 999],
+        "undo_point", :short,
+        "redo_point", :short,
+        "undo_char_point", :int,
+        "redo_char_point", :int
+    )
+    STB_TexteditState.layout(
+        "cursor", :int,
+        "select_start", :int,
+        "select_end", :int,
+        "insert_mode", :uchar,
+        "row_count_per_page", :int,
+        "cursor_at_end_of_line", :uchar,
+        "initialized", :uchar,
+        "has_preferred_x", :uchar,
+        "single_line", :uchar,
+        "padding1", :uchar,
+        "padding2", :uchar,
+        "padding3", :uchar,
+        "preferred_x", :float,
+        "undostate", StbUndoState.by_value
+    )
+    StbTexteditRow.layout(
+        "x0", :float,
+        "x1", :float,
+        "baseline_y_delta", :float,
+        "ymin", :float,
+        "ymax", :float,
+        "num_chars", :int
     )
   end
 end

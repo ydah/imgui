@@ -10,9 +10,11 @@ module ImGui
     callback :ImDrawCallback, [:pointer, :pointer], :void
     typedef :int, :ImDrawFlags
     typedef :ushort, :ImDrawIdx
-    typedef :int, :ImDrawListFlags
+    typedef :int, :ImDrawTextFlags
     typedef :pointer, :ImFileHandle
     typedef :int, :ImFontAtlasFlags
+    typedef :int, :ImFontAtlasRectId
+    typedef :int, :ImFontFlags
     typedef :int, :ImGuiActivateFlags
     typedef :int, :ImGuiBackendFlags
     typedef :int, :ImGuiButtonFlags
@@ -23,14 +25,16 @@ module ImGui
     typedef :int, :ImGuiCond
     typedef :int, :ImGuiConfigFlags
     callback :ImGuiContextHookCallback, [:pointer, :pointer], :void
-    typedef :int, :ImGuiDataAuthority
+    typedef :uint, :ImGuiDataAuthority
     typedef :int, :ImGuiDataType
     typedef :int, :ImGuiDebugLogFlags
+    callback :ImGuiDemoMarkerCallback, [:string, :int, :string], :void
     typedef :int, :ImGuiDockNodeFlags
     typedef :int, :ImGuiDragDropFlags
     callback :ImGuiErrorCallback, [:pointer, :pointer, :string], :void
     typedef :int, :ImGuiFocusRequestFlags
     typedef :int, :ImGuiFocusedFlags
+    typedef :uint, :ImGuiFreeTypeLoaderFlags
     typedef :int, :ImGuiHoveredFlags
     typedef :uint, :ImGuiID
     typedef :int, :ImGuiInputFlags
@@ -41,6 +45,7 @@ module ImGui
     typedef :int, :ImGuiKeyChord
     typedef :pointer, :ImGuiKeyRoutingIndex
     typedef :int, :ImGuiLayoutType
+    typedef :int, :ImGuiListClipperFlags
     typedef :int, :ImGuiLogFlags
     callback :ImGuiMemAllocFunc, [:size_t, :pointer], :pointer
     callback :ImGuiMemFreeFunc, [:pointer, :pointer], :void
@@ -73,6 +78,7 @@ module ImGui
     typedef :int, :ImGuiTreeNodeFlags
     typedef :int, :ImGuiTypingSelectFlags
     typedef :int, :ImGuiViewportFlags
+    typedef :int, :ImGuiWindowBgClickFlags
     typedef :int, :ImGuiWindowFlags
     typedef :int, :ImGuiWindowRefreshFlags
     typedef :int, :ImPoolIdx
@@ -89,5 +95,6 @@ module ImGui
     typedef :ushort, :ImWchar
     typedef :ushort, :ImWchar16
     typedef :uint, :ImWchar32
+    typedef :pointer, :stbrp_node_im
   end
 end

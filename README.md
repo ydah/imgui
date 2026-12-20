@@ -15,9 +15,9 @@
 
 Ruby bindings for [Dear ImGui](https://github.com/ocornut/imgui) through
 [cimgui](https://github.com/cimgui/cimgui) and FFI. The binding targets Dear
-ImGui 1.91.9 from the docking branch and is generated from cimgui metadata.
-Version 1 freezes the idiomatic Ruby, DSL, backend, and ImPlot method
-signatures in [`api/v1.json`](api/v1.json).
+ImGui 1.93.1 from the docking branch and is generated from cimgui metadata.
+Version 2 freezes the idiomatic Ruby, DSL, backend, and ImPlot method
+signatures in [`api/v2.json`](api/v2.json).
 
 The API has three layers:
 

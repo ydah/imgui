@@ -29,6 +29,7 @@ module ImGui
     ImPlotAxisFlags_PanStretch = 8192
     ImPlotAxisFlags_LockMin = 16384
     ImPlotAxisFlags_LockMax = 32768
+    ImPlotAxisFlags_TickLabelsInside = 65536
     ImPlotAxisFlags_Lock = 49152
     ImPlotAxisFlags_NoDecorations = 15
     ImPlotAxisFlags_AuxDefault = 258
@@ -41,28 +42,24 @@ module ImGui
     ImPlotBin_Sturges = -2
     ImPlotBin_Rice = -3
     ImPlotBin_Scott = -4
-    ImPlotCol_Line = 0
-    ImPlotCol_Fill = 1
-    ImPlotCol_MarkerOutline = 2
-    ImPlotCol_MarkerFill = 3
-    ImPlotCol_ErrorBar = 4
-    ImPlotCol_FrameBg = 5
-    ImPlotCol_PlotBg = 6
-    ImPlotCol_PlotBorder = 7
-    ImPlotCol_LegendBg = 8
-    ImPlotCol_LegendBorder = 9
-    ImPlotCol_LegendText = 10
-    ImPlotCol_TitleText = 11
-    ImPlotCol_InlayText = 12
-    ImPlotCol_AxisText = 13
-    ImPlotCol_AxisGrid = 14
-    ImPlotCol_AxisTick = 15
-    ImPlotCol_AxisBg = 16
-    ImPlotCol_AxisBgHovered = 17
-    ImPlotCol_AxisBgActive = 18
-    ImPlotCol_Selection = 19
-    ImPlotCol_Crosshairs = 20
-    ImPlotCol_COUNT = 21
+    ImPlotBubblesFlags_None = 0
+    ImPlotCol_FrameBg = 0
+    ImPlotCol_PlotBg = 1
+    ImPlotCol_PlotBorder = 2
+    ImPlotCol_LegendBg = 3
+    ImPlotCol_LegendBorder = 4
+    ImPlotCol_LegendText = 5
+    ImPlotCol_TitleText = 6
+    ImPlotCol_InlayText = 7
+    ImPlotCol_AxisText = 8
+    ImPlotCol_AxisGrid = 9
+    ImPlotCol_AxisTick = 10
+    ImPlotCol_AxisBg = 11
+    ImPlotCol_AxisBgHovered = 12
+    ImPlotCol_AxisBgActive = 13
+    ImPlotCol_Selection = 14
+    ImPlotCol_Crosshairs = 15
+    ImPlotCol_COUNT = 16
     ImPlotColormapScaleFlags_None = 0
     ImPlotColormapScaleFlags_NoLabel = 1
     ImPlotColormapScaleFlags_Opposite = 2
@@ -98,6 +95,8 @@ module ImGui
     ImPlotDragToolFlags_NoFit = 2
     ImPlotDragToolFlags_NoInputs = 4
     ImPlotDragToolFlags_Delayed = 8
+    ImPlotDragToolFlags_NoMove = 16
+    ImPlotDragToolFlags_NoResize = 32
     ImPlotDummyFlags_None = 0
     ImPlotErrorBarsFlags_None = 0
     ImPlotErrorBarsFlags_Horizontal = 1024
@@ -134,6 +133,7 @@ module ImGui
     ImPlotLegendFlags_Outside = 16
     ImPlotLegendFlags_Horizontal = 32
     ImPlotLegendFlags_Sort = 64
+    ImPlotLegendFlags_Reverse = 128
     ImPlotLineFlags_None = 0
     ImPlotLineFlags_Segments = 1024
     ImPlotLineFlags_Loop = 2048
@@ -149,7 +149,9 @@ module ImGui
     ImPlotLocation_NorthEast = 9
     ImPlotLocation_SouthWest = 6
     ImPlotLocation_SouthEast = 10
-    ImPlotMarker_None = -1
+    ImPlotMarker_Invalid = -3
+    ImPlotMarker_None = -2
+    ImPlotMarker_Auto = -1
     ImPlotMarker_Circle = 0
     ImPlotMarker_Square = 1
     ImPlotMarker_Diamond = 2
@@ -160,7 +162,9 @@ module ImGui
     ImPlotMarker_Cross = 7
     ImPlotMarker_Plus = 8
     ImPlotMarker_Asterisk = 9
-    ImPlotMarker_COUNT = 10
+    ImPlotMarker_Vertical = 10
+    ImPlotMarker_Horizontal = 11
+    ImPlotMarker_COUNT = 12
     ImPlotMouseTextFlags_None = 0
     ImPlotMouseTextFlags_NoAuxAxes = 1
     ImPlotMouseTextFlags_NoFormat = 2
@@ -169,6 +173,26 @@ module ImGui
     ImPlotPieChartFlags_Normalize = 1024
     ImPlotPieChartFlags_IgnoreHidden = 2048
     ImPlotPieChartFlags_Exploding = 4096
+    ImPlotPieChartFlags_NoSliceBorder = 8192
+    ImPlotPolygonFlags_None = 0
+    ImPlotPolygonFlags_Concave = 1024
+    ImPlotProp_LineColor = 0
+    ImPlotProp_LineColors = 1
+    ImPlotProp_LineWeight = 2
+    ImPlotProp_FillColor = 3
+    ImPlotProp_FillColors = 4
+    ImPlotProp_FillAlpha = 5
+    ImPlotProp_Marker = 6
+    ImPlotProp_MarkerSize = 7
+    ImPlotProp_MarkerSizes = 8
+    ImPlotProp_MarkerLineColor = 9
+    ImPlotProp_MarkerLineColors = 10
+    ImPlotProp_MarkerFillColor = 11
+    ImPlotProp_MarkerFillColors = 12
+    ImPlotProp_Size = 13
+    ImPlotProp_Offset = 14
+    ImPlotProp_Stride = 15
+    ImPlotProp_Flags = 16
     ImPlotScale_Linear = 0
     ImPlotScale_Time = 1
     ImPlotScale_Log10 = 2
@@ -181,34 +205,27 @@ module ImGui
     ImPlotStairsFlags_Shaded = 2048
     ImPlotStemsFlags_None = 0
     ImPlotStemsFlags_Horizontal = 1024
-    ImPlotStyleVar_LineWeight = 0
-    ImPlotStyleVar_Marker = 1
-    ImPlotStyleVar_MarkerSize = 2
-    ImPlotStyleVar_MarkerWeight = 3
-    ImPlotStyleVar_FillAlpha = 4
-    ImPlotStyleVar_ErrorBarSize = 5
-    ImPlotStyleVar_ErrorBarWeight = 6
-    ImPlotStyleVar_DigitalBitHeight = 7
-    ImPlotStyleVar_DigitalBitGap = 8
-    ImPlotStyleVar_PlotBorderSize = 9
-    ImPlotStyleVar_MinorAlpha = 10
-    ImPlotStyleVar_MajorTickLen = 11
-    ImPlotStyleVar_MinorTickLen = 12
-    ImPlotStyleVar_MajorTickSize = 13
-    ImPlotStyleVar_MinorTickSize = 14
-    ImPlotStyleVar_MajorGridSize = 15
-    ImPlotStyleVar_MinorGridSize = 16
-    ImPlotStyleVar_PlotPadding = 17
-    ImPlotStyleVar_LabelPadding = 18
-    ImPlotStyleVar_LegendPadding = 19
-    ImPlotStyleVar_LegendInnerPadding = 20
-    ImPlotStyleVar_LegendSpacing = 21
-    ImPlotStyleVar_MousePosPadding = 22
-    ImPlotStyleVar_AnnotationPadding = 23
-    ImPlotStyleVar_FitPadding = 24
-    ImPlotStyleVar_PlotDefaultSize = 25
-    ImPlotStyleVar_PlotMinSize = 26
-    ImPlotStyleVar_COUNT = 27
+    ImPlotStyleVar_PlotDefaultSize = 0
+    ImPlotStyleVar_PlotMinSize = 1
+    ImPlotStyleVar_PlotBorderSize = 2
+    ImPlotStyleVar_MinorAlpha = 3
+    ImPlotStyleVar_MajorTickLen = 4
+    ImPlotStyleVar_MinorTickLen = 5
+    ImPlotStyleVar_MajorTickSize = 6
+    ImPlotStyleVar_MinorTickSize = 7
+    ImPlotStyleVar_MajorGridSize = 8
+    ImPlotStyleVar_MinorGridSize = 9
+    ImPlotStyleVar_PlotPadding = 10
+    ImPlotStyleVar_LabelPadding = 11
+    ImPlotStyleVar_LegendPadding = 12
+    ImPlotStyleVar_LegendInnerPadding = 13
+    ImPlotStyleVar_LegendSpacing = 14
+    ImPlotStyleVar_MousePosPadding = 15
+    ImPlotStyleVar_AnnotationPadding = 16
+    ImPlotStyleVar_FitPadding = 17
+    ImPlotStyleVar_DigitalPadding = 18
+    ImPlotStyleVar_DigitalSpacing = 19
+    ImPlotStyleVar_COUNT = 20
     ImPlotSubplotFlags_None = 0
     ImPlotSubplotFlags_NoTitle = 1
     ImPlotSubplotFlags_NoLegend = 2
@@ -274,6 +291,7 @@ module ImPlot
     PanStretch = ImGui::Native::ImPlotAxisFlags_PanStretch
     LockMin = ImGui::Native::ImPlotAxisFlags_LockMin
     LockMax = ImGui::Native::ImPlotAxisFlags_LockMax
+    TickLabelsInside = ImGui::Native::ImPlotAxisFlags_TickLabelsInside
     Lock = ImGui::Native::ImPlotAxisFlags_Lock
     NoDecorations = ImGui::Native::ImPlotAxisFlags_NoDecorations
     AuxDefault = ImGui::Native::ImPlotAxisFlags_AuxDefault
@@ -297,12 +315,11 @@ module ImPlot
     Scott = ImGui::Native::ImPlotBin_Scott
   end
 
+  module BubblesFlags
+    None = ImGui::Native::ImPlotBubblesFlags_None
+  end
+
   module Col
-    Line = ImGui::Native::ImPlotCol_Line
-    Fill = ImGui::Native::ImPlotCol_Fill
-    MarkerOutline = ImGui::Native::ImPlotCol_MarkerOutline
-    MarkerFill = ImGui::Native::ImPlotCol_MarkerFill
-    ErrorBar = ImGui::Native::ImPlotCol_ErrorBar
     FrameBg = ImGui::Native::ImPlotCol_FrameBg
     PlotBg = ImGui::Native::ImPlotCol_PlotBg
     PlotBorder = ImGui::Native::ImPlotCol_PlotBorder
@@ -373,6 +390,8 @@ module ImPlot
     NoFit = ImGui::Native::ImPlotDragToolFlags_NoFit
     NoInputs = ImGui::Native::ImPlotDragToolFlags_NoInputs
     Delayed = ImGui::Native::ImPlotDragToolFlags_Delayed
+    NoMove = ImGui::Native::ImPlotDragToolFlags_NoMove
+    NoResize = ImGui::Native::ImPlotDragToolFlags_NoResize
   end
 
   module DummyFlags
@@ -436,6 +455,7 @@ module ImPlot
     Outside = ImGui::Native::ImPlotLegendFlags_Outside
     Horizontal = ImGui::Native::ImPlotLegendFlags_Horizontal
     Sort = ImGui::Native::ImPlotLegendFlags_Sort
+    Reverse = ImGui::Native::ImPlotLegendFlags_Reverse
   end
 
   module LineFlags
@@ -459,8 +479,13 @@ module ImPlot
     SouthEast = ImGui::Native::ImPlotLocation_SouthEast
   end
 
+  module MarkerInternal
+    ImPlotMarker_Invalid = ImGui::Native::ImPlotMarker_Invalid
+  end
+
   module Marker
     None = ImGui::Native::ImPlotMarker_None
+    Auto = ImGui::Native::ImPlotMarker_Auto
     Circle = ImGui::Native::ImPlotMarker_Circle
     Square = ImGui::Native::ImPlotMarker_Square
     Diamond = ImGui::Native::ImPlotMarker_Diamond
@@ -471,6 +496,8 @@ module ImPlot
     Cross = ImGui::Native::ImPlotMarker_Cross
     Plus = ImGui::Native::ImPlotMarker_Plus
     Asterisk = ImGui::Native::ImPlotMarker_Asterisk
+    Vertical = ImGui::Native::ImPlotMarker_Vertical
+    Horizontal = ImGui::Native::ImPlotMarker_Horizontal
     COUNT = ImGui::Native::ImPlotMarker_COUNT
   end
 
@@ -486,6 +513,32 @@ module ImPlot
     Normalize = ImGui::Native::ImPlotPieChartFlags_Normalize
     IgnoreHidden = ImGui::Native::ImPlotPieChartFlags_IgnoreHidden
     Exploding = ImGui::Native::ImPlotPieChartFlags_Exploding
+    NoSliceBorder = ImGui::Native::ImPlotPieChartFlags_NoSliceBorder
+  end
+
+  module PolygonFlags
+    None = ImGui::Native::ImPlotPolygonFlags_None
+    Concave = ImGui::Native::ImPlotPolygonFlags_Concave
+  end
+
+  module Prop
+    LineColor = ImGui::Native::ImPlotProp_LineColor
+    LineColors = ImGui::Native::ImPlotProp_LineColors
+    LineWeight = ImGui::Native::ImPlotProp_LineWeight
+    FillColor = ImGui::Native::ImPlotProp_FillColor
+    FillColors = ImGui::Native::ImPlotProp_FillColors
+    FillAlpha = ImGui::Native::ImPlotProp_FillAlpha
+    Marker = ImGui::Native::ImPlotProp_Marker
+    MarkerSize = ImGui::Native::ImPlotProp_MarkerSize
+    MarkerSizes = ImGui::Native::ImPlotProp_MarkerSizes
+    MarkerLineColor = ImGui::Native::ImPlotProp_MarkerLineColor
+    MarkerLineColors = ImGui::Native::ImPlotProp_MarkerLineColors
+    MarkerFillColor = ImGui::Native::ImPlotProp_MarkerFillColor
+    MarkerFillColors = ImGui::Native::ImPlotProp_MarkerFillColors
+    Size = ImGui::Native::ImPlotProp_Size
+    Offset = ImGui::Native::ImPlotProp_Offset
+    Stride = ImGui::Native::ImPlotProp_Stride
+    Flags = ImGui::Native::ImPlotProp_Flags
   end
 
   module Scale
@@ -516,15 +569,8 @@ module ImPlot
   end
 
   module StyleVar
-    LineWeight = ImGui::Native::ImPlotStyleVar_LineWeight
-    Marker = ImGui::Native::ImPlotStyleVar_Marker
-    MarkerSize = ImGui::Native::ImPlotStyleVar_MarkerSize
-    MarkerWeight = ImGui::Native::ImPlotStyleVar_MarkerWeight
-    FillAlpha = ImGui::Native::ImPlotStyleVar_FillAlpha
-    ErrorBarSize = ImGui::Native::ImPlotStyleVar_ErrorBarSize
-    ErrorBarWeight = ImGui::Native::ImPlotStyleVar_ErrorBarWeight
-    DigitalBitHeight = ImGui::Native::ImPlotStyleVar_DigitalBitHeight
-    DigitalBitGap = ImGui::Native::ImPlotStyleVar_DigitalBitGap
+    PlotDefaultSize = ImGui::Native::ImPlotStyleVar_PlotDefaultSize
+    PlotMinSize = ImGui::Native::ImPlotStyleVar_PlotMinSize
     PlotBorderSize = ImGui::Native::ImPlotStyleVar_PlotBorderSize
     MinorAlpha = ImGui::Native::ImPlotStyleVar_MinorAlpha
     MajorTickLen = ImGui::Native::ImPlotStyleVar_MajorTickLen
@@ -541,8 +587,8 @@ module ImPlot
     MousePosPadding = ImGui::Native::ImPlotStyleVar_MousePosPadding
     AnnotationPadding = ImGui::Native::ImPlotStyleVar_AnnotationPadding
     FitPadding = ImGui::Native::ImPlotStyleVar_FitPadding
-    PlotDefaultSize = ImGui::Native::ImPlotStyleVar_PlotDefaultSize
-    PlotMinSize = ImGui::Native::ImPlotStyleVar_PlotMinSize
+    DigitalPadding = ImGui::Native::ImPlotStyleVar_DigitalPadding
+    DigitalSpacing = ImGui::Native::ImPlotStyleVar_DigitalSpacing
     COUNT = ImGui::Native::ImPlotStyleVar_COUNT
   end
 

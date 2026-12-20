@@ -4,7 +4,7 @@ require "digest"
 require "json"
 require "imgui/plot"
 
-RSpec.describe "v1 public API compatibility" do
+RSpec.describe "v2 public API compatibility" do
   SURFACES = {
     "ImGui" => [ImGui, :singleton_methods],
     "ImPlot" => [ImPlot, :singleton_methods],
@@ -29,8 +29,8 @@ RSpec.describe "v1 public API compatibility" do
     Digest::SHA256.hexdigest(signatures.join("\n"))
   end
 
-  it "matches the committed v1 method and signature manifest" do
-    path = File.expand_path("../api/v1.json", __dir__)
+  it "matches the committed v2 method and signature manifest" do
+    path = File.expand_path("../api/v2.json", __dir__)
     expected = JSON.parse(File.read(path)).fetch("surfaces")
 
     actual = SURFACES.to_h do |name, (object, query)|

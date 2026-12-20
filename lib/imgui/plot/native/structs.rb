@@ -24,6 +24,7 @@ module ImGui
     class ImPlotPointError < FFI::Struct; end
     class ImPlotRange < FFI::Struct; end
     class ImPlotRect < FFI::Struct; end
+    class ImPlotSpec < FFI::Struct; end
     class ImPlotStyle < FFI::Struct; end
     class ImPlotSubplot < FFI::Struct; end
     class ImPlotTag < FFI::Struct; end
@@ -148,15 +149,8 @@ module ImGui
         "Size", :int
     )
     ImPlotStyle.layout(
-        "LineWeight", :float,
-        "Marker", :int,
-        "MarkerSize", :float,
-        "MarkerWeight", :float,
-        "FillAlpha", :float,
-        "ErrorBarSize", :float,
-        "ErrorBarWeight", :float,
-        "DigitalBitHeight", :float,
-        "DigitalBitGap", :float,
+        "PlotDefaultSize", ImGui::Native::ImVec2.by_value,
+        "PlotMinSize", ImGui::Native::ImVec2.by_value,
         "PlotBorderSize", :float,
         "MinorAlpha", :float,
         "MajorTickLen", ImGui::Native::ImVec2.by_value,
@@ -173,9 +167,9 @@ module ImGui
         "MousePosPadding", ImGui::Native::ImVec2.by_value,
         "AnnotationPadding", ImGui::Native::ImVec2.by_value,
         "FitPadding", ImGui::Native::ImVec2.by_value,
-        "PlotDefaultSize", ImGui::Native::ImVec2.by_value,
-        "PlotMinSize", ImGui::Native::ImVec2.by_value,
-        "Colors[ImPlotCol_COUNT]", [ImGui::Native::ImVec4.by_value, 21],
+        "DigitalPadding", :float,
+        "DigitalSpacing", :float,
+        "Colors[ImPlotCol_COUNT]", [ImGui::Native::ImVec4.by_value, 16],
         "Colormap", :int,
         "UseLocalTime", :bool,
         "UseISO8601", :bool,
@@ -189,21 +183,32 @@ module ImGui
         "LinkedMin[ImAxis_COUNT]", [:pointer, 6],
         "LinkedMax[ImAxis_COUNT]", [:pointer, 6]
     )
-    ImPlotNextItemData.layout(
-        "Colors[5]", [ImGui::Native::ImVec4.by_value, 5],
+    ImPlotSpec.layout(
+        "LineColor", ImGui::Native::ImVec4.by_value,
+        "LineColors", :pointer,
         "LineWeight", :float,
+        "FillColor", ImGui::Native::ImVec4.by_value,
+        "FillColors", :pointer,
+        "FillAlpha", :float,
         "Marker", :int,
         "MarkerSize", :float,
-        "MarkerWeight", :float,
-        "FillAlpha", :float,
-        "ErrorBarSize", :float,
-        "ErrorBarWeight", :float,
-        "DigitalBitHeight", :float,
-        "DigitalBitGap", :float,
+        "MarkerSizes", :pointer,
+        "MarkerLineColor", ImGui::Native::ImVec4.by_value,
+        "MarkerLineColors", :pointer,
+        "MarkerFillColor", ImGui::Native::ImVec4.by_value,
+        "MarkerFillColors", :pointer,
+        "Size", :float,
+        "Offset", :int,
+        "Stride", :int,
+        "Flags", :int
+    )
+    ImPlotNextItemData.layout(
+        "Spec", ImPlotSpec.by_value,
         "RenderLine", :bool,
         "RenderFill", :bool,
         "RenderMarkerLine", :bool,
         "RenderMarkerFill", :bool,
+        "RenderMarkers", :bool,
         "HasHidden", :bool,
         "Hidden", :bool,
         "HiddenCond", :int
@@ -242,6 +247,7 @@ module ImGui
         "TempDouble1", ImGui::Native::ImVector.by_value,
         "TempDouble2", ImGui::Native::ImVector.by_value,
         "TempInt1", ImGui::Native::ImVector.by_value,
+        "TempRect1", ImGui::Native::ImVector.by_value,
         "DigitalPlotItemCnt", :int,
         "DigitalPlotOffset", :int,
         "NextPlotData", ImPlotNextPlotData.by_value,
@@ -257,6 +263,7 @@ module ImGui
     ImPlotItem.layout(
         "ID", :uint,
         "Color", :uint,
+        "Marker", :int,
         "LegendHoverRect", ImGui::Native::ImRect.by_value,
         "NameOffset", :int,
         "Show", :bool,
@@ -281,7 +288,8 @@ module ImGui
         "ID", :uint,
         "Legend", ImPlotLegend.by_value,
         "ItemPool", :pointer,
-        "ColormapIdx", :int
+        "ColormapIdx", :int,
+        "MarkerIdx", :int
     )
     ImPlotPlot.layout(
         "ID", :uint,

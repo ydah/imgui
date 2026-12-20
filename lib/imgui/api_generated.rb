@@ -29,6 +29,12 @@ __send__(:define_generated_method,
     {}
   )
 __send__(:define_generated_method,
+    :bullet_text,
+    :igBulletText0,
+    [["fmt", "const char*"]],
+    {}
+  )
+__send__(:define_generated_method,
     :calc_item_width,
     :igCalcItemWidth,
     [],
@@ -37,7 +43,7 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :calc_text_size,
     :igCalcTextSize,
-    [["pOut", "ImVec2*"], ["text", "const char*"], ["text_end", "const char*"], ["hide_text_after_double_hash", "bool"], ["wrap_width", "float"]],
+    [["text", "const char*"], ["text_end", "const char*"], ["hide_text_after_double_hash", "bool"], ["wrap_width", "float"]],
     {"hide_text_after_double_hash" => false, "text_end" => nil, "wrap_width" => -1.0}
   )
 __send__(:define_generated_method,
@@ -85,7 +91,7 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :color_convert_u32_to_float4,
     :igColorConvertU32ToFloat4,
-    [["pOut", "ImVec4*"], ["in", "ImU32"]],
+    [["in", "ImU32"]],
     {}
   )
 __send__(:define_generated_method,
@@ -122,6 +128,12 @@ __send__(:define_generated_method,
     :debug_flash_style_color,
     :igDebugFlashStyleColor,
     [["idx", "ImGuiCol"]],
+    {}
+  )
+__send__(:define_generated_method,
+    :debug_log,
+    :igDebugLog0,
+    [["fmt", "const char*"]],
     {}
   )
 __send__(:define_generated_method,
@@ -217,7 +229,7 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :find_viewport_by_id,
     :igFindViewportByID,
-    [["id", "ImGuiID"]],
+    [["viewport_id", "ImGuiID"]],
     {}
   )
 __send__(:define_generated_method,
@@ -277,13 +289,13 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :get_content_region_avail,
     :igGetContentRegionAvail,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
     :get_cursor_pos,
     :igGetCursorPos,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
@@ -301,13 +313,13 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :get_cursor_screen_pos,
     :igGetCursorScreenPos,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
     :get_cursor_start_pos,
     :igGetCursorStartPos,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
@@ -329,6 +341,12 @@ __send__(:define_generated_method,
     {}
   )
 __send__(:define_generated_method,
+    :get_font_baked,
+    :igGetFontBaked,
+    [],
+    {}
+  )
+__send__(:define_generated_method,
     :get_font_size,
     :igGetFontSize,
     [],
@@ -337,7 +355,7 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :get_font_tex_uv_white_pixel,
     :igGetFontTexUvWhitePixel,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
@@ -371,6 +389,18 @@ __send__(:define_generated_method,
     {}
   )
 __send__(:define_generated_method,
+    :get_item_clicked_count_with_single_click_delay,
+    :igGetItemClickedCountWithSingleClickDelay,
+    [["mouse_button", "ImGuiMouseButton"], ["delay", "float"]],
+    {"delay" => -1.0, "mouse_button" => 0}
+  )
+__send__(:define_generated_method,
+    :get_item_flags,
+    :igGetItemFlags,
+    [],
+    {}
+  )
+__send__(:define_generated_method,
     :get_item_id,
     :igGetItemID,
     [],
@@ -379,19 +409,19 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :get_item_rect_max,
     :igGetItemRectMax,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
     :get_item_rect_min,
     :igGetItemRectMin,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
     :get_item_rect_size,
     :igGetItemRectSize,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
@@ -427,19 +457,19 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :get_mouse_drag_delta,
     :igGetMouseDragDelta,
-    [["pOut", "ImVec2*"], ["button", "ImGuiMouseButton"], ["lock_threshold", "float"]],
+    [["button", "ImGuiMouseButton"], ["lock_threshold", "float"]],
     {"button" => 0, "lock_threshold" => -1.0}
   )
 __send__(:define_generated_method,
     :get_mouse_pos,
     :igGetMousePos,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
     :get_mouse_pos_on_opening_current_popup,
     :igGetMousePosOnOpeningCurrentPopup,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
@@ -541,13 +571,13 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :get_window_pos,
     :igGetWindowPos,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
     :get_window_size,
     :igGetWindowSize,
-    [["pOut", "ImVec2*"]],
+    [],
     {}
   )
 __send__(:define_generated_method,
@@ -565,19 +595,19 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :image,
     :igImage,
-    [["user_texture_id", "ImTextureID"], ["image_size", "const ImVec2"], ["uv0", "const ImVec2"], ["uv1", "const ImVec2"]],
+    [["tex_ref", "ImTextureRef"], ["image_size", "const ImVec2"], ["uv0", "const ImVec2"], ["uv1", "const ImVec2"]],
     {"uv0" => [0, 0], "uv1" => [1, 1]}
   )
 __send__(:define_generated_method,
     :image_button,
     :igImageButton,
-    [["str_id", "const char*"], ["user_texture_id", "ImTextureID"], ["image_size", "const ImVec2"], ["uv0", "const ImVec2"], ["uv1", "const ImVec2"], ["bg_col", "const ImVec4"], ["tint_col", "const ImVec4"]],
+    [["str_id", "const char*"], ["tex_ref", "ImTextureRef"], ["image_size", "const ImVec2"], ["uv0", "const ImVec2"], ["uv1", "const ImVec2"], ["bg_col", "const ImVec4"], ["tint_col", "const ImVec4"]],
     {"bg_col" => [0, 0, 0, 0], "tint_col" => [1, 1, 1, 1], "uv0" => [0, 0], "uv1" => [1, 1]}
   )
 __send__(:define_generated_method,
     :image_with_bg,
     :igImageWithBg,
-    [["user_texture_id", "ImTextureID"], ["image_size", "const ImVec2"], ["uv0", "const ImVec2"], ["uv1", "const ImVec2"], ["bg_col", "const ImVec4"], ["tint_col", "const ImVec4"]],
+    [["tex_ref", "ImTextureRef"], ["image_size", "const ImVec2"], ["uv0", "const ImVec2"], ["uv1", "const ImVec2"], ["bg_col", "const ImVec4"], ["tint_col", "const ImVec4"]],
     {"bg_col" => [0, 0, 0, 0], "tint_col" => [1, 1, 1, 1], "uv0" => [0, 0], "uv1" => [1, 1]}
   )
 __send__(:define_generated_method,
@@ -701,6 +731,12 @@ __send__(:define_generated_method,
     {}
   )
 __send__(:define_generated_method,
+    :is_item_disabled,
+    :igIsItemDisabled,
+    [],
+    {}
+  )
+__send__(:define_generated_method,
     :is_item_edited,
     :igIsItemEdited,
     [],
@@ -806,7 +842,7 @@ __send__(:define_generated_method,
     :is_mouse_released_with_delay,
     :igIsMouseReleasedWithDelay,
     [["button", "ImGuiMouseButton"], ["delay", "float"]],
-    {}
+    {"delay" => -1.0}
   )
 __send__(:define_generated_method,
     :is_popup_open,
@@ -851,6 +887,12 @@ __send__(:define_generated_method,
     {"flags" => 0}
   )
 __send__(:define_generated_method,
+    :label_text,
+    :igLabelText0,
+    [["label", "const char*"], ["fmt", "const char*"]],
+    {}
+  )
+__send__(:define_generated_method,
     :list_box,
     :igListBox_Str_arr,
     [["label", "const char*"], ["current_item", "int*"], ["items", "const char* const[]"], ["items_count", "int"], ["height_in_items", "int"]],
@@ -878,6 +920,12 @@ __send__(:define_generated_method,
     :log_finish,
     :igLogFinish,
     [],
+    {}
+  )
+__send__(:define_generated_method,
+    :log_text,
+    :igLogText0,
+    [["fmt", "const char*"]],
     {}
   )
 __send__(:define_generated_method,
@@ -926,7 +974,7 @@ __send__(:define_generated_method,
     :open_popup_on_item_click,
     :igOpenPopupOnItemClick,
     [["str_id", "const char*"], ["popup_flags", "ImGuiPopupFlags"]],
-    {"popup_flags" => 1, "str_id" => nil}
+    {"popup_flags" => 0, "str_id" => nil}
   )
 __send__(:define_generated_method,
     :plot_histogram,
@@ -997,7 +1045,7 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :push_font,
     :igPushFont,
-    [["font", "ImFont*"]],
+    [["font", "ImFont*"], ["font_size_base_unscaled", "float"]],
     {}
   )
 __send__(:define_generated_method,
@@ -1091,12 +1139,6 @@ __send__(:define_generated_method,
     {}
   )
 __send__(:define_generated_method,
-    :set_color_edit_options,
-    :igSetColorEditOptions,
-    [["flags", "ImGuiColorEditFlags"]],
-    {}
-  )
-__send__(:define_generated_method,
     :set_column_offset,
     :igSetColumnOffset,
     [["column_index", "int"], ["offset_x", "float"]],
@@ -1148,6 +1190,12 @@ __send__(:define_generated_method,
     :set_item_key_owner,
     :igSetItemKeyOwner_Nil,
     [["key", "ImGuiKey"]],
+    {}
+  )
+__send__(:define_generated_method,
+    :set_item_tooltip,
+    :igSetItemTooltip0,
+    [["fmt", "const char*"]],
     {}
   )
 __send__(:define_generated_method,
@@ -1307,6 +1355,12 @@ __send__(:define_generated_method,
     {}
   )
 __send__(:define_generated_method,
+    :set_tooltip,
+    :igSetTooltip0,
+    [["fmt", "const char*"]],
+    {}
+  )
+__send__(:define_generated_method,
     :set_window_collapsed,
     :igSetWindowCollapsed_Bool,
     [["collapsed", "bool"], ["cond", "ImGuiCond"]],
@@ -1316,12 +1370,6 @@ __send__(:define_generated_method,
     :set_window_focus,
     :igSetWindowFocus_Nil,
     [],
-    {}
-  )
-__send__(:define_generated_method,
-    :set_window_font_scale,
-    :igSetWindowFontScale,
-    [["scale", "float"]],
     {}
   )
 __send__(:define_generated_method,
@@ -1549,13 +1597,19 @@ __send__(:define_generated_method,
 __send__(:define_generated_method,
     :table_setup_column,
     :igTableSetupColumn,
-    [["label", "const char*"], ["flags", "ImGuiTableColumnFlags"], ["init_width_or_weight", "float"], ["user_id", "ImGuiID"]],
-    {"flags" => 0, "init_width_or_weight" => 0.0, "user_id" => 0}
+    [["label", "const char*"], ["flags", "ImGuiTableColumnFlags"], ["init_width_or_weight", "float"], ["user_data", "ImGuiID"]],
+    {"flags" => 0, "init_width_or_weight" => 0.0, "user_data" => 0}
   )
 __send__(:define_generated_method,
     :table_setup_scroll_freeze,
     :igTableSetupScrollFreeze,
     [["cols", "int"], ["rows", "int"]],
+    {}
+  )
+__send__(:define_generated_method,
+    :text_disabled,
+    :igTextDisabled0,
+    [["fmt", "const char*"]],
     {}
   )
 __send__(:define_generated_method,
@@ -1577,6 +1631,12 @@ __send__(:define_generated_method,
     {"text_end" => nil}
   )
 __send__(:define_generated_method,
+    :text_wrapped,
+    :igTextWrapped0,
+    [["fmt", "const char*"]],
+    {}
+  )
+__send__(:define_generated_method,
     :tree_node,
     :igTreeNode_Str,
     [["label", "const char*"]],
@@ -1586,6 +1646,12 @@ __send__(:define_generated_method,
     :tree_node_ex,
     :igTreeNodeEx_Str,
     [["label", "const char*"], ["flags", "ImGuiTreeNodeFlags"]],
+    {"flags" => 0}
+  )
+__send__(:define_generated_method,
+    :tree_node_get_open,
+    :igTreeNodeGetOpen,
+    [["storage_id", "ImGuiID"], ["flags", "ImGuiTreeNodeFlags"]],
     {"flags" => 0}
   )
 __send__(:define_generated_method,
