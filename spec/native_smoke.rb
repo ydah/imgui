@@ -21,8 +21,8 @@ io = ImGui.io
 io.ini_filename = nil
 io.display_size = [1280, 720]
 io.delta_time = 1.0 / 60
+io.backend_flags |= ImGui::BackendFlags::RendererHasTextures
 io.fonts.add_font_default
-raise "failed to build the font atlas" unless io.fonts.build
 
 2.times do
   ImGui.new_frame

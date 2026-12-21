@@ -33,7 +33,6 @@ begin
   io = ImGui.io
   io.ini_filename = nil
   io.fonts.add_font_default
-  io.fonts.build
   platform_initialized = ImGui::Backends::Glfw.init_for_opengl(window)
   raise "GLFW backend initialization failed" unless platform_initialized
 

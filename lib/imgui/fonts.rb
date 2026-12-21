@@ -13,29 +13,19 @@ module ImGui
       Native.ImFontAtlas_AddFontDefault(pointer, nil)
     end
 
-    def add_font(path, size:, glyph_ranges: nil, merge: false)
+    def add_font(path, size: nil, merge: false)
       ImGui.__send__(:guard_context!)
       config = merge ? Native.ImFontConfig_ImFontConfig : nil
       Native::ImFontConfig.new(config)[:MergeMode] = true if config
       Native.ImFontAtlas_AddFontFromFileTTF(
         pointer,
         File.expand_path(path),
-        Float(size),
+        size.nil? ? 0.0 : Float(size),
         config,
-        glyph_ranges
+        nil
       )
     ensure
       Native.ImFontConfig_destroy(config) if config
-    end
-
-    def add_font_jp(path, size:, merge: false)
-      ranges = Native.ImFontAtlas_GetGlyphRangesJapanese(pointer)
-      add_font(path, size: size, glyph_ranges: ranges, merge: merge)
-    end
-
-    def build
-      ImGui.__send__(:guard_context!)
-      Native.ImFontAtlas_Build(pointer)
     end
 
     def clear

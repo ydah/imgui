@@ -28,11 +28,14 @@ RSpec.describe ImPlot do
   end
 
   it "passes Ruby arrays to the double precision plotting overload" do
-    expect(ImGui::Native).to receive(:ImPlot_PlotLine_doublePtrdoublePtr) do |label, xs, ys, count, flags, offset, stride|
+    native_spec = ImGui::Native::ImPlotSpec.new
+    allow(ImGui::Native).to receive(:ImPlotSpec_ImPlotSpec).and_return(native_spec.pointer)
+    expect(ImGui::Native).to receive(:ImPlotSpec_destroy).with(native_spec.pointer)
+    expect(ImGui::Native).to receive(:ImPlot_PlotLine_doublePtrdoublePtr) do |label, xs, ys, count, spec|
       expect(label).to eq("series")
       expect(xs.read_array_of_double(count)).to eq([1.0, 2.0])
       expect(ys.read_array_of_double(count)).to eq([3.0, 4.0])
-      expect([flags, offset, stride]).to eq([0, 0, 8])
+      expect([spec[:Flags], spec[:Offset], spec[:Stride]]).to eq([0, 0, 8])
     end
 
     described_class.plot_line("series", [3, 4], xs: [1, 2])

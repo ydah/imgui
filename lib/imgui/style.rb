@@ -17,6 +17,30 @@ module ImGui
       @native[:Alpha] = Float(value)
     end
 
+    def font_size_base
+      @native[:FontSizeBase]
+    end
+
+    def font_size_base=(value)
+      @native[:FontSizeBase] = Float(value)
+    end
+
+    def font_scale_main
+      @native[:FontScaleMain]
+    end
+
+    def font_scale_main=(value)
+      @native[:FontScaleMain] = Float(value)
+    end
+
+    def font_scale_dpi
+      @native[:FontScaleDpi]
+    end
+
+    def font_scale_dpi=(value)
+      @native[:FontScaleDpi] = Float(value)
+    end
+
     def window_padding
       StructValue.to_a(@native[:WindowPadding], 2)
     end
@@ -26,12 +50,12 @@ module ImGui
     end
 
     def color(index)
-      vector = @native[:Colors][Integer(index)]
+      vector = @native[:"Colors[ImGuiCol_COUNT]"][Integer(index)]
       StructValue.to_a(vector, 4)
     end
 
     def set_color(index, value)
-      @native[:Colors][Integer(index)] = StructValue.vec4(value)
+      @native[:"Colors[ImGuiCol_COUNT]"][Integer(index)] = StructValue.vec4(value)
       value
     end
 

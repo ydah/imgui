@@ -19,8 +19,8 @@ initialized = false
 begin
   io = ImGui.io
   io.ini_filename = nil
+  io.backend_flags |= ImGui::BackendFlags::RendererHasTextures
   io.fonts.add_font_default
-  io.fonts.build
 
   initialized = ImGui::Backends::SDL3.init_for_other(window.ptr)
   raise "SDL3 backend initialization failed" unless initialized

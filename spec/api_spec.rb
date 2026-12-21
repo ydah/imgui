@@ -39,10 +39,8 @@ RSpec.describe "ImGui layer 2 API" do
     expect(ImGui.is_item_hovered).to be(true)
   end
 
-  it "turns native vector return parameters into Ruby arrays" do
-    allow(ImGui::Native).to receive(:igGetWindowPos) do |pointer|
-      pointer.write_array_of_float([12.0, 34.0])
-    end
+  it "turns native vector return values into Ruby arrays" do
+    allow(ImGui::Native).to receive(:igGetWindowPos).and_return(ImGui::StructValue.vec2([12.0, 34.0]))
 
     expect(ImGui.window_pos).to eq([12.0, 34.0])
     expect(ImGui.get_window_pos).to eq([12.0, 34.0])

@@ -196,8 +196,8 @@ module ImGui
       void_scope(:disabled, :igBeginDisabled, :igEndDisabled, !!disabled, &block)
     end
 
-    def font(font, &block)
-      push_scope(:font, :igPushFont, :igPopFont, Backends.pointer(font), &block)
+    def font(font = nil, size: 0.0, &block)
+      push_scope(:font, :igPushFont, :igPopFont, font && Backends.pointer(font), Float(size), &block)
     end
 
     def item_width(width, &block)

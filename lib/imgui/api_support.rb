@@ -122,9 +122,7 @@ module ImGui
 
     def vector_result(function, *arguments, count: 2)
       guard_context!
-      pointer = MemoryPool.pointer(:float, count)
-      Native.public_send(function, pointer, *arguments)
-      pointer.read_array_of_float(count)
+      StructValue.to_a(Native.public_send(function, *arguments), count)
     end
 
     def require_value_type!(value, expected)

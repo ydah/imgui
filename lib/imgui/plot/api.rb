@@ -96,16 +96,16 @@ module ImPlot
     def plot_bars(label, values, xs: nil, bar_size: 0.67, shift: 0.0, flags: 0, offset: 0)
       plot_guard!
       ys = double_array(values)
-      stride = FFI.type_size(:double)
-      if xs
-        x_values = double_array(xs, expected: values.length)
+      x_values = double_array(xs, expected: values.length) if xs
+      spec = plot_spec(flags, offset)
+      if x_values
         return ImGui::Native.ImPlot_PlotBars_doublePtrdoublePtr(
-          label.to_s, x_values, ys, values.length, Float(bar_size), Integer(flags), Integer(offset), stride
+          label.to_s, x_values, ys, values.length, Float(bar_size), spec
         )
       end
 
       ImGui::Native.ImPlot_PlotBars_doublePtrInt(
-        label.to_s, ys, values.length, Float(bar_size), Float(shift), Integer(flags), Integer(offset), stride
+        label.to_s, ys, values.length, Float(bar_size), Float(shift), spec
       )
     end
 
@@ -120,7 +120,7 @@ module ImPlot
         Integer(bins),
         Float(bar_scale),
         native_range,
-        Integer(flags)
+        plot_spec(flags, 0)
       )
     end
 
@@ -171,13 +171,11 @@ module ImPlot
     def plot_series(prefix, label, values, xs, x_scale, x_start, flags, offset)
       plot_guard!
       ys = double_array(values)
-      stride = FFI.type_size(:double)
-      if xs
-        x_values = double_array(xs, expected: values.length)
+      x_values = double_array(xs, expected: values.length) if xs
+      spec = plot_spec(flags, offset)
+      if x_values
         function = "#{prefix}_doublePtrdoublePtr".to_sym
-        return ImGui::Native.public_send(
-          function, label.to_s, x_values, ys, values.length, Integer(flags), Integer(offset), stride
-        )
+        return ImGui::Native.public_send(function, label.to_s, x_values, ys, values.length, spec)
       end
 
       function = "#{prefix}_doublePtrInt".to_sym
@@ -188,10 +186,20 @@ module ImPlot
         values.length,
         Float(x_scale),
         Float(x_start),
-        Integer(flags),
-        Integer(offset),
-        stride
+        spec
       )
+    end
+
+    def plot_spec(flags, offset)
+      native = ImGui::Native.ImPlotSpec_ImPlotSpec
+      spec = ImGui::Native::ImPlotSpec.new
+      spec.pointer.put_bytes(0, native.get_bytes(0, ImGui::Native::ImPlotSpec.size))
+      spec[:Flags] = Integer(flags)
+      spec[:Offset] = Integer(offset)
+      spec[:Stride] = FFI.type_size(:double)
+      spec
+    ensure
+      ImGui::Native.ImPlotSpec_destroy(native) if native
     end
 
     def plot_scope(kind, end_function, opened)

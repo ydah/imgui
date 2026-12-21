@@ -7,7 +7,7 @@ module ImGui
       want_save_ini_settings nav_active nav_visible mouse_draw_cursor
     ].freeze
     INTEGER_FIELDS = %i[config_flags backend_flags metrics_render_vertices metrics_render_indices].freeze
-    FLOAT_FIELDS = %i[delta_time framerate font_global_scale].freeze
+    FLOAT_FIELDS = %i[delta_time framerate].freeze
 
     attr_reader :pointer
 
@@ -49,6 +49,14 @@ module ImGui
 
     def display_framebuffer_scale=(value)
       @native[:DisplayFramebufferScale] = StructValue.vec2(value)
+    end
+
+    def font_global_scale
+      ImGui.style.font_scale_main
+    end
+
+    def font_global_scale=(value)
+      ImGui.style.font_scale_main = value
     end
 
     def fonts

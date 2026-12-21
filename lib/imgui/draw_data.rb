@@ -14,7 +14,7 @@ module ImGui
     end
 
     def command_lists_count
-      @native[:CmdListsCount]
+      @native[:CmdLists][:Size]
     end
 
     def total_index_count

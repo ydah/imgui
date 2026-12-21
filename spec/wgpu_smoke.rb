@@ -9,7 +9,6 @@ io.ini_filename = nil
 io.display_size = [320, 240]
 io.delta_time = 1.0 / 60
 io.fonts.add_font_default
-io.fonts.build
 
 library = WGPU::Native.ffi_libraries.first
 ImGui::Backends::WGPU.__send__(:configure_function_table!, library)
