@@ -26,6 +26,8 @@ set(IMGUI_DIR "${CIMGUI_DIR}/imgui")
 set(CIMPLOT_DIR "${IMGUI_RUBY_VENDOR_DIR}/cimplot")
 set(SDL_DIR "${IMGUI_RUBY_VENDOR_DIR}/sdl")
 set(WEBGPU_HEADERS_DIR "${IMGUI_RUBY_VENDOR_DIR}")
+set(WGPU_NATIVE_DIR "${IMGUI_RUBY_VENDOR_DIR}/wgpu-native")
+set(WEBGPU_GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/include")
 
 if(NOT EXISTS "${CIMGUI_DIR}/cimgui.cpp")
   message(FATAL_ERROR "cimgui source is missing; run bundle exec rake vendor:fetch")
@@ -41,6 +43,7 @@ set(IMGUI_RUBY_SOURCES
 )
 
 set(IMGUI_RUBY_BACKEND_DEFINITIONS)
+set(IMGUI_RUBY_LINK_LIBRARIES)
 if(IMGUI_RUBY_WITH_IMPLOT)
   if(NOT EXISTS "${CIMPLOT_DIR}/cimplot.cpp")
     message(FATAL_ERROR "cimplot source is missing; run bundle exec rake vendor:fetch")
@@ -87,12 +90,18 @@ if(IMGUI_RUBY_WITH_WGPU)
   if(NOT EXISTS "${WEBGPU_HEADERS_DIR}/webgpu/webgpu.h")
     message(FATAL_ERROR "WebGPU headers are missing; run bundle exec rake vendor:fetch")
   endif()
+  configure_file("${WGPU_NATIVE_DIR}/ffi/wgpu.h" "${WEBGPU_GENERATED_DIR}/webgpu/wgpu.h" COPYONLY)
+  configure_file("${WEBGPU_HEADERS_DIR}/webgpu/webgpu.h" "${WEBGPU_GENERATED_DIR}/webgpu/webgpu.h" COPYONLY)
   list(APPEND IMGUI_RUBY_SOURCES
     "${CMAKE_CURRENT_LIST_DIR}/imgui_ruby_wgpu.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/webgpu_function_bridge.cpp"
     "${IMGUI_DIR}/backends/imgui_impl_wgpu.cpp"
   )
   list(APPEND IMGUI_RUBY_BACKEND_DEFINITIONS IMGUI_IMPL_WEBGPU_BACKEND_WGPU)
+  if(APPLE)
+    set_source_files_properties("${IMGUI_DIR}/backends/imgui_impl_wgpu.cpp" PROPERTIES COMPILE_FLAGS "-x objective-c++")
+    list(APPEND IMGUI_RUBY_LINK_LIBRARIES "-framework Cocoa" "-framework QuartzCore")
+  endif()
 endif()
 
 list(REMOVE_DUPLICATES IMGUI_RUBY_SOURCES)
@@ -111,14 +120,16 @@ target_include_directories(cimgui_ruby PRIVATE
   "${CIMPLOT_DIR}"
   "${CIMPLOT_DIR}/implot"
   "${SDL_DIR}/include"
+  "${WEBGPU_GENERATED_DIR}"
   "${WEBGPU_HEADERS_DIR}"
 )
 target_compile_definitions(cimgui_ruby PRIVATE
   IMGUI_DISABLE_OBSOLETE_FUNCTIONS=1
+  CIMGUI_VARGS0
   ${IMGUI_RUBY_BACKEND_DEFINITIONS}
 )
 
-target_link_libraries(cimgui_ruby PRIVATE ${CMAKE_DL_LIBS})
+target_link_libraries(cimgui_ruby PRIVATE ${CMAKE_DL_LIBS} ${IMGUI_RUBY_LINK_LIBRARIES})
 
 set_target_properties(cimgui_ruby PROPERTIES OUTPUT_NAME cimgui_ruby)
 install(TARGETS cimgui_ruby

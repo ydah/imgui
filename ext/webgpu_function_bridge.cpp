@@ -10,6 +10,8 @@
 #endif
 
 #define WGPU_FUNCTIONS(X) \
+  X(wgpuAdapterGetInfo, WGPUProcAdapterGetInfo) \
+  X(wgpuAdapterInfoFreeMembers, WGPUProcAdapterInfoFreeMembers) \
   X(wgpuBindGroupLayoutRelease, WGPUProcBindGroupLayoutRelease) \
   X(wgpuBindGroupRelease, WGPUProcBindGroupRelease) \
   X(wgpuBufferDestroy, WGPUProcBufferDestroy) \
@@ -24,6 +26,9 @@
   X(wgpuDeviceCreateShaderModule, WGPUProcDeviceCreateShaderModule) \
   X(wgpuDeviceCreateTexture, WGPUProcDeviceCreateTexture) \
   X(wgpuDeviceGetQueue, WGPUProcDeviceGetQueue) \
+  X(wgpuDevicePopErrorScope, WGPUProcDevicePopErrorScope) \
+  X(wgpuDevicePushErrorScope, WGPUProcDevicePushErrorScope) \
+  X(wgpuInstanceCreateSurface, WGPUProcInstanceCreateSurface) \
   X(wgpuPipelineLayoutRelease, WGPUProcPipelineLayoutRelease) \
   X(wgpuQueueRelease, WGPUProcQueueRelease) \
   X(wgpuQueueWriteBuffer, WGPUProcQueueWriteBuffer) \
@@ -109,6 +114,12 @@ IMGUI_RUBY_EXPORT const char* imgui_ruby_wgpu_bridge_error() {
   return bridge_error.c_str();
 }
 
+WGPU_EXPORT WGPUStatus wgpuAdapterGetInfo(WGPUAdapter adapter, WGPUAdapterInfo* info) {
+  return wgpuAdapterGetInfo_function(adapter, info);
+}
+WGPU_EXPORT void wgpuAdapterInfoFreeMembers(WGPUAdapterInfo value) {
+  wgpuAdapterInfoFreeMembers_function(value);
+}
 WGPU_EXPORT void wgpuBindGroupLayoutRelease(WGPUBindGroupLayout value) {
   wgpuBindGroupLayoutRelease_function(value);
 }
@@ -159,6 +170,17 @@ WGPU_EXPORT WGPUTexture wgpuDeviceCreateTexture(
 }
 WGPU_EXPORT WGPUQueue wgpuDeviceGetQueue(WGPUDevice device) {
   return wgpuDeviceGetQueue_function(device);
+}
+WGPU_EXPORT WGPUFuture wgpuDevicePopErrorScope(
+    WGPUDevice device, WGPUPopErrorScopeCallbackInfo callback_info) {
+  return wgpuDevicePopErrorScope_function(device, callback_info);
+}
+WGPU_EXPORT void wgpuDevicePushErrorScope(WGPUDevice device, WGPUErrorFilter filter) {
+  wgpuDevicePushErrorScope_function(device, filter);
+}
+WGPU_EXPORT WGPUSurface wgpuInstanceCreateSurface(
+    WGPUInstance instance, const WGPUSurfaceDescriptor* descriptor) {
+  return wgpuInstanceCreateSurface_function(instance, descriptor);
 }
 WGPU_EXPORT void wgpuPipelineLayoutRelease(WGPUPipelineLayout value) {
   wgpuPipelineLayoutRelease_function(value);

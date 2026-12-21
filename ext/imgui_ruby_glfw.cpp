@@ -6,6 +6,14 @@
 #elif defined(__APPLE__)
 #define GLFW_EXPOSE_NATIVE_COCOA
 #include <GLFW/glfw3native.h>
+#elif defined(__has_include)
+#if __has_include(<X11/Xlib.h>) && __has_include(<X11/extensions/Xrandr.h>)
+#define GLFW_EXPOSE_NATIVE_X11
+#include <X11/Xatom.h>
+#include <dlfcn.h>
+#include <GLFW/glfw3native.h>
+#undef Status
+#endif
 #endif
 
 #include "backend_function_bridge.h"
@@ -36,6 +44,7 @@
 #define glfwGetMonitorWorkarea(...) IMGUI_RUBY_GLFW(glfwGetMonitorWorkarea, __VA_ARGS__)
 #define glfwGetMonitors(...) IMGUI_RUBY_GLFW(glfwGetMonitors, __VA_ARGS__)
 #define glfwGetTime(...) IMGUI_RUBY_GLFW(glfwGetTime, __VA_ARGS__)
+#define glfwGetVersionString(...) IMGUI_RUBY_GLFW(glfwGetVersionString, __VA_ARGS__)
 #define glfwGetVideoMode(...) IMGUI_RUBY_GLFW(glfwGetVideoMode, __VA_ARGS__)
 #if defined(_WIN32)
 #define glfwGetWin32Window(...) IMGUI_RUBY_GLFW(glfwGetWin32Window, __VA_ARGS__)
@@ -43,6 +52,9 @@
 #define glfwGetWindowAttrib(...) IMGUI_RUBY_GLFW(glfwGetWindowAttrib, __VA_ARGS__)
 #define glfwGetWindowPos(...) IMGUI_RUBY_GLFW(glfwGetWindowPos, __VA_ARGS__)
 #define glfwGetWindowSize(...) IMGUI_RUBY_GLFW(glfwGetWindowSize, __VA_ARGS__)
+#if defined(GLFW_EXPOSE_NATIVE_X11)
+#define glfwGetX11Display(...) IMGUI_RUBY_GLFW(glfwGetX11Display, __VA_ARGS__)
+#endif
 #define glfwMakeContextCurrent(...) IMGUI_RUBY_GLFW(glfwMakeContextCurrent, __VA_ARGS__)
 #define glfwSetCharCallback(...) IMGUI_RUBY_GLFW(glfwSetCharCallback, __VA_ARGS__)
 #define glfwSetClipboardString(...) IMGUI_RUBY_GLFW(glfwSetClipboardString, __VA_ARGS__)

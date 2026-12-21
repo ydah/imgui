@@ -77,11 +77,23 @@ sources:
     files:
     - LICENSE.txt
     - include/SDL3/*.h
+  wgpu-native:
+    repository: https://github.com/gfx-rs/wgpu-native.git
+    ref: v29.0.1.1
+    revision: 6aed50955d934ac36049ba8d002034841633ae02
+    checksum: sha256:c82633e95906e9d5adbdf7ef21013c0063a2cfa6726e3bc3460b9f9af541142e
+    destination: wgpu-native
+    files:
+    - LICENSE.APACHE
+    - LICENSE.MIT
+    - ffi/wgpu.h
   webgpu:
     repository: https://github.com/webgpu-native/webgpu-headers.git
-    ref: main
-    revision: a1dc77409bb2b8bd80540cbf4b8db219e123e909
-    checksum: sha256:f59113a538cb256942108e4524ab529a5508dccd3613dbea55a73769edfda1f4
+    revision: 673658bc2bd70ec39fc55ebe6bb0173cf6d0a603
+    checksum: sha256:21de1a572ff85fba28831e1d23c2de861f0effe0d5ec4e69460cb217ad57ca2c
+    parent:
+      source: wgpu-native
+      path: ffi/webgpu-headers
     destination: webgpu
     files:
     - LICENSE

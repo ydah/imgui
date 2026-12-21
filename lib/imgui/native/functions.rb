@@ -213,8 +213,6 @@ module ImGui
     attach_function :ImGuiDockNode_destroy, [:pointer], :void
     attach_function :ImGuiErrorRecoveryState_ImGuiErrorRecoveryState, [], :pointer
     attach_function :ImGuiErrorRecoveryState_destroy, [:pointer], :void
-    attach_function :ImGuiFreeType_DebugEditFontLoaderFlags, [:pointer], :bool
-    attach_function :ImGuiFreeType_GetFontLoader, [], :pointer
     attach_function :ImGuiIDStackTool_ImGuiIDStackTool, [], :pointer
     attach_function :ImGuiIDStackTool_destroy, [:pointer], :void
     attach_function :ImGuiIO_AddFocusEvent, [:pointer, :bool], :void

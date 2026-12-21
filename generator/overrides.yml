@@ -2,7 +2,9 @@
 skip:
   - igText
   - igTextColored
+  - ImGuiFreeType_DebugEditFontLoaderFlags
   - ImGuiFreeType_GetBuilderForFreeType
+  - ImGuiFreeType_GetFontLoader
   - ImGuiFreeType_SetAllocatorFunctions
 rename:
   igGetIO_Nil: igGetIO
