@@ -6,7 +6,10 @@ module ImGui
       want_capture_mouse want_capture_keyboard want_text_input want_set_mouse_pos
       want_save_ini_settings nav_active nav_visible mouse_draw_cursor
     ].freeze
-    INTEGER_FIELDS = %i[config_flags backend_flags metrics_render_vertices metrics_render_indices].freeze
+    INTEGER_FIELDS = %i[
+      config_flags backend_flags config_color_edit_flags
+      metrics_render_vertices metrics_render_indices
+    ].freeze
     FLOAT_FIELDS = %i[delta_time framerate].freeze
 
     attr_reader :pointer
