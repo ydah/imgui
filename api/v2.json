@@ -3,7 +3,7 @@
   "surfaces": {
     "ImGui": {
       "method_count": 393,
-      "sha256": "ad932eef23854b06d65df3b6d0d722728f849f7ebb303327b9c429a276557941"
+      "sha256": "d7205c69facfa625e5affb18ae99899056d92e3f0d498b6c90c5cffd056b7805"
     },
     "ImPlot": {
       "method_count": 21,
@@ -18,8 +18,8 @@
       "sha256": "7da32543c540d627d33ebd0bf0826cebf3ef7ebadc55391c6c38d1ec98fca320"
     },
     "ImGui::Backends::OpenGL3": {
-      "method_count": 8,
-      "sha256": "e4c26cc73c9536480f28cac617206774aff663e571979ab0a1e2c87ab593a803"
+      "method_count": 6,
+      "sha256": "416eaf77d5b35a3b50258845855e928b7229ffc750d53dde5325d44943764687"
     },
     "ImGui::Backends::SDL3": {
       "method_count": 12,
@@ -30,16 +30,16 @@
       "sha256": "b84c3315a395d4086fd34f6bd3af3a1d743c51423bac80c8da84dbf60167ab9d"
     },
     "ImGui::IO": {
-      "method_count": 40,
-      "sha256": "f7718b34d921f9358a6e982694f2b18998dab1885c465693e81bfe94c2f5fe4f"
+      "method_count": 42,
+      "sha256": "c52ce0eb7255c18353140632e739ed53dfb8c79d1f337db79087f3be22432373"
     },
     "ImGui::Style": {
-      "method_count": 8,
-      "sha256": "45e66164917622943d3318bc0b65230eee280061d4a191a5860d9b897c7a8110"
+      "method_count": 14,
+      "sha256": "22cb0752ec4d7a44ac7e5f2cd05b5cf88c76af457386595d4e184ea97e994bb0"
     },
     "ImGui::Fonts": {
-      "method_count": 6,
-      "sha256": "8185515769a642357bb4b10165ce862a264a87f674cd453233cb8f4293aacfa1"
+      "method_count": 4,
+      "sha256": "9873c47a638129165536779ab93e4a7116112d07090cb40fac4bb99095b9f3e2"
     },
     "ImGui::DrawData": {
       "method_count": 10,
