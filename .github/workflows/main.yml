@@ -71,7 +71,8 @@ jobs:
             libxkbcommon-dev \
             mesa-vulkan-drivers \
             xvfb
-          gem install glfw-ruby sdl3 wgpu --no-document
+          gem install glfw-ruby sdl3 --no-document
+          gem install wgpu --version '~> 2.0' --no-document
           ruby generator/update_vendor.rb --checkout sdl:tmp/sdl-source
           cmake -S tmp/sdl-source -B tmp/sdl-build -DSDL_SHARED=ON -DSDL_STATIC=OFF -DSDL_TEST_LIBRARY=OFF
           cmake --build tmp/sdl-build --parallel
