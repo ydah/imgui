@@ -141,7 +141,7 @@ module ImGuiRuby
       def numeric_default(source)
         normalized = source.delete_suffix("f")
         return Integer(normalized, 0) if normalized.match?(/\A-?(?:0x[\da-f]+|\d+)\z/i)
-        return Float(normalized) if normalized.match?(/\A-?(?:\d+\.\d*|\.\d+)(?:e[+-]?\d+)?\z/i)
+        return Float(normalized.delete_suffix(".")) if normalized.match?(/\A-?(?:\d+\.\d*|\.\d+)(?:e[+-]?\d+)?\z/i)
         return Float::MAX if source == "FLT_MAX"
         return -Float::MIN if source == "-FLT_MIN"
         return @enum_values.fetch(source) if @enum_values.key?(source)

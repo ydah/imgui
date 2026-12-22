@@ -60,6 +60,12 @@ RSpec.describe ImGuiRuby::Generator::ApiEmitter do
     )
   end
 
+  it "parses C float defaults written with a trailing dot" do
+    emitter = described_class.allocate
+
+    expect(emitter.__send__(:numeric_default, "-1.f")).to eq(-1.0)
+  end
+
   it "omits lifecycle and varargs functions from the generated Ruby API" do
     Dir.mktmpdir("imgui-api-generator") do |output|
       output_path = File.join(output, "api_generated.rb")
