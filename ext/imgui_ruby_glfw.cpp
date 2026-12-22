@@ -39,7 +39,9 @@
 #define glfwGetJoystickButtons(...) IMGUI_RUBY_GLFW(glfwGetJoystickButtons, __VA_ARGS__)
 #define glfwGetKey(...) IMGUI_RUBY_GLFW(glfwGetKey, __VA_ARGS__)
 #define glfwGetKeyName(...) IMGUI_RUBY_GLFW(glfwGetKeyName, __VA_ARGS__)
+#if !defined(_WIN32)
 #define glfwGetMonitorContentScale(...) IMGUI_RUBY_GLFW(glfwGetMonitorContentScale, __VA_ARGS__)
+#endif
 #define glfwGetMonitorPos(...) IMGUI_RUBY_GLFW(glfwGetMonitorPos, __VA_ARGS__)
 #define glfwGetMonitorWorkarea(...) IMGUI_RUBY_GLFW(glfwGetMonitorWorkarea, __VA_ARGS__)
 #define glfwGetMonitors(...) IMGUI_RUBY_GLFW(glfwGetMonitors, __VA_ARGS__)
