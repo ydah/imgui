@@ -38,8 +38,8 @@ bundle add imgui-ruby
 The source gem needs CMake and a C++17 compiler. Platform gems for x86_64 and
 Arm64 Linux, Intel and Arm64 macOS, and x64 Windows contain a prebuilt
 `libcimgui_ruby` and do not compile during installation. The only required
-runtime dependency is `ffi`; `glfw-ruby`, `sdl3`, and `wgpu` are optional and
-needed only by their respective backends.
+runtime dependency is `ffi`; `glfw-ruby`, `sdl3`, and `wgpu` (`~> 2.0`) are
+optional and needed only by their respective backends.
 
 To use a custom native build, set its full path before requiring the gem:
 
@@ -56,7 +56,8 @@ require "glfw"
 context = ImGui.create_context
 io = ImGui.io
 io.config_flags |= ImGui::ConfigFlags::DockingEnable
-io.fonts.add_font_jp("assets/NotoSansJP-Regular.ttf", size: 18)
+io.fonts.add_font("assets/NotoSansJP-Regular.ttf")
+ImGui.style.font_size_base = 18
 
 ImGui::Backends::Glfw.init_for_opengl(window.handle, install_callbacks: true)
 ImGui::Backends::OpenGL3.init("#version 330")
@@ -137,15 +138,52 @@ generic `close_scope`. A mismatched close raises `ImGui::StackError`.
 
 ## Fonts and retained strings
 
-`io.fonts.add_font_jp` uses Dear ImGui's Japanese glyph range. Pass
-`merge: true` to merge an icon font. Dear ImGui retains `IniFilename` and
-`LogFilename` pointers, so assign them through `ImGui.ini_filename=` or the IO
-wrapper; imgui-ruby retains the backing memory for the context lifetime.
+Fonts follow the dynamic font system of Dear ImGui 1.92. Glyphs are loaded on
+demand, so any script works without glyph ranges, and the atlas never needs an
+explicit build. `size:` is optional when adding a font; set the base size with
+`ImGui.style.font_size_base` and scale every font with `font_scale_main` or
+`font_scale_dpi`. Pass `merge: true` to merge an icon font into the previous
+one. `ImGui.font` switches the font, the size, or both for a block; a size of
+`0.0` keeps the current size and a `nil` font keeps the current font.
+
+```ruby
+fonts = ImGui.io.fonts
+japanese = fonts.add_font("assets/NotoSansJP-Regular.ttf")
+fonts.add_font("assets/icons.ttf", merge: true)
+ImGui.style.font_size_base = 18
+
+ImGui.font(japanese) { ImGui.text("こんにちは") }
+ImGui.font(nil, size: 32.0) { ImGui.text("Large") }
+```
+
+Dear ImGui retains `IniFilename` and `LogFilename` pointers, so assign them
+through `ImGui.ini_filename=` or the IO wrapper; imgui-ruby retains the backing
+memory for the context lifetime.
 
 ```ruby
 ImGui.ini_filename = "settings/imgui.ini"
 ImGui.io.log_filename = nil
 ```
+
+## Migrating from 1.x
+
+Version 2 targets Dear ImGui 1.93.1 and ImPlot 1.2, and freezes its method
+signatures in [`api/v2.json`](api/v2.json).
+
+- `io.fonts.build` is removed. Renderer backends now create and update font
+  textures inside `render_draw_data`. A headless application without a
+  renderer sets `io.backend_flags |= ImGui::BackendFlags::RendererHasTextures`.
+- `io.fonts.add_font_jp` and the `glyph_ranges:` option of `add_font` are
+  removed. Use `add_font`; glyphs are loaded on demand.
+- `ImGui::Backends::OpenGL3.create_fonts_texture` and `destroy_fonts_texture`
+  are removed for the same reason.
+- `ImGui.font(font)` keeps working and also accepts `size:`.
+- `io.font_global_scale` now reads and writes `ImGui.style.font_scale_main`.
+- `ImGui.set_window_font_scale` and `ImGui.set_color_edit_options` are removed
+  because Dear ImGui removed them. Use `ImGui.font(nil, size: ...)` and
+  `io.config_color_edit_flags`.
+- The WGPU backend is built against wgpu-native v29 and needs the `wgpu` gem
+  `~> 2.0` or another wgpu-native v29 runtime.
 
 ## Thread safety
 
@@ -168,7 +206,8 @@ usable for headless operation. Calling a backend omitted from the native
 library raises `ImGui::BackendUnavailableError`. GLFW and SDL3 calls use a
 validated runtime loader on every supported OS, so the native gem does not
 link either optional library. WebGPU uses an explicit function table and does
-not link against a particular wgpu-native release.
+not link against wgpu-native, but expects a runtime with the wgpu-native v29
+ABI, such as the one bundled by the `wgpu` gem `~> 2.0`.
 
 ### SDL3
 

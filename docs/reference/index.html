@@ -21,6 +21,7 @@
 <a href="#values-and-output-arguments">Values and output arguments</a>
 <a href="#block-dsl">Block DSL</a>
 <a href="#fonts-and-retained-strings">Fonts and retained strings</a>
+<a href="#migrating-from-1x">Migrating from 1.x</a>
 <a href="#thread-safety">Thread safety</a>
 <a href="#backends">Backends</a>
 <a href="#implot">ImPlot</a>
@@ -35,7 +36,8 @@ require &quot;glfw&quot;
 context = ImGui.create_context
 io = ImGui.io
 io.config_flags |= ImGui::ConfigFlags::DockingEnable
-io.fonts.add_font_jp(&quot;assets/NotoSansJP-Regular.ttf&quot;, size: 18)
+io.fonts.add_font(&quot;assets/NotoSansJP-Regular.ttf&quot;)
+ImGui.style.font_size_base = 18
 
 ImGui::Backends::Glfw.init_for_opengl(window.handle, install_callbacks: true)
 ImGui::Backends::OpenGL3.init(&quot;#version 330&quot;)
@@ -100,13 +102,46 @@ end
 with the matching method, such as <code>end_window</code>, <code>end_table</code>, <code>tree_pop</code>, or the
 generic <code>close_scope</code>. A mismatched close raises <code>ImGui::StackError</code>.</p>
 <h2 id="fonts-and-retained-strings">Fonts and retained strings</h2>
-<p><code>io.fonts.add_font_jp</code> uses Dear ImGui's Japanese glyph range. Pass
-<code>merge: true</code> to merge an icon font. Dear ImGui retains <code>IniFilename</code> and
-<code>LogFilename</code> pointers, so assign them through <code>ImGui.ini_filename=</code> or the IO
-wrapper; imgui-ruby retains the backing memory for the context lifetime.</p>
+<p>Fonts follow the dynamic font system of Dear ImGui 1.92. Glyphs are loaded on
+demand, so any script works without glyph ranges, and the atlas never needs an
+explicit build. <code>size:</code> is optional when adding a font; set the base size with
+<code>ImGui.style.font_size_base</code> and scale every font with <code>font_scale_main</code> or
+<code>font_scale_dpi</code>. Pass <code>merge: true</code> to merge an icon font into the previous
+one. <code>ImGui.font</code> switches the font, the size, or both for a block; a size of
+<code>0.0</code> keeps the current size and a <code>nil</code> font keeps the current font.</p>
+<pre><code class="language-ruby">fonts = ImGui.io.fonts
+japanese = fonts.add_font(&quot;assets/NotoSansJP-Regular.ttf&quot;)
+fonts.add_font(&quot;assets/icons.ttf&quot;, merge: true)
+ImGui.style.font_size_base = 18
+
+ImGui.font(japanese) { ImGui.text(&quot;こんにちは&quot;) }
+ImGui.font(nil, size: 32.0) { ImGui.text(&quot;Large&quot;) }
+</code></pre>
+<p>Dear ImGui retains <code>IniFilename</code> and <code>LogFilename</code> pointers, so assign them
+through <code>ImGui.ini_filename=</code> or the IO wrapper; imgui-ruby retains the backing
+memory for the context lifetime.</p>
 <pre><code class="language-ruby">ImGui.ini_filename = &quot;settings/imgui.ini&quot;
 ImGui.io.log_filename = nil
 </code></pre>
+<h2 id="migrating-from-1x">Migrating from 1.x</h2>
+<p>Version 2 targets Dear ImGui 1.93.1 and ImPlot 1.2, and freezes its method
+signatures in <a href="https://github.com/ydah/imgui/blob/main/api/v2.json"><code>api/v2.json</code></a>.</p>
+<ul>
+<li><code>io.fonts.build</code> is removed. Renderer backends now create and update font
+textures inside <code>render_draw_data</code>. A headless application without a
+renderer sets <code>io.backend_flags |= ImGui::BackendFlags::RendererHasTextures</code>.</li>
+<li><code>io.fonts.add_font_jp</code> and the <code>glyph_ranges:</code> option of <code>add_font</code> are
+removed. Use <code>add_font</code>; glyphs are loaded on demand.</li>
+<li><code>ImGui::Backends::OpenGL3.create_fonts_texture</code> and <code>destroy_fonts_texture</code>
+are removed for the same reason.</li>
+<li><code>ImGui.font(font)</code> keeps working and also accepts <code>size:</code>.</li>
+<li><code>io.font_global_scale</code> now reads and writes <code>ImGui.style.font_scale_main</code>.</li>
+<li><code>ImGui.set_window_font_scale</code> and <code>ImGui.set_color_edit_options</code> are removed
+because Dear ImGui removed them. Use <code>ImGui.font(nil, size: ...)</code> and
+<code>io.config_color_edit_flags</code>.</li>
+<li>The WGPU backend is built against wgpu-native v29 and needs the <code>wgpu</code> gem
+<code>~&gt; 2.0</code> or another wgpu-native v29 runtime.</li>
+</ul>
 <h2 id="thread-safety">Thread safety</h2>
 <p>Contexts are owned by the thread that first uses or creates them. Layer 2 and
 the DSL raise <code>ImGui::ThreadError</code> when a context is used from another thread.
@@ -122,7 +157,8 @@ usable for headless operation. Calling a backend omitted from the native
 library raises <code>ImGui::BackendUnavailableError</code>. GLFW and SDL3 calls use a
 validated runtime loader on every supported OS, so the native gem does not
 link either optional library. WebGPU uses an explicit function table and does
-not link against a particular wgpu-native release.</p>
+not link against wgpu-native, but expects a runtime with the wgpu-native v29
+ABI, such as the one bundled by the <code>wgpu</code> gem <code>~&gt; 2.0</code>.</p>
 <h3>SDL3</h3>
 <p>The SDL3 adapter supports OpenGL, Vulkan, D3D, Metal, SDL_Renderer, SDL_GPU,
 and renderer-independent initialization. Forward each polled event before the
